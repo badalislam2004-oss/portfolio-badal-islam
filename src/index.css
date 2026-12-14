@@ -1,23 +1,40 @@
 /* Font loaded via index.html for performance */
 
 :root {
-  --bg-color: #0F0F11;
-  --bg-color-rgb: 15, 15, 17;
-  --text-color: #FAF7F0;
-  --text-color-rgb: 250, 247, 240;
-  --accent-color: #06DFA6;
+  /* Sulu Palette */
+  --sulu-50: #f2fde8;
+  --sulu-100: #e2facd;
+  --sulu-200: #c7f5a1;
+  --sulu-300: #abee77;
+  --sulu-400: #81df3c;
+  --sulu-500: #61c51d;
+  --sulu-600: #499d13;
+  --sulu-700: #397813;
+  --sulu-800: #305f15;
+  --sulu-900: #2b5017;
+  --sulu-950: #132c07;
+
+  --bg-color: var(--sulu-950);
+  --bg-color-rgb: 19, 44, 7;
+  --text-color: var(--sulu-50);
+  --text-color-rgb: 242, 253, 232;
+  --accent-color: var(--sulu-300);
+  --accent-color-rgb: 171, 238, 119;
+  --accent-contrast: var(--sulu-950);
+  --accent-inverted: var(--sulu-600);
+  --portrait-glow: radial-gradient(closest-side at 50% 50%, rgba(73, 157, 19, 0.36) 0%, rgba(48, 95, 21, 0.24) 42%, rgba(43, 80, 23, 0.10) 70%, transparent 92%);
   /* Improved contrast for accessibility */
-  --header-bg: rgba(15, 15, 17, 0.85);
-  --header-text: #FAF7F0;
-  --card-bg: #4a4a4a;
-  --card-text: #FAF7F0;
+  --header-bg: rgba(19, 44, 7, 0.85);
+  --header-text: var(--sulu-50);
+  --card-bg: var(--sulu-900);
+  --card-text: var(--sulu-50);
   --font-primary: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --header-height: 64px;
   --max-width: 1600px;
   --section-px: clamp(20px, 5vw, 60px);
   /* Responsive vertical rhythm */
   --section-py: clamp(45px, 6.5vw, 85px);
-  --border-color: rgba(var(--text-color-rgb), 0.1);
+  --border-color: rgba(199, 245, 161, 0.16);
 }
 
 section {
@@ -34,16 +51,20 @@ section {
 }
 
 [data-theme='dark'] {
-  --bg-color: #FAF7F0;
-  --bg-color-rgb: 250, 247, 240;
-  --text-color: #1a1a1a;
-  --text-color-rgb: 26, 26, 26;
-  --accent-color: #06DFA6;
-  --header-bg: rgba(250, 247, 240, 0.85);
-  --header-text: #4a4a4a;
-  --card-bg: #FFFFFF;
-  --card-text: #4a4a4a;
-  --border-color: rgba(74, 74, 74, 0.28);
+  --bg-color: var(--sulu-50);
+  --bg-color-rgb: 242, 253, 232;
+  --text-color: var(--sulu-950);
+  --text-color-rgb: 19, 44, 7;
+  --accent-color: var(--sulu-600);
+  --accent-color-rgb: 73, 157, 19;
+  --accent-contrast: var(--sulu-50);
+  --accent-inverted: var(--sulu-300);
+  --portrait-glow: radial-gradient(closest-side at 50% 50%, rgba(19, 44, 7, 0.44) 0%, rgba(43, 80, 23, 0.28) 38%, rgba(57, 120, 19, 0.12) 66%, transparent 92%);
+  --header-bg: rgba(242, 253, 232, 0.85);
+  --header-text: var(--sulu-900);
+  --card-bg: var(--sulu-100);
+  --card-text: var(--sulu-950);
+  --border-color: rgba(43, 80, 23, 0.22);
 }
 
 * {
@@ -86,7 +107,7 @@ button,
   top: -100px;
   left: 0;
   background: var(--accent-color);
-  color: white;
+  color: var(--accent-contrast);
   padding: 8px 16px;
   z-index: 9999;
   transition: top 0.2s;
@@ -98,12 +119,12 @@ button,
 
 ::selection {
   background-color: var(--accent-color);
-  color: #fff;
+  color: var(--accent-contrast);
 }
 
 ::-moz-selection {
   background-color: var(--accent-color);
-  color: #fff;
+  color: var(--accent-contrast);
 }
 
 html {
@@ -696,9 +717,9 @@ a {
   width: 64px;
   height: 34px;
   border-radius: 100px;
-  background: #FAF7F0;
-  border: 1px solid #1a1a1a;
-  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+  background: var(--sulu-50);
+  border: 1px solid var(--sulu-950);
+  box-shadow: 0 8px 24px -12px rgba(19, 44, 7, 0.55);
   overflow: hidden;
   transition: background 0.6s cubic-bezier(0.7, 0, 0.2, 1), border-color 0.6s, scale 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -708,9 +729,9 @@ a {
 }
 
 .tgl-pill.is-night .tgl-track {
-  background: #1a1a1a;
-  border-color: rgba(232, 210, 165, 0.65);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 8px 26px -10px rgba(235, 205, 145, 0.4);
+  background: var(--sulu-950);
+  border-color: rgba(171, 238, 119, 0.65);
+  box-shadow: 0 0 0 1px rgba(19, 44, 7, 0.4), 0 8px 26px -10px rgba(171, 238, 119, 0.4);
 }
 
 .tgl-dots {
@@ -723,12 +744,12 @@ a {
 .tgl-dot {
   position: absolute;
   border-radius: 50%;
-  background: #1a1a1a;
+  background: var(--sulu-950);
   transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .tgl-pill.is-night .tgl-dot {
-  background: #F5DFB2;
+  background: var(--sulu-200);
 }
 
 .tgl-knob {
@@ -897,12 +918,12 @@ a {
 
 .footer-watermark {
   position: absolute;
-  bottom: -20px;
+  bottom: 16px;
   left: 0;
   width: 100%;
-  text-align: left;
-  padding-left: 2rem;
-  font-size: clamp(10rem, 25vw, 35rem);
+  text-align: center;
+  padding: 0 2vw;
+  font-size: clamp(2.4rem, 12vw, 13.5rem);
 }
 
 .footer-top-section {
@@ -991,10 +1012,10 @@ a {
   }
 
   .footer-watermark {
-    bottom: 20px;
+    bottom: 12px;
     text-align: center;
-    padding-left: 0;
-    font-size: clamp(6rem, 20vw, 15rem);
+    padding: 0 1.5vw;
+    font-size: clamp(2rem, 11.5vw, 5.5rem);
   }
 
   .footer-top-section {
@@ -1089,10 +1110,9 @@ a {
 .about-portrait-wrapper {
   width: 100%;
   height: 650px;
-  overflow: hidden;
+  overflow: visible;
   margin-bottom: 4rem;
   position: relative;
-  clip-path: polygon(15% 0%, 100% 0%, 100% 85%, 85% 100%, 0% 100%, 0% 15%);
 }
 
 .about-stats-grid {

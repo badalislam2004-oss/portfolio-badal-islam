@@ -184,7 +184,7 @@ const Services: React.FC<ServicesProps> = () => {
                                     onMouseEnter={() => setActiveIndex(index)}
                                     animate={{
                                         backgroundColor: isActive ? 'var(--accent-color)' : 'var(--bg-color)',
-                                        color: isActive ? '#fff' : 'var(--text-color)'
+                                        color: isActive ? 'var(--accent-contrast)' : 'var(--text-color)'
                                     }}
                                     transition={{ duration: 0.3 }}
                                     style={{

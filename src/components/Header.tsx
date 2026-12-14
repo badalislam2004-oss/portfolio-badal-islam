@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import ThemeToggle, { type ThemeToggleOrigin } from './ThemeToggle';
@@ -17,51 +17,35 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
     const location = useLocation();
     const isHome = location.pathname === '/';
 
-    const [isVisible, setIsVisible] = useState(true);
-    const [inHeroView, setInHeroView] = useState(isHome);
-    const lastScrollYRef = useRef(0);
+    const [isScrolled, setIsScrolled] = useState(false);
 
     useEffect(() => {
-        const evaluateHeader = (forceShow = false) => {
+        const evaluateHeader = () => {
             const y = Math.max(0, window.scrollY || 0);
-            const homeEl = isHome ? document.getElementById('home') : null;
-            const heroCutoff = homeEl
-                ? Math.max(120, homeEl.offsetHeight - 90)
-                : window.innerHeight * 0.85;
-
-            setInHeroView(isHome && y < heroCutoff);
-
-            if (forceShow || y <= 24) {
-                setIsVisible(true);
-                lastScrollYRef.current = y;
-                return;
-            }
-
-            const delta = y - lastScrollYRef.current;
-            if (delta > 6) {
-                setIsVisible(false);
-                lastScrollYRef.current = y;
-            } else if (delta < -6) {
-                setIsVisible(true);
-                lastScrollYRef.current = y;
-            }
+            setIsScrolled(y > 16);
         };
 
-        const handleScroll = () => evaluateHeader(false);
-        const rafId = requestAnimationFrame(() => evaluateHeader(true));
+        const rafId = requestAnimationFrame(evaluateHeader);
 
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        window.addEventListener('resize', handleScroll, { passive: true });
+        window.addEventListener('scroll', evaluateHeader, { passive: true });
+        window.addEventListener('resize', evaluateHeader, { passive: true });
 
         return () => {
             cancelAnimationFrame(rafId);
-            window.removeEventListener('scroll', handleScroll);
-            window.removeEventListener('resize', handleScroll);
+            window.removeEventListener('scroll', evaluateHeader);
+            window.removeEventListener('resize', evaluateHeader);
         };
-    }, [isHome, location.pathname]);
+    }, [location.pathname]);
 
-    const shouldShow = !isInverted && (isOpen || isVisible);
-    const showSolidBg = !isOpen && !inHeroView;
+    const shouldShow = !isInverted;
+    const showStickyBackdrop = !isOpen && isScrolled;
+    const headerBg = isOpen
+        ? 'transparent'
+        : showStickyBackdrop
+            ? 'var(--header-bg)'
+            : isHome
+                ? 'transparent'
+                : 'var(--bg-color)';
 
     return (
         <motion.header
@@ -90,8 +74,14 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    backgroundColor: showSolidBg ? 'var(--bg-color)' : 'transparent',
-                    transition: 'background-color 0.38s cubic-bezier(0.16, 1, 0.3, 1)',
+                    backgroundColor: headerBg,
+                    backdropFilter: showStickyBackdrop ? 'blur(14px)' : 'none',
+                    WebkitBackdropFilter: showStickyBackdrop ? 'blur(14px)' : 'none',
+                    borderBottom: showStickyBackdrop
+                        ? '1px solid var(--border-color)'
+                        : '1px solid transparent',
+                    transition:
+                        'background-color 0.38s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.38s cubic-bezier(0.16, 1, 0.3, 1)',
                     pointerEvents: shouldShow ? 'auto' : 'none',
                 }}
             >
@@ -116,7 +106,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                         className="header-logo"
                     >
                         <span>Badal Islam</span>
-                        <span style={{ color: '#06DFA6' }}>.</span>
+                        <span style={{ color: 'var(--accent-color)' }}>.</span>
                     </Link>
                 </div>
 

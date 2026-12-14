@@ -77,10 +77,10 @@ const IconOptimization = () => (
         <motion.path
             d="M13 2L3 14H12L11 22L21 10H12L13 2Z"
             stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"
-            initial={{ pathLength: 0, fill: "rgba(6, 223, 166, 0)" }}
-            whileInView={{ pathLength: 1, fill: "rgba(6, 223, 166, 0)" }}
+            initial={{ pathLength: 0, fill: "rgba(171, 238, 119, 0)" }}
+            whileInView={{ pathLength: 1, fill: "rgba(171, 238, 119, 0)" }}
             viewport={{ once: true }}
-            whileHover={{ fill: "rgba(6, 223, 166, 0.2)" }}
+            whileHover={{ fill: "rgba(171, 238, 119, 0.25)" }}
             transition={{ duration: 1.5, ease: "easeInOut" }}
         />
     </svg>
@@ -124,7 +124,7 @@ const StatCounter = ({ value, label, index }: { value: string, label: string, in
                 style={{
                     fontSize: 'clamp(2.5rem, 6vw, 5rem)',
                     fontWeight: 800,
-                    color: '#06DFA6',
+                    color: 'var(--accent-color)',
                     lineHeight: 1,
                     marginBottom: '1rem'
                 }}
@@ -208,7 +208,7 @@ const ProcessCard: React.FC<ProcessCardProps> = ({ step }) => {
             {/* Identity Layer */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '2.5rem', position: 'relative', zIndex: 4 }}>
                 <motion.span
-                    animate={{ color: isHovered ? 'var(--bg-color)' : '#06DFA6' }}
+                    animate={{ color: isHovered ? 'var(--bg-color)' : 'var(--accent-color)' }}
                     transition={{ duration: 0.4 }}
                     style={{ fontSize: '12px', fontWeight: 800, opacity: 0.8 }}
                 >
@@ -316,7 +316,7 @@ const AnimatedHeading = ({ text }: { text: string }) => {
                             style={{
                                 display: 'inline-block',
                                 maxWidth: '100%',
-                                color: isHighlighted ? '#06DFA6' : 'inherit'
+                                color: isHighlighted ? 'var(--accent-color)' : 'inherit'
                             }}
                         >
                             {word}
@@ -334,7 +334,7 @@ interface AboutProps {
     showStats?: boolean;
 }
 
-const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats = true }) => {
+const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true }) => {
     const containerVariants = {
         hidden: { opacity: 0 },
         visible: {
@@ -420,67 +420,40 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                             className="about-portrait-wrapper"
                             style={{
                                 display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center'
+                                alignItems: 'flex-end',
+                                justifyContent: 'center',
+                                backgroundColor: 'transparent',
                             }}
                         >
+                            {/* Deep Corporate Sulu Studio Center Glow (fades smoothly to transparent before edges) */}
+                            <div style={{
+                                position: 'absolute',
+                                inset: 0,
+                                background: 'var(--portrait-glow)',
+                                pointerEvents: 'none',
+                                zIndex: 0
+                            }} />
+
                             <motion.img
-                                src="/My_Self-2.webp"
-                                alt="Badal Hossain Portrait"
-                                width="650"
-                                height="650"
+                                src="/badal-portrait.webp"
+                                alt="Md Badal Islam Portrait"
                                 loading="lazy"
-                                initial={{ scale: 1.1, filter: 'grayscale(1) brightness(0.4)' }}
-                                whileInView={{
-                                    scale: 1,
-                                    filter: theme === 'dark' ? 'grayscale(0.5) brightness(0.9) contrast(1.1)' : 'grayscale(0.3) brightness(1) contrast(1)'
-                                }}
-                                transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1] }}
+                                initial={{ opacity: 0, scale: 1.02 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                                 style={{
-                                    width: 'calc(100% + 4px)',
-                                    height: 'calc(100% + 4px)',
-                                    marginLeft: '-2px',
-                                    marginTop: '-2px',
-                                    objectFit: 'cover',
-                                    objectPosition: 'top center',
+                                    position: 'relative',
+                                    zIndex: 1,
+                                    width: '100%',
+                                    height: '100%',
+                                    objectFit: 'contain',
+                                    objectPosition: 'bottom center',
+                                    WebkitMaskImage: 'linear-gradient(to bottom, #000 88%, transparent 100%)',
+                                    maskImage: 'linear-gradient(to bottom, #000 88%, transparent 100%)',
                                 }}
-                                whileHover={{ scale: 1.05 }}
                             />
-
-                            {/* Creative Overlay Grid */}
-                            <div style={{
-                                position: 'absolute',
-                                inset: '3px',
-                                backgroundImage: `radial-gradient(circle, rgba(var(--text-color-rgb), 0.1) 1px, transparent 1px)`,
-                                backgroundSize: '30px 30px',
-                                opacity: 0.3,
-                                pointerEvents: 'none',
-                                zIndex: 2
-                            }} />
-
-                            {/* Cinematic Overlay */}
-                            <div style={{
-                                position: 'absolute',
-                                inset: '-2px',
-                                background: 'linear-gradient(to bottom, transparent 50%, var(--bg-color))',
-                                pointerEvents: 'none',
-                                zIndex: 4
-                            }} />
-
-                            {/* Decorative Label */}
-                            <div style={{
-                                position: 'absolute',
-                                bottom: 'var(--section-px, 20px)',
-                                left: 'var(--section-px, 20px)',
-                                fontSize: '10px',
-                                letterSpacing: '0.3em',
-                                color: '#06DFA6',
-                                fontWeight: 600,
-                                zIndex: 5,
-                                textTransform: 'uppercase'
-                            }}>
-                                Badal UX
-                            </div>                        </motion.div>
+                        </motion.div>
 
                         {/* Relocated Intro Paragraph */}
                         <motion.p

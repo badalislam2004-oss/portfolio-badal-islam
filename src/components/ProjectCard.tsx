@@ -121,7 +121,7 @@ const ProjectCard: React.FC<ProjectCardProps> = memo(({ project, index }) => {
                     top: '12px',
                     right: '12px',
                     backgroundColor: 'var(--accent-color)',
-                    color: '#fff',
+                    color: 'var(--accent-contrast)',
                     padding: '3px 10px',
                     fontSize: '8px',
                     fontWeight: 900,

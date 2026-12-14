@@ -129,7 +129,7 @@ const Works: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                 onClick={() => setActiveFilter(cat)}
                                 style={{
                                     backgroundColor: activeFilter === cat ? 'var(--accent-color)' : 'transparent',
-                                    color: activeFilter === cat ? '#fff' : 'var(--text-color)',
+                                    color: activeFilter === cat ? 'var(--accent-contrast)' : 'var(--text-color)',
                                     borderColor: activeFilter === cat ? 'var(--accent-color)' : 'var(--border-color)',
                                     fontSize: 'clamp(9px, 1.5vw, 10px)',
                                     padding: 'clamp(6px, 1vw, 8px) clamp(16px, 2vw, 24px)',
@@ -182,7 +182,7 @@ const Works: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                         alignItems: 'center',
                                         justifyContent: 'center',
                                         backgroundColor: currentPage === page ? 'var(--accent-color)' : 'transparent',
-                                        color: currentPage === page ? '#fff' : 'var(--text-color)',
+                                        color: currentPage === page ? 'var(--accent-contrast)' : 'var(--text-color)',
                                         border: '1px solid var(--border-color)',
                                         fontSize: '11px',
                                         fontWeight: 900,

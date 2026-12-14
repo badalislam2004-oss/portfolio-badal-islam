@@ -52,7 +52,7 @@ const AnimatedHeading = ({ text }: { text: string }) => {
                         style={{
                             display: 'inline-block',
                             maxWidth: '100%',
-                            color: word.toLowerCase().includes("communication") || word.toLowerCase().includes("link") ? '#06DFA6' : 'inherit'
+                            color: word.toLowerCase().includes("communication") || word.toLowerCase().includes("link") ? 'var(--accent-color)' : 'inherit'
                         }}
                     >
                         {word}
@@ -84,7 +84,8 @@ const SubmitButton = ({ status }: { status: Status }) => {
                 minWidth: '180px',
                 height: '50px',
                 padding: '0 2.5rem',
-                backgroundColor: status === 'success' ? '#00c853' : status === 'error' ? '#06DFA6' : 'var(--text-color)',
+                backgroundColor: status === 'success' ? 'var(--sulu-600, #499d13)' : status === 'error' ? 'var(--accent-color)' : 'var(--text-color)',
+                color: status === 'idle' || status === 'sending' ? 'var(--bg-color)' : 'var(--accent-contrast)',
             }}
         >
             <AnimatePresence mode="wait">
@@ -285,7 +286,7 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                                     <a href="tel:+88001887695162" style={{
                                         fontSize: 'clamp(1rem, 1.5vw, 1.2rem)',
                                         fontWeight: 700,
-                                        color: '#06DFA6',
+                                        color: 'var(--accent-color)',
                                         textDecoration: 'none',
                                         letterSpacing: '-0.02em',
                                         marginTop: 'auto'
@@ -353,8 +354,8 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                                         animate={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
                                         style={{
                                             height: '100%',
-                                            backgroundColor: '#06DFA6',
-                                            boxShadow: '0 0 10px #06DFA6'
+                                            backgroundColor: 'var(--accent-color)',
+                                            boxShadow: '0 0 10px var(--accent-color)'
                                         }}
                                     />
                                 </div>
@@ -368,7 +369,7 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                                             <motion.circle
                                                 key={i}
                                                 r="1.5"
-                                                fill="#06DFA6"
+                                                fill="var(--accent-color)"
                                                 animate={{
                                                     x: [`${Math.random() * 100}%`, `${Math.random() * 100}%`],
                                                     y: [`${Math.random() * 100}%`, `${Math.random() * 100}%`],
@@ -406,7 +407,7 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                                                 <div style={{ marginBottom: '2.5rem' }}>
                                                     <label htmlFor={`${steps[currentStep].id}-input`}>
                                                         <motion.span
-                                                            animate={{ opacity: 0.8, color: '#06DFA6' }}
+                                                            animate={{ opacity: 0.8, color: 'var(--accent-color)' }}
                                                             style={{ fontSize: '10px', fontWeight: 900, display: 'block', letterSpacing: '0.2rem', marginBottom: '1rem', textTransform: 'uppercase' }}
                                                         >
                                                             {steps[currentStep].label}
@@ -440,7 +441,7 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                                                     )}
                                                     <motion.div
                                                         layoutId="contact-focus-line"
-                                                        style={{ height: '2px', backgroundColor: '#06DFA6', width: '100%', marginTop: '-1px' }}
+                                                        style={{ height: '2px', backgroundColor: 'var(--accent-color)', width: '100%', marginTop: '-1px' }}
                                                     />
                                                 </div>
 
@@ -455,7 +456,7 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                                                 <div key={step.id} style={{ position: 'relative' }}>
                                                     <label htmlFor={`${step.id}-input`}>
                                                         <motion.span
-                                                            animate={{ opacity: isFocused === step.id ? 0.8 : 0.2, color: isFocused === step.id ? '#06DFA6' : 'var(--text-color)' }}
+                                                            animate={{ opacity: isFocused === step.id ? 0.8 : 0.2, color: isFocused === step.id ? 'var(--accent-color)' : 'var(--text-color)' }}
                                                             style={{ fontSize: '9px', fontWeight: 900, position: 'absolute', top: '-0.8rem', left: 0, letterSpacing: '0.1em' }}
                                                         >
                                                             {step.label}
@@ -489,7 +490,7 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                                                     )}
                                                     {isFocused === step.id && (
                                                         <motion.div layoutId="contact-focus-line"
-                                                            style={{ position: 'absolute', bottom: '-1px', left: 0, height: '2px', backgroundColor: '#06DFA6', width: '100%', zIndex: 3 }}
+                                                            style={{ position: 'absolute', bottom: '-1px', left: 0, height: '2px', backgroundColor: 'var(--accent-color)', width: '100%', zIndex: 3 }}
                                                         />
                                                     )}
                                                 </div>
@@ -542,7 +543,7 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                         <div className="contact-links-row">
                             <motion.div whileHover={{ x: 5 }} transition={{ type: 'spring', stiffness: 400 }}>
                                 <span style={{ fontSize: '9px', fontWeight: 800, opacity: 0.2, letterSpacing: '0.2rem', display: 'block', marginBottom: '0.6rem' }}>PRIMARY_UPLINK</span>
-                                <a href="mailto:contact@Badalux.com" style={{ fontSize: '14px', fontWeight: 700, color: '#06DFA6', textDecoration: 'none', borderBottom: '1px solid currentColor', paddingBottom: '2px' }}>CONTACT@BadalUX.COM</a>
+                                <a href="mailto:info.badalislam@gmail.com" style={{ fontSize: '14px', fontWeight: 700, color: 'var(--accent-color)', textDecoration: 'none', borderBottom: '1px solid currentColor', paddingBottom: '2px' }}>info.badalislam@gmail.com</a>
                             </motion.div>
                             <motion.div whileHover={{ x: 5 }} transition={{ type: 'spring', stiffness: 400 }}>
                                 <span style={{ fontSize: '9px', fontWeight: 800, opacity: 0.2, letterSpacing: '0.2rem', display: 'block', marginBottom: '0.6rem' }}>LOCATION</span>

@@ -37,7 +37,7 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                     <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 'clamp(1.5rem, 8vw, 4rem)', alignItems: 'center', width: '100%' }}>
                         <motion.div style={{ marginTop: '-4rem' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
-                                <div style={{ width: '40px', height: '1px', backgroundColor: '#06DFA6' }} />
+                                <div style={{ width: '40px', height: '1px', backgroundColor: 'var(--accent-color)' }} />
                                 <span style={{ fontSize: '10px', fontWeight: 900, letterSpacing: '0.4em', textTransform: 'uppercase', opacity: 0.4 }}>
                                     Identity Protocol v4.0
                                 </span>
@@ -45,7 +45,7 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
 
                             <h1 style={{ fontSize: 'clamp(2.2rem, 8vw, 5rem)', fontWeight: 900, lineHeight: 0.9, letterSpacing: '-0.05em', textTransform: 'uppercase', margin: '0 0 clamp(1.5rem, 5vw, 3rem) -0.05em' }}>
                                 The Systems <br />
-                                <span style={{ color: '#06DFA6' }}>Manifesto.</span>
+                                <span style={{ color: 'var(--accent-color)' }}>Manifesto.</span>
                             </h1>
 
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'clamp(1rem, 6vw, 3rem)', maxWidth: '1000px', marginBottom: '3rem' }}>
@@ -103,57 +103,40 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                 marginLeft: 'auto',
                                 position: 'relative',
                                 display: 'flex',
-                                alignItems: 'center',
+                                alignItems: 'flex-end',
                                 justifyContent: 'center',
-                                overflow: 'hidden',
-                                clipPath: 'polygon(15% 0%, 100% 0%, 100% 85%, 85% 100%, 0% 100%, 0% 15%)'
+                                overflow: 'visible',
+                                backgroundColor: 'transparent',
                             }}>
+                                {/* Deep Corporate Sulu Studio Center Glow (fades smoothly to transparent before edges) */}
+                                <div style={{
+                                    position: 'absolute',
+                                    inset: 0,
+                                    background: 'var(--portrait-glow)',
+                                    pointerEvents: 'none',
+                                    zIndex: 0
+                                }} />
+
                                 <motion.img
-                                    src="/About_Self.png"
+                                    src="/badal-portrait.webp"
                                     alt="Md Badal Islam — Performance Marketing & Analytics Specialist"
                                     loading="eager"
                                     fetchPriority="high"
-                                    width="480"
-                                    height="580"
-                                    initial={{ scale: 1.1, filter: 'grayscale(1) brightness(0.4)' }}
-                                    whileInView={{
-                                        scale: 1,
-                                        filter: theme === 'dark' ? 'grayscale(0.5) brightness(0.9) contrast(1.1)' : 'grayscale(0.3) brightness(1) contrast(1)'
-                                    }}
-                                    transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1] }}
+                                    initial={{ opacity: 0, scale: 1.02 }}
+                                    whileInView={{ opacity: 1, scale: 1 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                                     style={{
-                                        width: 'calc(100% + 4px)',
-                                        height: 'calc(100% + 4px)',
-                                        marginLeft: '-2px',
-                                        marginTop: '-2px',
-                                        objectFit: 'cover',
-                                        objectPosition: 'top center',
-                                        willChange: 'filter, transform',
-                                        transform: 'translateZ(0)'
+                                        position: 'relative',
+                                        zIndex: 1,
+                                        width: '100%',
+                                        height: '100%',
+                                        objectFit: 'contain',
+                                        objectPosition: 'bottom center',
+                                        WebkitMaskImage: 'linear-gradient(to bottom, #000 88%, transparent 100%)',
+                                        maskImage: 'linear-gradient(to bottom, #000 88%, transparent 100%)',
                                     }}
                                 />
-
-                                {/* Creative Overlay Grid (Homepage Style) */}
-                                <div style={{
-                                    position: 'absolute',
-                                    inset: '3px',
-                                    backgroundImage: `radial-gradient(circle, rgba(var(--text-color-rgb), 0.1) 1px, transparent 1px)`,
-                                    backgroundSize: '30px 30px',
-                                    opacity: 0.3,
-                                    pointerEvents: 'none',
-                                    zIndex: 2
-                                }} />
-
-                                {/* Cinematic Overlay (Homepage Style) */}
-                                <div style={{
-                                    position: 'absolute',
-                                    inset: '-2px',
-                                    background: 'linear-gradient(to bottom, transparent 50%, var(--bg-color))',
-                                    pointerEvents: 'none',
-                                    zIndex: 4
-                                }} />
-
-
                             </div>
 
                             {/* Technical Status Overlay (External to Clip) */}
@@ -162,14 +145,14 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                 bottom: '0px',
                                 right: 'clamp(-20px, calc(-5vw + 20px), 0px)',
                                 padding: '16px 24px',
-                                backgroundColor: 'rgba(0,0,0,0.85)',
+                                backgroundColor: 'rgba(19, 44, 7, 0.88)',
                                 backdropFilter: 'blur(10px)',
                                 borderRadius: '0',
                                 zIndex: 10,
                                 clipPath: 'polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)'
                             }}>
-                                <div style={{ fontSize: '9px', fontWeight: 900, color: '#06DFA6', letterSpacing: '2px', marginBottom: '4px' }}>CORE_IDENTITY</div>
-                                <div style={{ fontSize: '13px', fontWeight: 800, color: 'white', textTransform: 'uppercase' }}>Md Badal Islam</div>
+                                <div style={{ fontSize: '9px', fontWeight: 900, color: 'var(--sulu-300, #abee77)', letterSpacing: '2px', marginBottom: '4px' }}>CORE_IDENTITY</div>
+                                <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--sulu-50, #f2fde8)', textTransform: 'uppercase' }}>Md Badal Islam</div>
                             </div>
                         </motion.div>
                     </div>
@@ -203,7 +186,7 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                             {/* Systems Card */}
                             <SwiperSlide>
                                 <motion.div className="capability-card" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                                    <span style={{ fontSize: '9px', fontWeight: 900, color: '#06DFA6', letterSpacing: '0.2em', display: 'block', marginBottom: '1.2rem' }}>01_CORE_ENGINEERING</span>
+                                    <span style={{ fontSize: '9px', fontWeight: 900, color: 'var(--accent-color)', letterSpacing: '0.2em', display: 'block', marginBottom: '1.2rem' }}>01_CORE_ENGINEERING</span>
                                     <h3 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>Systems Logic</h3>
                                     <p style={{ opacity: 0.5, lineHeight: 1.7, marginBottom: '2rem', fontWeight: 300 }}>
                                         Rigorous background in <strong>C/C++ and Java</strong> from <strong>BSc in CSE</strong>.
@@ -220,7 +203,7 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                             {/* Plugin Card */}
                             <SwiperSlide>
                                 <motion.div className="capability-card" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}>
-                                    <span style={{ fontSize: '9px', fontWeight: 900, color: '#06DFA6', letterSpacing: '0.2em', display: 'block', marginBottom: '1.2rem' }}>02_WP_ARCHITECTURE</span>
+                                    <span style={{ fontSize: '9px', fontWeight: 900, color: 'var(--accent-color)', letterSpacing: '0.2em', display: 'block', marginBottom: '1.2rem' }}>02_WP_ARCHITECTURE</span>
                                     <h3 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>Plugin Mastery</h3>
                                     <p style={{ opacity: 0.5, lineHeight: 1.7, marginBottom: '2rem', fontWeight: 300 }}>
                                         Expert-level <strong>WordPress Plugin Engineering</strong>.
@@ -237,7 +220,7 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                             {/* AI & Frontend Card */}
                             <SwiperSlide>
                                 <motion.div className="capability-card" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
-                                    <span style={{ fontSize: '9px', fontWeight: 900, color: '#06DFA6', letterSpacing: '0.2em', display: 'block', marginBottom: '1.2rem' }}>03_VIBE_CODE_AI</span>
+                                    <span style={{ fontSize: '9px', fontWeight: 900, color: 'var(--accent-color)', letterSpacing: '0.2em', display: 'block', marginBottom: '1.2rem' }}>03_VIBE_CODE_AI</span>
                                     <h3 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>Hyper-Web</h3>
                                     <p style={{ opacity: 0.5, lineHeight: 1.7, marginBottom: '2rem', fontWeight: 300 }}>
                                         High-concept <strong>React & Next.js</strong> development infused with AI Automation.
@@ -280,8 +263,8 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                 viewport={{ once: true }}
                                 style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}
                             >
-                                <span style={{ width: '30px', height: '1px', backgroundColor: '#06DFA6' }} />
-                                <span style={{ fontSize: '10px', fontWeight: 900, color: '#06DFA6', letterSpacing: '0.4em', textTransform: 'uppercase' }}>
+                                <span style={{ width: '30px', height: '1px', backgroundColor: 'var(--accent-color)' }} />
+                                <span style={{ fontSize: '10px', fontWeight: 900, color: 'var(--accent-color)', letterSpacing: '0.4em', textTransform: 'uppercase' }}>
                                     INTERNAL_ACADEMIC_AUDIT_v4.2
                                 </span>
                             </motion.div>
@@ -302,7 +285,7 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                     }}
                                 >
                                     The <br />
-                                    <span style={{ color: '#06DFA6' }}>Daffodil</span> <br />
+                                    <span style={{ color: 'var(--accent-color)' }}>Daffodil</span> <br />
                                     Protocol.
                                 </motion.h2>
 
@@ -384,7 +367,7 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                         left: 0,
                                         width: '100%',
                                         height: '2px',
-                                        backgroundColor: '#06DFA6',
+                                        backgroundColor: 'var(--accent-inverted)',
                                         opacity: 0.1,
                                         zIndex: 3
                                     }}
@@ -401,7 +384,7 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                 <div style={{ marginBottom: 'auto' }}>
                                     <div style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', fontWeight: 900, letterSpacing: '-0.04em', lineHeight: 1, textTransform: 'uppercase' }}>
                                         BSc in <br />
-                                        <span style={{ color: '#06DFA6' }}>CSE</span>
+                                        <span style={{ color: 'var(--accent-inverted)' }}>CSE</span>
                                     </div>
                                     <div style={{ fontSize: '14px', fontWeight: 700, marginTop: '2rem', opacity: 0.6 }}>DAFFODIL INTERNATIONAL UNIVERSITY</div>
                                 </div>
@@ -414,7 +397,7 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                         </div>
                                         <div>
                                             <div style={{ fontSize: '8px', fontWeight: 900, opacity: 0.3, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Status</div>
-                                            <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#06DFA6' }}>COMPLETED</div>
+                                            <div style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--accent-inverted)' }}>COMPLETED</div>
                                         </div>
                                     </div>
                                 </div>
@@ -451,7 +434,7 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                             cursor: 'default'
                                         }}
                                     >
-                                        <div style={{ fontSize: '9px', fontWeight: 900, color: '#06DFA6', opacity: 0.6 }}>{mod.icon}</div>
+                                        <div style={{ fontSize: '9px', fontWeight: 900, color: 'var(--accent-color)', opacity: 0.6 }}>{mod.icon}</div>
                                         <div>
                                             <div style={{ fontSize: '8px', fontWeight: 800, opacity: 0.3, letterSpacing: '0.1em', marginBottom: '0.4rem' }}>{mod.code}</div>
                                             <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', lineHeight: 1.3 }}>{mod.label}</div>
@@ -527,7 +510,7 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                     >
                         <h2 style={{ fontSize: 'clamp(2.5rem, 10vw, 5rem)', fontWeight: 900, lineHeight: 0.9, letterSpacing: '-0.05em', marginBottom: '2rem', textTransform: 'uppercase' }}>
                             Ready to build <br />
-                            <span style={{ color: '#06DFA6' }}>the future?</span>
+                            <span style={{ color: 'var(--accent-color)' }}>the future?</span>
                         </h2>
 
                         <HoverButton

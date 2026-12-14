@@ -58,7 +58,7 @@ const HoverButton: React.FC<HoverButtonProps> = ({
     }
 
     const baseBg = isActive ? 'var(--accent-color)' : (variant === 'solid' ? 'var(--text-color)' : 'transparent');
-    const baseText = isActive ? '#fff' : (variant === 'solid' ? 'var(--bg-color)' : 'var(--text-color)');
+    const baseText = isActive ? 'var(--accent-contrast)' : (variant === 'solid' ? 'var(--bg-color)' : 'var(--text-color)');
     const border = isActive ? '1px solid var(--accent-color)' : (variant === 'solid' ? '1px solid transparent' : '1px solid var(--text-color)');
 
     const hoverBg = isActive ? 'var(--text-color)' : (variant === 'solid' ? 'var(--bg-color)' : 'var(--text-color)');

@@ -89,7 +89,7 @@ const TimelineEntry = ({
                         border: item.current ? '2px solid var(--accent-color)' : '1.5px solid var(--border-color)',
                         flexShrink: 0,
                         marginTop: '3px',
-                        boxShadow: item.current ? '0 0 0 3px rgba(var(--accent-color-rgb, 255,66,18),0.15)' : 'none',
+                        boxShadow: item.current ? '0 0 0 3px rgba(var(--accent-color-rgb, 171, 238, 119), 0.18)' : 'none',
                         zIndex: 1,
                         position: 'relative',
                     }}

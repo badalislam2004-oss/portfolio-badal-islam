@@ -237,7 +237,7 @@ const Preloader: React.FC<PreloaderProps> = ({ onComplete, theme }) => {
                                             width: '6px',
                                             height: '6px',
                                             borderRadius: '50%',
-                                            backgroundColor: 'var(--accent-color, #06DFA6)',
+                                            backgroundColor: 'var(--accent-color, #abee77)',
                                         }}
                                     />
                                     <span>{isTouch ? 'TAP ANYWHERE TO ENTER' : 'CLICK ANYWHERE TO ENTER'}</span>

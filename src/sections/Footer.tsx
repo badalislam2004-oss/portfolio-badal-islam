@@ -33,6 +33,15 @@ const Footer: React.FC<FooterProps> = () => {
         }
     };
 
+    const gridTitleStyle: React.CSSProperties = {
+        fontSize: '12px',
+        fontWeight: 800,
+        color: 'var(--accent-color)',
+        opacity: 1,
+        marginBottom: '1.5rem',
+        letterSpacing: '0.15em',
+    };
+
     const socialIcons = [
         { name: 'Facebook', url: 'https://www.facebook.com/Badal.hossain.81427', icon: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path> },
         { name: 'LinkedIn', url: 'https://www.linkedin.com/in/Badalhossain1278', icon: <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>, extra: <><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></> },
@@ -71,13 +80,14 @@ const Footer: React.FC<FooterProps> = () => {
             <motion.div
                 className="footer-watermark"
                 initial={{ opacity: 0 }}
-                whileInView={{ opacity: 0.03 }}
+                whileInView={{ opacity: 0.05 }}
                 transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] as any }}
                 viewport={{ once: false, amount: 0.2 }}
                 style={{
                     fontWeight: 900,
                     color: 'var(--text-color)',
-                    lineHeight: 0.7,
+                    lineHeight: 0.85,
+                    letterSpacing: '-0.04em',
                     pointerEvents: 'none',
                     whiteSpace: 'nowrap',
                     textTransform: 'uppercase',
@@ -85,7 +95,7 @@ const Footer: React.FC<FooterProps> = () => {
                     zIndex: 0
                 }}
             >
-                Badal UX
+                BADAL ISLAM
             </motion.div>
 
             <div className="container" style={{
@@ -115,11 +125,11 @@ const Footer: React.FC<FooterProps> = () => {
                     >
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', fontWeight: 900, fontSize: '1.25rem', letterSpacing: '-0.04em', textTransform: 'uppercase' }}>
                             <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                                <rect width="32" height="32" rx="7" fill="#4a4a4a" />
-                                <path d="M9 22L15 16L19 19L24 10" stroke="#06DFA6" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-                                <path d="M20 10H24V14" stroke="#06DFA6" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                                <rect width="32" height="32" rx="7" fill="var(--sulu-900, #2b5017)" />
+                                <path d="M9 22L15 16L19 19L24 10" stroke="var(--sulu-300, #abee77)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                                <path d="M20 10H24V14" stroke="var(--sulu-300, #abee77)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
-                            <span>Badal Islam<span style={{ color: '#06DFA6' }}>.</span></span>
+                            <span>Badal Islam<span style={{ color: 'var(--accent-color)' }}>.</span></span>
                         </div>
                     </motion.div>
 
@@ -142,7 +152,7 @@ const Footer: React.FC<FooterProps> = () => {
                                 variants={itemVariants}
                             >
                                 Let's Build<br />
-                                Something <span style={{ color: '#06DFA6' }}>Great</span>.
+                                Something <span style={{ color: 'var(--accent-color)' }}>Great</span>.
                             </motion.h2>
 
                             <motion.div
@@ -150,7 +160,7 @@ const Footer: React.FC<FooterProps> = () => {
                                 variants={itemVariants}
                             >
                                 <a
-                                    href="mailto:contact@Badalux.com"
+                                    href="mailto:info.badalislam@gmail.com"
                                     style={{
                                         fontSize: 'clamp(1.1rem, 3vw, 2.2rem)',
                                         color: 'var(--text-color)',
@@ -161,10 +171,10 @@ const Footer: React.FC<FooterProps> = () => {
                                         display: 'inline-block',
                                         transition: 'color 0.3s ease'
                                     }}
-                                    onMouseEnter={(e) => e.currentTarget.style.color = '#06DFA6'}
+                                    onMouseEnter={(e) => e.currentTarget.style.color = 'var(--accent-color)'}
                                     onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-color)'}
                                 >
-                                    contact@Badalux.com
+                                    info.badalislam@gmail.com
                                 </a>
                             </motion.div>
                         </div>
@@ -180,11 +190,11 @@ const Footer: React.FC<FooterProps> = () => {
                         >
                             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '14px', fontWeight: 900, fontSize: 'clamp(1.6rem, 3.2vw, 2.5rem)', letterSpacing: '-0.04em', textTransform: 'uppercase' }}>
                                 <svg width="42" height="42" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                                    <rect width="32" height="32" rx="7" fill="#4a4a4a" />
-                                    <path d="M9 22L15 16L19 19L24 10" stroke="#06DFA6" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-                                    <path d="M20 10H24V14" stroke="#06DFA6" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                                    <rect width="32" height="32" rx="7" fill="var(--sulu-900, #2b5017)" />
+                                    <path d="M9 22L15 16L19 19L24 10" stroke="var(--sulu-300, #abee77)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                                    <path d="M20 10H24V14" stroke="var(--sulu-300, #abee77)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
                                 </svg>
-                                <span>Badal Islam<span style={{ color: '#06DFA6' }}>.</span></span>
+                                <span>Badal Islam<span style={{ color: 'var(--accent-color)' }}>.</span></span>
                             </div>
                         </motion.div>
                     </div>
@@ -203,7 +213,7 @@ const Footer: React.FC<FooterProps> = () => {
                     }}
                 >
                     <motion.div className="footer-grid-item" variants={itemVariants}>
-                        <h4 className="footer-grid-title" style={{ fontSize: '11px', fontWeight: 600, opacity: 0.4, marginBottom: '1.5rem', letterSpacing: '0.15em' }}>SERVICES</h4>
+                        <h4 className="footer-grid-title" style={gridTitleStyle}>SERVICES</h4>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', opacity: 0.9, alignItems: 'inherit' }}>
                             {['Meta Ads', 'Google Ads', 'Google Analytics', 'Google Tracking', 'TikTok Marketing'].map((s) => (
                                 <span key={s} style={{ fontSize: '14px', fontWeight: 400 }}>{s}</span>
@@ -212,15 +222,15 @@ const Footer: React.FC<FooterProps> = () => {
                     </motion.div>
 
                     <motion.div className="footer-grid-item" variants={itemVariants}>
-                        <h4 className="footer-grid-title" style={{ fontSize: '11px', fontWeight: 600, opacity: 0.4, marginBottom: '1.5rem', letterSpacing: '0.15em' }}>NAVIGATION</h4>
+                        <h4 className="footer-grid-title" style={gridTitleStyle}>NAVIGATION</h4>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', alignItems: 'inherit' }}>
                             {[
                                 { label: 'Home', path: '/' },
                                 { label: 'My Works', path: '/works' },
-                                { label: 'About', path: '/about' },
+                                { label: 'About Us', path: '/about' },
                                 { label: 'Skills', path: '/skills' },
                                 { label: 'Contact', path: '/contact' }
-                            ].map((item, index) => (
+                            ].map((item) => (
                                 <Link
                                     key={item.path}
                                     to={item.path}
@@ -231,8 +241,7 @@ const Footer: React.FC<FooterProps> = () => {
                                         width: 'fit-content',
                                         fontWeight: 400,
                                         display: 'flex',
-                                        alignItems: 'baseline',
-                                        gap: '10px',
+                                        alignItems: 'center',
                                         transition: 'all 0.3s ease'
                                     }}
                                     onMouseEnter={(e) => {
@@ -244,7 +253,6 @@ const Footer: React.FC<FooterProps> = () => {
                                         e.currentTarget.style.paddingLeft = '0';
                                     }}
                                 >
-                                    <span style={{ fontSize: '9px', fontWeight: 600, opacity: 0.3, fontFamily: 'monospace' }}>00{index + 1}</span>
                                     {item.label}
                                 </Link>
                             ))}
@@ -252,7 +260,7 @@ const Footer: React.FC<FooterProps> = () => {
                     </motion.div>
 
                     <motion.div className="footer-grid-item" variants={itemVariants}>
-                        <h4 className="footer-grid-title" style={{ fontSize: '11px', fontWeight: 600, opacity: 0.4, marginBottom: '1.5rem', letterSpacing: '0.15em' }}>CONNECT</h4>
+                        <h4 className="footer-grid-title" style={gridTitleStyle}>CONNECT</h4>
                         <div style={{
                             display: 'flex',
                             flexDirection: 'row',
@@ -268,7 +276,7 @@ const Footer: React.FC<FooterProps> = () => {
                                     rel="noopener noreferrer"
                                     aria-label={social.name}
                                     title={social.name}
-                                    whileHover={{ scale: 1.1, color: '#06DFA6' }}
+                                    whileHover={{ scale: 1.1, color: 'var(--accent-color)' }}
                                     style={{
                                         color: 'var(--text-color)',
                                         display: 'flex',
@@ -287,7 +295,7 @@ const Footer: React.FC<FooterProps> = () => {
                     </motion.div>
 
                     <motion.div className="footer-grid-item" variants={itemVariants}>
-                        <h4 className="footer-grid-title" style={{ fontSize: '11px', fontWeight: 600, opacity: 0.4, marginBottom: '1.5rem', letterSpacing: '0.15em' }}>OFFICE</h4>
+                        <h4 className="footer-grid-title" style={gridTitleStyle}>OFFICE</h4>
                         <p style={{ fontSize: '14px', opacity: 0.9, lineHeight: 1.6 }}>
                             Dhaka, Bangladesh<br />
                             Remote Globally<br />

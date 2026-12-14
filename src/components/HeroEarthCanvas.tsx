@@ -24,6 +24,85 @@ function latLonToVec3(lat: number, lon: number, radius: number): THREE.Vector3 {
   );
 }
 
+function createSatellite(isWhiteTheme: boolean): { group: THREE.Group; beaconMat: THREE.MeshBasicMaterial } {
+  const satellite = new THREE.Group();
+
+  const accentHex = isWhiteTheme ? 0x499d13 : 0xabee77;
+  const bodyHex = isWhiteTheme ? 0x132c07 : 0xf2fde8;
+  const trimHex = isWhiteTheme ? 0x305f15 : 0x61c51d;
+  const panelFrameHex = isWhiteTheme ? 0x132c07 : 0x2b5017;
+
+  // Main satellite bus
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(0.14, 0.19, 0.14),
+    new THREE.MeshBasicMaterial({ color: bodyHex })
+  );
+  satellite.add(body);
+
+  // Accent band around bus
+  const band = new THREE.Mesh(
+    new THREE.BoxGeometry(0.15, 0.045, 0.15),
+    new THREE.MeshBasicMaterial({ color: accentHex })
+  );
+  satellite.add(band);
+
+  // Solar array boom spanning along Z
+  const boom = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.011, 0.011, 0.72, 8),
+    new THREE.MeshBasicMaterial({ color: trimHex })
+  );
+  boom.rotation.x = Math.PI / 2;
+  satellite.add(boom);
+
+  // Twin solar wings with crisp frame borders
+  const panelGeo = new THREE.BoxGeometry(0.15, 0.014, 0.25);
+  const panelMat = new THREE.MeshBasicMaterial({ color: accentHex });
+  const frameGeo = new THREE.EdgesGeometry(panelGeo);
+  const frameMat = new THREE.LineBasicMaterial({ color: panelFrameHex, transparent: true, opacity: 0.75 });
+
+  [-0.24, 0.24].forEach((zOffset) => {
+    const wing = new THREE.Mesh(panelGeo, panelMat);
+    wing.position.set(0, 0, zOffset);
+    wing.rotation.x = 0.25;
+    wing.add(new THREE.LineSegments(frameGeo, frameMat));
+    satellite.add(wing);
+  });
+
+  // Earth-facing parabolic dish (-X points toward globe center)
+  const dish = new THREE.Mesh(
+    new THREE.ConeGeometry(0.075, 0.055, 16, 1, true),
+    new THREE.MeshBasicMaterial({
+      color: trimHex,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.9,
+    })
+  );
+  dish.rotation.z = -Math.PI / 2;
+  dish.position.set(-0.1, 0, 0);
+  satellite.add(dish);
+
+  // Telemetry mast + pulsing status beacon on outer (+X) side
+  const mast = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.008, 0.008, 0.08, 6),
+    new THREE.MeshBasicMaterial({ color: bodyHex })
+  );
+  mast.rotation.z = Math.PI / 2;
+  mast.position.set(0.11, 0, 0);
+  satellite.add(mast);
+
+  const beaconMat = new THREE.MeshBasicMaterial({
+    color: accentHex,
+    transparent: true,
+    opacity: 1,
+  });
+  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 10), beaconMat);
+  beacon.position.set(0.155, 0, 0);
+  satellite.add(beacon);
+
+  return { group: satellite, beaconMat };
+}
+
 const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false }) => {
   const mountRef = useRef<HTMLDivElement>(null);
 
@@ -56,7 +135,7 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
     // 1. Subtle Inner Core Sphere
     const coreGeo = new THREE.SphereGeometry(radius * 0.985, 48, 48);
     const coreMat = new THREE.MeshBasicMaterial({
-      color: isWhiteTheme ? 0xe9eceb : 0x111214,
+      color: isWhiteTheme ? 0xe2facd : 0x132c07,
       transparent: true,
       opacity: isWhiteTheme ? 0.35 : 0.72,
     });
@@ -65,20 +144,20 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
     // 2. Subtle Latitude/Longitude Wireframe
     const wireGeo = new THREE.SphereGeometry(radius * 1.002, 24, 16);
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0x4a4a4a,
+      color: isWhiteTheme ? 0x397813 : 0x2b5017,
       wireframe: true,
       transparent: true,
-      opacity: isWhiteTheme ? 0.16 : 0.24,
+      opacity: isWhiteTheme ? 0.16 : 0.28,
     });
     globeGroup.add(new THREE.Mesh(wireGeo, wireMat));
 
-    // 3. Fibonacci Dot-Matrix Continents (#06DFA6 & #4a4a4a)
+    // 3. Fibonacci Dot-Matrix Continents (Sulu palette)
     const dotCount = 1800;
     const dotPos = new Float32Array(dotCount * 3);
     const dotCol = new Float32Array(dotCount * 3);
-    const cMint = new THREE.Color('#06DFA6');
-    const cGrey = new THREE.Color(isWhiteTheme ? '#4a4a4a' : '#6c6c6c');
-    const cMuted = new THREE.Color(isWhiteTheme ? '#b8b8b8' : '#2e2e2e');
+    const cAccent = new THREE.Color(isWhiteTheme ? '#499d13' : '#abee77');
+    const cMid = new THREE.Color(isWhiteTheme ? '#305f15' : '#61c51d');
+    const cMuted = new THREE.Color(isWhiteTheme ? '#c7f5a1' : '#2b5017');
 
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < dotCount; i++) {
@@ -96,7 +175,7 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
       dotPos[i * 3 + 1] = y * radius * 1.008;
       dotPos[i * 3 + 2] = z * radius * 1.008;
 
-      const c = cluster > 0.48 ? cMint : cluster > 0.05 ? cGrey : cMuted;
+      const c = cluster > 0.48 ? cAccent : cluster > 0.05 ? cMid : cMuted;
       dotCol[i * 3] = c.r;
       dotCol[i * 3 + 1] = c.g;
       dotCol[i * 3 + 2] = c.b;
@@ -117,20 +196,46 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
       )
     );
 
-    // 4. Orbital Ad-Network Rings
+    // 4. Orbital Ad-Network Rings & Orbiting Satellite
+    const satelliteOrbitRadius = radius * 1.28;
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x06dfa6,
+      color: isWhiteTheme ? 0x499d13 : 0xabee77,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.34,
     });
-    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.28, 0.006, 12, 120), ringMat);
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(satelliteOrbitRadius, 0.006, 12, 120), ringMat);
     ring1.rotation.x = Math.PI / 2.4;
     ring1.rotation.y = 0.35;
     globeGroup.add(ring1);
 
+    const satelliteOrbitPlane = new THREE.Group();
+    satelliteOrbitPlane.rotation.x = ring1.rotation.x;
+    satelliteOrbitPlane.rotation.y = ring1.rotation.y;
+    globeGroup.add(satelliteOrbitPlane);
+
+    const satellitePivot = new THREE.Group();
+    satelliteOrbitPlane.add(satellitePivot);
+
+    const { group: satellite, beaconMat: satelliteBeaconMat } = createSatellite(isWhiteTheme);
+    satellite.position.set(satelliteOrbitRadius, 0, 0);
+    satellitePivot.add(satellite);
+
+    // Trailing orbital wake arc right behind the satellite
+    const wakeMat = new THREE.MeshBasicMaterial({
+      color: isWhiteTheme ? 0x499d13 : 0xabee77,
+      transparent: true,
+      opacity: 0.55,
+    });
+    const satelliteWake = new THREE.Mesh(
+      new THREE.TorusGeometry(satelliteOrbitRadius, 0.011, 8, 32, Math.PI * 0.18),
+      wakeMat
+    );
+    satelliteWake.rotation.z = -Math.PI * 0.18;
+    satellitePivot.add(satelliteWake);
+
     const ring2 = new THREE.Mesh(
       new THREE.TorusGeometry(radius * 1.42, 0.004, 12, 120),
-      new THREE.MeshBasicMaterial({ color: 0x4a4a4a, transparent: true, opacity: 0.28 })
+      new THREE.MeshBasicMaterial({ color: isWhiteTheme ? 0x305f15 : 0x397813, transparent: true, opacity: 0.32 })
     );
     ring2.rotation.x = Math.PI / 1.8;
     ring2.rotation.y = -0.45;
@@ -141,7 +246,7 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
     cityVecs.forEach((pos) => {
       const beacon = new THREE.Mesh(
         new THREE.SphereGeometry(0.042, 12, 12),
-        new THREE.MeshBasicMaterial({ color: 0x06dfa6 })
+        new THREE.MeshBasicMaterial({ color: isWhiteTheme ? 0x499d13 : 0xabee77 })
       );
       beacon.position.copy(pos);
       globeGroup.add(beacon);
@@ -161,13 +266,13 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
       globeGroup.add(
         new THREE.Line(
           new THREE.BufferGeometry().setFromPoints(curve.getPoints(48)),
-          new THREE.LineBasicMaterial({ color: 0x06dfa6, transparent: true, opacity: 0.48 })
+          new THREE.LineBasicMaterial({ color: isWhiteTheme ? 0x499d13 : 0xabee77, transparent: true, opacity: 0.48 })
         )
       );
 
       const packet = new THREE.Mesh(
         new THREE.SphereGeometry(0.032, 10, 10),
-        new THREE.MeshBasicMaterial({ color: isWhiteTheme ? 0x4a4a4a : 0xffffff })
+        new THREE.MeshBasicMaterial({ color: isWhiteTheme ? 0x132c07 : 0xf2fde8 })
       );
       globeGroup.add(packet);
       arcPulses.push({ curve, packet, speed: 0.22 + idx * 0.05, offset: idx * 0.2 });
@@ -203,6 +308,9 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
       globeGroup.rotation.x += (0.22 + targetMouseY - globeGroup.rotation.x) * 0.05;
       ring1.rotation.z = t * 0.08;
       ring2.rotation.z = -t * 0.06;
+      satellitePivot.rotation.z = t * 0.42;
+      satellite.rotation.x = Math.sin(t * 1.2) * 0.08;
+      satelliteBeaconMat.opacity = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 5.0));
 
       arcPulses.forEach(({ curve, packet, speed, offset }) => {
         packet.position.copy(curve.getPointAt((t * speed + offset) % 1));

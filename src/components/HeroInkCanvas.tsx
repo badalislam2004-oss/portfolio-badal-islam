@@ -195,9 +195,9 @@ void main() {
     float edge = clamp(length(vec2(gx, gy)) * 6.0, 0.0, 1.0);
 
     if (uDark > 0.5) {
-        // Reference-matched Night & Champagne Glitter shader
-        vec3 night = vec3(0.059, 0.059, 0.067); // #0F0F11
-        night += 0.016 * (1.0 - smoothstep(0.1, 0.85, length(uv - 0.5) * 1.3));
+        // Sulu-950 Night & Sulu-300 Sparkle shader
+        vec3 night = vec3(0.0745, 0.1725, 0.0275); // #132c07
+        night += 0.024 * (1.0 - smoothstep(0.1, 0.85, length(uv - 0.5) * 1.3));
         night += (noise(uv * vec2(uAspect, 1.0) * 300.0) - 0.5) * 0.01;
 
         vec2 p = vec2(uv.x * uAspect, uv.y);
@@ -216,22 +216,22 @@ void main() {
         vec2 qa = uv - vel * pa * T;
         vec2 qb = uv - vel * pb * T;
         float cover = 1.0 - exp(-d * 2.0);
-        vec3 tint = vec3(0.96, 0.85, 0.64);
+        vec3 tint = vec3(0.6706, 0.9333, 0.4667); // #abee77 (Sulu 300)
         float dens = cover * 0.78;
         float g = glit(qa, sa, dens, n) * wa + glit(qb, sb, dens, n) * wb;
 
-        vec3 col = night + tint * cover * 0.075 + tint * g;
+        vec3 col = night + tint * cover * 0.09 + tint * g;
         outColor = vec4(clamp(col, 0.0, 1.0), 1.0);
         return;
     }
 
-    // White / paper theme with full-black capillary ink wisps
-    vec3 paper = vec3(0.9804, 0.9686, 0.9412); // #FAF7F0
-    paper -= 0.022 * smoothstep(0.35, 1.0, length(uv - 0.5) * 1.3);
+    // Sulu-50 paper theme with Sulu-800/950 capillary ink wisps
+    vec3 paper = vec3(0.9490, 0.9922, 0.9098); // #f2fde8
+    paper -= 0.025 * smoothstep(0.35, 1.0, length(uv - 0.5) * 1.3);
     paper += (noise(uv * vec2(uAspect, 1.0) * 300.0) - 0.5) * 0.01;
 
-    vec3 thin = vec3(0.16, 0.16, 0.16);
-    vec3 thick = vec3(0.0, 0.0, 0.0);
+    vec3 thin = vec3(0.1882, 0.3725, 0.0824); // #305f15 (Sulu 800)
+    vec3 thick = vec3(0.0745, 0.1725, 0.0275); // #132c07 (Sulu 950)
     float cover = 1.0 - exp(-d * 1.75);
     vec3 ink = mix(thin, thick, smoothstep(0.12, 0.78, d));
 
