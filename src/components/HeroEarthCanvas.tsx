@@ -133,12 +133,16 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
 
     const radius = 1.48;
 
-    // 1. Shaded Cosmic Sulu Planet Core (lit #abee77/#81df3c side + deep shadow side)
-    const ambientLight = new THREE.AmbientLight(0x132c07, 0.7);
+    // 1. Shaded Cosmic Sulu Planet Core (deep right-side rim light + rolling orbital light)
+    const ambientLight = new THREE.AmbientLight(0x132c07, 0.55);
     scene.add(ambientLight);
-    const rimLight = new THREE.DirectionalLight(0xabee77, 2.4);
-    rimLight.position.set(4.5, 2.2, 3.5);
+    const rimLight = new THREE.DirectionalLight(0xc7f5a1, 3.2);
+    rimLight.position.set(6.0, 1.5, 2.2);
     scene.add(rimLight);
+
+    const rollingLight = new THREE.PointLight(0xabee77, 4.5, 10, 1.5);
+    rollingLight.position.set(3.8, 0.8, 2.0);
+    globeGroup.add(rollingLight);
 
     const coreGeo = new THREE.SphereGeometry(radius * 0.985, 48, 48);
     const coreMat = new THREE.MeshPhongMaterial({
@@ -333,6 +337,13 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
       satellitePivot.rotation.z = t * 0.42;
       satellite.rotation.x = Math.sin(t * 1.2) * 0.08;
       satelliteBeaconMat.opacity = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 5.0));
+
+      // Rolling light orbiting smoothly around the planet
+      rollingLight.position.set(
+        Math.cos(t * 0.65) * (radius * 1.9),
+        Math.sin(t * 0.4) * (radius * 0.75),
+        Math.sin(t * 0.65) * (radius * 1.9)
+      );
 
       arcPulses.forEach(({ curve, packet, speed, offset }) => {
         packet.position.copy(curve.getPointAt((t * speed + offset) % 1));
