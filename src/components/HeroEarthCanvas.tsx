@@ -161,15 +161,41 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
     });
     globeGroup.add(new THREE.Mesh(coreGeo, coreMat));
 
-    // 2. Subtle Latitude/Longitude Wireframe
-    const wireGeo = new THREE.SphereGeometry(radius * 1.002, 24, 16);
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: isWhiteTheme ? 0x397813 : 0x2b5017,
-      wireframe: true,
+    // 2. Clean Latitude/Longitude Quad Grid (no diagonal triangle lines)
+    const gridMat = new THREE.LineBasicMaterial({
+      color: 0x81df3c,
       transparent: true,
-      opacity: isWhiteTheme ? 0.16 : 0.28,
+      opacity: 0.22,
     });
-    globeGroup.add(new THREE.Mesh(wireGeo, wireMat));
+    const gridR = radius * 1.003;
+    // Latitude parallels
+    [-60, -30, 0, 30, 60].forEach((latDeg) => {
+      const phi = (90 - latDeg) * (Math.PI / 180);
+      const rLat = Math.sin(phi) * gridR;
+      const yLat = Math.cos(phi) * gridR;
+      const pts: THREE.Vector3[] = [];
+      for (let i = 0; i <= 64; i++) {
+        const a = (i / 64) * Math.PI * 2;
+        pts.push(new THREE.Vector3(Math.cos(a) * rLat, yLat, Math.sin(a) * rLat));
+      }
+      globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), gridMat));
+    });
+    // Longitude meridians
+    for (let m = 0; m < 12; m++) {
+      const lon = (m / 12) * Math.PI * 2;
+      const pts: THREE.Vector3[] = [];
+      for (let i = 0; i <= 48; i++) {
+        const phi = (i / 48) * Math.PI;
+        pts.push(
+          new THREE.Vector3(
+            Math.sin(phi) * Math.cos(lon) * gridR,
+            Math.cos(phi) * gridR,
+            Math.sin(phi) * Math.sin(lon) * gridR
+          )
+        );
+      }
+      globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), gridMat));
+    }
 
     // 3. Fibonacci Dot-Matrix Continents (Sulu palette)
     const dotCount = 1800;
@@ -216,25 +242,28 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
       )
     );
 
-    // 4. Layered Concentric Saturn-Style Rings & Orbiting Satellite
+    // 4. Soft Glowing Concentric Saturn-Style Ribbon Rings & Orbiting Satellite
     const satelliteOrbitRadius = radius * 1.38;
     const ringConfigs = [
-      { r: radius * 1.24, tube: 0.008, opacity: 0.38 },
-      { r: radius * 1.38, tube: 0.011, opacity: 0.45 },
-      { r: radius * 1.52, tube: 0.007, opacity: 0.28 },
-      { r: radius * 1.66, tube: 0.005, opacity: 0.18 },
+      { inner: radius * 1.18, outer: radius * 1.24, opacity: 0.22, color: 0x81df3c },
+      { inner: radius * 1.27, outer: radius * 1.35, opacity: 0.28, color: 0xabee77 },
+      { inner: radius * 1.38, outer: radius * 1.45, opacity: 0.18, color: 0x61c51d },
+      { inner: radius * 1.49, outer: radius * 1.56, opacity: 0.12, color: 0x81df3c },
+      { inner: radius * 1.60, outer: radius * 1.66, opacity: 0.08, color: 0xabee77 },
     ];
     const ringTiltX = Math.PI / 2.35;
     const ringTiltY = -0.38;
 
     const ringMeshes: THREE.Mesh[] = [];
-    ringConfigs.forEach((cfg, idx) => {
+    ringConfigs.forEach((cfg) => {
       const rMesh = new THREE.Mesh(
-        new THREE.TorusGeometry(cfg.r, cfg.tube, 12, 140),
+        new THREE.RingGeometry(cfg.inner, cfg.outer, 128),
         new THREE.MeshBasicMaterial({
-          color: idx % 2 === 0 ? 0x81df3c : 0xabee77,
+          color: cfg.color,
           transparent: true,
           opacity: cfg.opacity,
+          side: THREE.DoubleSide,
+          depthWrite: false,
         })
       );
       rMesh.rotation.x = ringTiltX;
