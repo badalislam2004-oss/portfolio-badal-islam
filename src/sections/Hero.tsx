@@ -51,14 +51,14 @@ const Hero: React.FC<HeroProps> = () => {
                 userSelect: 'none',
             } as React.CSSProperties}
         >
-            {/* Atmospheric Cosmic Background Lighting & Subtle Scanline Texture */}
+            {/* Atmospheric Cosmic Background Lighting & Top-Right Sun Vibe */}
             <div
                 aria-hidden="true"
                 style={{
                     position: 'absolute',
                     inset: 0,
                     background:
-                        'radial-gradient(circle at 72% 48%, rgba(171, 238, 119, 0.14) 0%, rgba(73, 157, 19, 0.08) 28%, rgba(19, 44, 7, 0.28) 55%, #060805 85%)',
+                        'radial-gradient(circle at 92% 8%, rgba(255, 224, 140, 0.30) 0%, rgba(255, 185, 80, 0.12) 20%, rgba(171, 238, 119, 0.05) 42%, transparent 68%), radial-gradient(circle at 72% 48%, rgba(112, 184, 255, 0.12) 0%, rgba(14, 59, 110, 0.22) 38%, #060805 85%)',
                     pointerEvents: 'none',
                     zIndex: 0,
                 }}
