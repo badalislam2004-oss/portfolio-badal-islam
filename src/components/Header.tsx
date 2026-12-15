@@ -39,6 +39,9 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
 
     const shouldShow = !isInverted;
     const showStickyBackdrop = !isOpen && isScrolled;
+    const isOverDarkHero = isHome && !isScrolled && !isOpen;
+    const headerTextColor = isOverDarkHero ? '#f2fde8' : 'var(--text-color)';
+    const headerAccentColor = isOverDarkHero ? '#abee77' : 'var(--accent-color)';
     const headerBg = isOpen
         ? 'transparent'
         : showStickyBackdrop
@@ -63,7 +66,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                 right: 0,
                 zIndex: 600,
                 pointerEvents: 'none',
-                color: 'var(--text-color)',
+                color: headerTextColor,
             }}
         >
             <div
@@ -95,7 +98,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                             gap: '2px',
                             width: 'fit-content',
                             textDecoration: 'none',
-                            color: 'var(--text-color)',
+                            color: headerTextColor,
                             fontWeight: 900,
                             fontSize: 'clamp(1.15rem, 2vw, 1.55rem)',
                             letterSpacing: '0.02em',
@@ -106,7 +109,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                         className="header-logo"
                     >
                         <span>BADAL ISLAM</span>
-                        <span style={{ color: 'var(--accent-color)' }}>.</span>
+                        <span style={{ color: headerAccentColor }}>.</span>
                     </Link>
                 </div>
 
@@ -135,7 +138,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                                 cursor: 'pointer',
                                 padding: '8px 0',
                                 backgroundColor: 'transparent',
-                                color: 'var(--text-color)',
+                                color: headerTextColor,
                             }}
                         >
                             <div style={{ width: 'clamp(45px, 6vw, 55px)', overflow: 'hidden' }}>
