@@ -161,16 +161,6 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
     });
     globeGroup.add(new THREE.Mesh(coreGeo, coreMat));
 
-    // Deep Atmospheric Glow Halo around the Earth
-    const haloGeo = new THREE.SphereGeometry(radius * 1.075, 48, 48);
-    const haloMat = new THREE.MeshBasicMaterial({
-      color: 0x61c51d,
-      transparent: true,
-      opacity: 0.16,
-      side: THREE.BackSide,
-    });
-    globeGroup.add(new THREE.Mesh(haloGeo, haloMat));
-
     // 2. Subtle Latitude/Longitude Wireframe
     const wireGeo = new THREE.SphereGeometry(radius * 1.002, 24, 16);
     const wireMat = new THREE.MeshBasicMaterial({
