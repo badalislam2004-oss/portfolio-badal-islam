@@ -132,12 +132,21 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
 
     const radius = 2.35;
 
-    // 1. Subtle Inner Core Sphere
+    // 1. Shaded Cosmic Sulu Planet Core (lit #abee77/#81df3c side + deep shadow side)
+    const ambientLight = new THREE.AmbientLight(0x132c07, 0.7);
+    scene.add(ambientLight);
+    const rimLight = new THREE.DirectionalLight(0xabee77, 2.4);
+    rimLight.position.set(4.5, 2.2, 3.5);
+    scene.add(rimLight);
+
     const coreGeo = new THREE.SphereGeometry(radius * 0.985, 48, 48);
-    const coreMat = new THREE.MeshBasicMaterial({
-      color: isWhiteTheme ? 0xe2facd : 0x132c07,
+    const coreMat = new THREE.MeshPhongMaterial({
+      color: 0x397813,
+      emissive: 0x091603,
+      specular: 0xabee77,
+      shininess: 22,
       transparent: true,
-      opacity: isWhiteTheme ? 0.35 : 0.72,
+      opacity: 0.92,
     });
     globeGroup.add(new THREE.Mesh(coreGeo, coreMat));
 
@@ -340,7 +349,7 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
         inset: 0,
         zIndex: 1,
         pointerEvents: 'none',
-        opacity: isWhiteTheme ? 0.78 : 0.92,
+        opacity: 0.95,
       }}
     />
   );

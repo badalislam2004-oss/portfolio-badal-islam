@@ -217,7 +217,12 @@ const Hero: React.FC<HeroProps> = ({ theme = 'light', isLoading = false }) => {
                 width: '100%',
                 height: '100svh',
                 minHeight: '560px',
-                backgroundColor: 'var(--bg-color)',
+                backgroundColor: '#080a07',
+                color: '#f2fde8',
+                '--bg-color': '#080a07',
+                '--text-color': '#f2fde8',
+                '--text-color-rgb': '242, 253, 232',
+                '--accent-color': '#abee77',
                 paddingTop: 'var(--header-height)',
                 display: 'flex',
                 flexDirection: 'column',
@@ -225,9 +230,9 @@ const Hero: React.FC<HeroProps> = ({ theme = 'light', isLoading = false }) => {
                 overflow: 'hidden',
                 touchAction: 'pan-y',
                 userSelect: 'none',
-            }}
+            } as React.CSSProperties}
         >
-            <HeroEarthCanvas isWhiteTheme={isWhiteTheme} />
+            <HeroEarthCanvas isWhiteTheme={false} />
 
             {/* Visually hidden accessible H1 */}
             <h1 className="sr-only">
