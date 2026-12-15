@@ -128,10 +128,10 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
 
     const globeGroup = new THREE.Group();
     const isDesktop = width >= 1024;
-    globeGroup.position.set(isDesktop ? 1.55 : 0, isDesktop ? 0.05 : -0.1, 0);
+    globeGroup.position.set(isDesktop ? 1.65 : 0, isDesktop ? 0.08 : -0.12, 0);
     scene.add(globeGroup);
 
-    const radius = 2.35;
+    const radius = 1.48;
 
     // 1. Shaded Cosmic Sulu Planet Core (lit #abee77/#81df3c side + deep shadow side)
     const ambientLight = new THREE.AmbientLight(0x132c07, 0.7);
@@ -244,6 +244,7 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
     satelliteOrbitPlane.add(satellitePivot);
 
     const { group: satellite, beaconMat: satelliteBeaconMat } = createSatellite(isWhiteTheme);
+    satellite.scale.setScalar(0.75);
     satellite.position.set(satelliteOrbitRadius, 0, 0);
     satellitePivot.add(satellite);
 
@@ -311,7 +312,7 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
       const desktop = w >= 1024;
-      globeGroup.position.set(desktop ? 1.55 : 0, desktop ? 0.05 : -0.1, 0);
+      globeGroup.position.set(desktop ? 1.65 : 0, desktop ? 0.08 : -0.12, 0);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
