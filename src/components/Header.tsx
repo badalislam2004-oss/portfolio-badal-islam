@@ -92,20 +92,20 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                         style={{
                             display: 'inline-flex',
                             alignItems: 'center',
-                            gap: '8px',
+                            gap: '2px',
                             width: 'fit-content',
                             textDecoration: 'none',
                             color: 'var(--text-color)',
                             fontWeight: 900,
                             fontSize: 'clamp(1.15rem, 2vw, 1.55rem)',
-                            letterSpacing: '-0.04em',
+                            letterSpacing: '0.02em',
                             textTransform: 'uppercase',
                             cursor: 'pointer',
                         }}
                         aria-label="Go to homepage"
                         className="header-logo"
                     >
-                        <span>Badal Islam</span>
+                        <span>BADAL ISLAM</span>
                         <span style={{ color: 'var(--accent-color)' }}>.</span>
                     </Link>
                 </div>
