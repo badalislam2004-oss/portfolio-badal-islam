@@ -105,7 +105,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                         aria-label="Go to homepage"
                         className="header-logo"
                     >
-                        <span>BADAL ISLAM</span>
+                        <span>BADAL-ISLAM</span>
                         <span style={{ color: 'var(--accent-color)' }}>.</span>
                     </Link>
                 </div>
