@@ -127,7 +127,8 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
     container.appendChild(renderer.domElement);
 
     const globeGroup = new THREE.Group();
-    globeGroup.position.set(0, -0.15, 0);
+    const isDesktop = width >= 1024;
+    globeGroup.position.set(isDesktop ? 1.55 : 0, isDesktop ? 0.05 : -0.1, 0);
     scene.add(globeGroup);
 
     const radius = 2.35;
@@ -205,21 +206,38 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
       )
     );
 
-    // 4. Orbital Ad-Network Rings & Orbiting Satellite
-    const satelliteOrbitRadius = radius * 1.28;
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: isWhiteTheme ? 0x499d13 : 0xabee77,
-      transparent: true,
-      opacity: 0.34,
+    // 4. Layered Concentric Saturn-Style Rings & Orbiting Satellite
+    const satelliteOrbitRadius = radius * 1.38;
+    const ringConfigs = [
+      { r: radius * 1.24, tube: 0.008, opacity: 0.38 },
+      { r: radius * 1.38, tube: 0.011, opacity: 0.45 },
+      { r: radius * 1.52, tube: 0.007, opacity: 0.28 },
+      { r: radius * 1.66, tube: 0.005, opacity: 0.18 },
+    ];
+    const ringTiltX = Math.PI / 2.35;
+    const ringTiltY = -0.38;
+
+    const ringMeshes: THREE.Mesh[] = [];
+    ringConfigs.forEach((cfg, idx) => {
+      const rMesh = new THREE.Mesh(
+        new THREE.TorusGeometry(cfg.r, cfg.tube, 12, 140),
+        new THREE.MeshBasicMaterial({
+          color: idx % 2 === 0 ? 0x81df3c : 0xabee77,
+          transparent: true,
+          opacity: cfg.opacity,
+        })
+      );
+      rMesh.rotation.x = ringTiltX;
+      rMesh.rotation.y = ringTiltY;
+      globeGroup.add(rMesh);
+      ringMeshes.push(rMesh);
     });
-    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(satelliteOrbitRadius, 0.006, 12, 120), ringMat);
-    ring1.rotation.x = Math.PI / 2.4;
-    ring1.rotation.y = 0.35;
-    globeGroup.add(ring1);
+    const ring1 = ringMeshes[0];
+    const ring2 = ringMeshes[2];
 
     const satelliteOrbitPlane = new THREE.Group();
-    satelliteOrbitPlane.rotation.x = ring1.rotation.x;
-    satelliteOrbitPlane.rotation.y = ring1.rotation.y;
+    satelliteOrbitPlane.rotation.x = ringTiltX;
+    satelliteOrbitPlane.rotation.y = ringTiltY;
     globeGroup.add(satelliteOrbitPlane);
 
     const satellitePivot = new THREE.Group();
@@ -241,14 +259,6 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
     );
     satelliteWake.rotation.z = -Math.PI * 0.18;
     satellitePivot.add(satelliteWake);
-
-    const ring2 = new THREE.Mesh(
-      new THREE.TorusGeometry(radius * 1.42, 0.004, 12, 120),
-      new THREE.MeshBasicMaterial({ color: isWhiteTheme ? 0x305f15 : 0x397813, transparent: true, opacity: 0.32 })
-    );
-    ring2.rotation.x = Math.PI / 1.8;
-    ring2.rotation.y = -0.45;
-    globeGroup.add(ring2);
 
     // 5. Global Marketing City Nodes + Animated Connection Arcs
     const cityVecs = CITIES.map((c) => latLonToVec3(c.lat, c.lon, radius * 1.018));
@@ -300,6 +310,8 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
       if (!container) return;
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
+      const desktop = w >= 1024;
+      globeGroup.position.set(desktop ? 1.55 : 0, desktop ? 0.05 : -0.1, 0);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
