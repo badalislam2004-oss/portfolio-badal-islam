@@ -51,6 +51,30 @@ const Hero: React.FC<HeroProps> = () => {
                 userSelect: 'none',
             } as React.CSSProperties}
         >
+            {/* Atmospheric Cosmic Background Lighting & Subtle Scanline Texture */}
+            <div
+                aria-hidden="true"
+                style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background:
+                        'radial-gradient(circle at 72% 48%, rgba(171, 238, 119, 0.14) 0%, rgba(73, 157, 19, 0.08) 28%, rgba(19, 44, 7, 0.28) 55%, #060805 85%)',
+                    pointerEvents: 'none',
+                    zIndex: 0,
+                }}
+            />
+            <div
+                aria-hidden="true"
+                style={{
+                    position: 'absolute',
+                    inset: 0,
+                    backgroundImage:
+                        'repeating-linear-gradient(to bottom, rgba(242, 253, 232, 0.025) 0px, rgba(242, 253, 232, 0.025) 1px, transparent 1px, transparent 3px)',
+                    pointerEvents: 'none',
+                    zIndex: 0,
+                }}
+            />
+
             {/* Right-aligned 3D Sulu Planet + Concentric Rings + Orbiting Satellite */}
             <HeroEarthCanvas isWhiteTheme={false} />
 
