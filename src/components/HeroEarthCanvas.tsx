@@ -28,54 +28,60 @@ function createSatellite(isWhiteTheme: boolean): { group: THREE.Group; beaconMat
   const satellite = new THREE.Group();
 
   const accentHex = isWhiteTheme ? 0x499d13 : 0xabee77;
-  const bodyHex = isWhiteTheme ? 0x132c07 : 0xf2fde8;
-  const trimHex = isWhiteTheme ? 0x305f15 : 0x61c51d;
-  const panelFrameHex = isWhiteTheme ? 0x132c07 : 0x2b5017;
+  const bodyHex = isWhiteTheme ? 0x2b5017 : 0xd8e2d0;
+  const trimHex = isWhiteTheme ? 0x305f15 : 0xc7a048;
+  const panelHex = isWhiteTheme ? 0x1e4d0c : 0x1b3f0e;
+  const panelFrameHex = isWhiteTheme ? 0x132c07 : 0xabee77;
 
-  // Main satellite bus
+  // Main metallic satellite bus
   const body = new THREE.Mesh(
-    new THREE.BoxGeometry(0.14, 0.19, 0.14),
-    new THREE.MeshBasicMaterial({ color: bodyHex })
+    new THREE.BoxGeometry(0.14, 0.2, 0.14),
+    new THREE.MeshPhongMaterial({ color: bodyHex, specular: 0xffffff, shininess: 85 })
   );
   satellite.add(body);
 
-  // Accent band around bus
+  // Gold/copper thermal foil band around bus
   const band = new THREE.Mesh(
-    new THREE.BoxGeometry(0.15, 0.045, 0.15),
-    new THREE.MeshBasicMaterial({ color: accentHex })
+    new THREE.BoxGeometry(0.146, 0.055, 0.146),
+    new THREE.MeshPhongMaterial({ color: trimHex, specular: 0xffe4a0, shininess: 95 })
   );
   satellite.add(band);
 
   // Solar array boom spanning along Z
   const boom = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.011, 0.011, 0.72, 8),
-    new THREE.MeshBasicMaterial({ color: trimHex })
+    new THREE.CylinderGeometry(0.011, 0.011, 0.74, 8),
+    new THREE.MeshPhongMaterial({ color: 0x9aa894, specular: 0xffffff, shininess: 70 })
   );
   boom.rotation.x = Math.PI / 2;
   satellite.add(boom);
 
-  // Twin solar wings with crisp frame borders
-  const panelGeo = new THREE.BoxGeometry(0.15, 0.014, 0.25);
-  const panelMat = new THREE.MeshBasicMaterial({ color: accentHex });
+  // Twin realistic solar wings with photovoltaic sheen & crisp Sulu frames
+  const panelGeo = new THREE.BoxGeometry(0.16, 0.012, 0.26);
+  const panelMat = new THREE.MeshPhongMaterial({
+    color: panelHex,
+    emissive: 0x132c07,
+    specular: 0xabee77,
+    shininess: 110,
+  });
   const frameGeo = new THREE.EdgesGeometry(panelGeo);
-  const frameMat = new THREE.LineBasicMaterial({ color: panelFrameHex, transparent: true, opacity: 0.75 });
+  const frameMat = new THREE.LineBasicMaterial({ color: panelFrameHex, transparent: true, opacity: 0.85 });
 
-  [-0.24, 0.24].forEach((zOffset) => {
+  [-0.245, 0.245].forEach((zOffset) => {
     const wing = new THREE.Mesh(panelGeo, panelMat);
     wing.position.set(0, 0, zOffset);
-    wing.rotation.x = 0.25;
+    wing.rotation.x = 0.28;
     wing.add(new THREE.LineSegments(frameGeo, frameMat));
     satellite.add(wing);
   });
 
-  // Earth-facing parabolic dish (-X points toward globe center)
+  // Earth-facing metallic parabolic dish (-X points toward globe center)
   const dish = new THREE.Mesh(
-    new THREE.ConeGeometry(0.075, 0.055, 16, 1, true),
-    new THREE.MeshBasicMaterial({
-      color: trimHex,
+    new THREE.ConeGeometry(0.08, 0.055, 20, 1, true),
+    new THREE.MeshPhongMaterial({
+      color: 0xe6efe0,
+      specular: 0xffffff,
+      shininess: 90,
       side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.9,
     })
   );
   dish.rotation.z = -Math.PI / 2;
@@ -154,6 +160,16 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
       opacity: 0.92,
     });
     globeGroup.add(new THREE.Mesh(coreGeo, coreMat));
+
+    // Deep Atmospheric Glow Halo around the Earth
+    const haloGeo = new THREE.SphereGeometry(radius * 1.075, 48, 48);
+    const haloMat = new THREE.MeshBasicMaterial({
+      color: 0x61c51d,
+      transparent: true,
+      opacity: 0.16,
+      side: THREE.BackSide,
+    });
+    globeGroup.add(new THREE.Mesh(haloGeo, haloMat));
 
     // 2. Subtle Latitude/Longitude Wireframe
     const wireGeo = new THREE.SphereGeometry(radius * 1.002, 24, 16);
