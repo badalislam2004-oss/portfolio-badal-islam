@@ -139,25 +139,25 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
 
     const radius = 1.48;
 
-    // 1. Natural Earth Core + Warm Top-Right Sun Light + Rolling Light
-    const ambientLight = new THREE.AmbientLight(0x0b1e36, 0.65);
+    // 1. Shaded Cosmic Sulu Planet Core (deep right-side rim light + rolling orbital light)
+    const ambientLight = new THREE.AmbientLight(0x132c07, 0.55);
     scene.add(ambientLight);
-    const rimLight = new THREE.DirectionalLight(0xffe6a8, 3.0);
-    rimLight.position.set(6.5, 4.5, 2.5);
+    const rimLight = new THREE.DirectionalLight(0xc7f5a1, 3.2);
+    rimLight.position.set(6.0, 1.5, 2.2);
     scene.add(rimLight);
 
-    const rollingLight = new THREE.PointLight(0x7cc6ff, 3.5, 10, 1.5);
+    const rollingLight = new THREE.PointLight(0xabee77, 4.5, 10, 1.5);
     rollingLight.position.set(3.8, 0.8, 2.0);
     globeGroup.add(rollingLight);
 
     const coreGeo = new THREE.SphereGeometry(radius * 0.985, 48, 48);
     const coreMat = new THREE.MeshPhongMaterial({
-      color: 0x0e3b6e,
-      emissive: 0x041224,
-      specular: 0x70b8ff,
-      shininess: 28,
+      color: 0x397813,
+      emissive: 0x091603,
+      specular: 0xabee77,
+      shininess: 22,
       transparent: true,
-      opacity: 0.94,
+      opacity: 0.92,
     });
     globeGroup.add(new THREE.Mesh(coreGeo, coreMat));
 
@@ -197,13 +197,13 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
       globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), gridMat));
     }
 
-    // 3. Fibonacci Dot-Matrix Continents (Natural Earth palette)
+    // 3. Fibonacci Dot-Matrix Continents (Sulu palette)
     const dotCount = 1800;
     const dotPos = new Float32Array(dotCount * 3);
     const dotCol = new Float32Array(dotCount * 3);
-    const cAccent = new THREE.Color('#4eb86b');
-    const cMid = new THREE.Color('#8c9e64');
-    const cMuted = new THREE.Color('#164a7a');
+    const cAccent = new THREE.Color(isWhiteTheme ? '#499d13' : '#abee77');
+    const cMid = new THREE.Color(isWhiteTheme ? '#305f15' : '#61c51d');
+    const cMuted = new THREE.Color(isWhiteTheme ? '#c7f5a1' : '#2b5017');
 
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < dotCount; i++) {
