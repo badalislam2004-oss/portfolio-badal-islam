@@ -163,9 +163,9 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
 
     // 2. Clean Latitude/Longitude Quad Grid (no diagonal triangle lines)
     const gridMat = new THREE.LineBasicMaterial({
-      color: 0x81df3c,
+      color: 0xabee77,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.12,
     });
     const gridR = radius * 1.003;
     // Latitude parallels
@@ -197,47 +197,24 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
       globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), gridMat));
     }
 
-    // 3. Fibonacci Dot-Matrix Continents (Sulu palette)
-    const dotCount = 1800;
-    const dotPos = new Float32Array(dotCount * 3);
-    const dotCol = new Float32Array(dotCount * 3);
-    const cAccent = new THREE.Color(isWhiteTheme ? '#499d13' : '#abee77');
-    const cMid = new THREE.Color(isWhiteTheme ? '#305f15' : '#61c51d');
-    const cMuted = new THREE.Color(isWhiteTheme ? '#c7f5a1' : '#2b5017');
-
-    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < dotCount; i++) {
-      const y = 1 - (i / (dotCount - 1)) * 2;
-      const rAtY = Math.sqrt(1 - y * y);
-      const theta = goldenAngle * i;
-      const x = Math.cos(theta) * rAtY;
-      const z = Math.sin(theta) * rAtY;
-
-      const cluster =
-        Math.sin(x * 3.1 + 0.7) * Math.cos(y * 2.7) +
-        Math.sin(z * 2.5 - 0.4) * Math.cos(x * 2.1);
-
-      dotPos[i * 3] = x * radius * 1.008;
-      dotPos[i * 3 + 1] = y * radius * 1.008;
-      dotPos[i * 3 + 2] = z * radius * 1.008;
-
-      const c = cluster > 0.48 ? cAccent : cluster > 0.05 ? cMid : cMuted;
-      dotCol[i * 3] = c.r;
-      dotCol[i * 3 + 1] = c.g;
-      dotCol[i * 3 + 2] = c.b;
+    // 3. Subtle Deep-Space Starfield
+    const starCount = 140;
+    const starPos = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      starPos[i * 3] = (Math.random() - 0.5) * 14;
+      starPos[i * 3 + 1] = (Math.random() - 0.5) * 8;
+      starPos[i * 3 + 2] = -1.5 - Math.random() * 4;
     }
-
-    const dotGeo = new THREE.BufferGeometry();
-    dotGeo.setAttribute('position', new THREE.BufferAttribute(dotPos, 3));
-    dotGeo.setAttribute('color', new THREE.BufferAttribute(dotCol, 3));
-    globeGroup.add(
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    scene.add(
       new THREE.Points(
-        dotGeo,
+        starGeo,
         new THREE.PointsMaterial({
-          size: 0.042,
-          vertexColors: true,
+          color: 0xf2fde8,
+          size: 0.025,
           transparent: true,
-          opacity: 0.95,
+          opacity: 0.65,
         })
       )
     );
@@ -251,8 +228,8 @@ const HeroEarthCanvas: React.FC<HeroEarthCanvasProps> = ({ isWhiteTheme = false 
       { inner: radius * 1.49, outer: radius * 1.56, opacity: 0.12, color: 0x81df3c },
       { inner: radius * 1.60, outer: radius * 1.66, opacity: 0.08, color: 0xabee77 },
     ];
-    const ringTiltX = Math.PI / 2.35;
-    const ringTiltY = -0.38;
+    const ringTiltX = Math.PI / 2.25;
+    const ringTiltY = -0.45;
 
     const ringMeshes: THREE.Mesh[] = [];
     ringConfigs.forEach((cfg) => {
