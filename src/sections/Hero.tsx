@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import HeroEarthCanvas from '../components/HeroEarthCanvas';
+import HeroMotionDashboard from '../components/HeroMotionDashboard';
 import { smoothScrollTo } from '../utils/lenis';
 
 interface HeroProps {
@@ -35,8 +35,7 @@ const Hero: React.FC<HeroProps> = () => {
             style={{
                 position: 'relative',
                 width: '100%',
-                height: '100svh',
-                minHeight: '620px',
+                minHeight: '100svh',
                 backgroundColor: '#080a07',
                 color: '#f2fde8',
                 '--bg-color': '#080a07',
@@ -58,7 +57,7 @@ const Hero: React.FC<HeroProps> = () => {
                     position: 'absolute',
                     inset: 0,
                     background:
-                        'radial-gradient(circle at 72% 48%, rgba(171, 238, 119, 0.14) 0%, rgba(73, 157, 19, 0.08) 28%, rgba(19, 44, 7, 0.28) 55%, #060805 85%)',
+                        'radial-gradient(circle at 75% 45%, rgba(171, 238, 119, 0.14) 0%, rgba(73, 157, 19, 0.08) 28%, rgba(19, 44, 7, 0.25) 55%, #060805 85%)',
                     pointerEvents: 'none',
                     zIndex: 0,
                 }}
@@ -69,43 +68,29 @@ const Hero: React.FC<HeroProps> = () => {
                     position: 'absolute',
                     inset: 0,
                     backgroundImage:
-                        'repeating-linear-gradient(to bottom, rgba(242, 253, 232, 0.025) 0px, rgba(242, 253, 232, 0.025) 1px, transparent 1px, transparent 3px)',
+                        'repeating-linear-gradient(to bottom, rgba(242, 253, 232, 0.022) 0px, rgba(242, 253, 232, 0.022) 1px, transparent 1px, transparent 3px)',
                     pointerEvents: 'none',
                     zIndex: 0,
                 }}
             />
 
-            {/* Right-aligned 3D Sulu Planet + Concentric Rings + Orbiting Satellite */}
-            <HeroEarthCanvas isWhiteTheme={false} />
-
-            {/* Subtle left-side readability vignette on mobile/desktop */}
-            <div
-                aria-hidden="true"
-                style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background:
-                        'radial-gradient(circle at 20% 50%, rgba(8, 10, 7, 0.72) 0%, rgba(8, 10, 7, 0.25) 55%, transparent 80%)',
-                    pointerEvents: 'none',
-                    zIndex: 2,
-                }}
-            />
-
-            {/* Main Left-Aligned Hero Content */}
+            {/* Main 2-Column Split: Left Copy + Right Motion-Graphics Laptop */}
             <div
                 className="container"
                 style={{
                     position: 'relative',
                     zIndex: 4,
                     flex: 1,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'center',
-                    paddingTop: 'clamp(16px, 3vw, 32px)',
-                    paddingBottom: 'clamp(16px, 3vw, 32px)',
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
+                    alignItems: 'center',
+                    gap: 'clamp(28px, 4vw, 56px)',
+                    paddingTop: 'clamp(20px, 3.5vw, 40px)',
+                    paddingBottom: 'clamp(24px, 3.5vw, 40px)',
                 }}
             >
-                <div style={{ maxWidth: '640px' }}>
+                {/* Left Column: Conversion-Focused Positioning */}
+                <div style={{ maxWidth: '600px' }}>
                     {/* Status Badge */}
                     <motion.div
                         initial={{ opacity: 0, y: 12 }}
@@ -115,7 +100,7 @@ const Hero: React.FC<HeroProps> = () => {
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '8px',
-                            marginBottom: 'clamp(1rem, 2.2vw, 1.5rem)',
+                            marginBottom: 'clamp(0.9rem, 2vw, 1.35rem)',
                         }}
                     >
                         <svg
@@ -139,7 +124,7 @@ const Hero: React.FC<HeroProps> = () => {
                                 fontWeight: 700,
                                 letterSpacing: '0.22em',
                                 textTransform: 'uppercase',
-                                color: 'rgba(242, 253, 232, 0.72)',
+                                color: 'rgba(242, 253, 232, 0.75)',
                             }}
                         >
                             AVAILABLE FOR GLOBAL MISSIONS
@@ -152,20 +137,20 @@ const Hero: React.FC<HeroProps> = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.08, ease: HERO_EASE }}
                         style={{
-                            fontSize: 'clamp(2.35rem, 5.2vw, 4.3rem)',
+                            fontSize: 'clamp(2.2rem, 4.6vw, 3.9rem)',
                             fontWeight: 600,
-                            lineHeight: 1.03,
+                            lineHeight: 1.04,
                             letterSpacing: '-0.03em',
                             textTransform: 'uppercase',
-                            margin: '0 0 clamp(1.1rem, 2.5vw, 1.75rem)',
+                            margin: '0 0 clamp(1rem, 2.2vw, 1.5rem)',
                             color: '#f2fde8',
                         }}
                     >
-                        PERFORMANCE MARKETER
+                        SCALE REVENUE
                         <br />
-                        <span style={{ color: '#abee77' }}>&amp; DIGITAL GROWTH</span>
+                        <span style={{ color: '#abee77' }}>WITH DATA-DRIVEN</span>
                         <br />
-                        ARCHITECT.
+                        PERFORMANCE ADS.
                     </motion.h1>
 
                     {/* Concise Bio */}
@@ -174,15 +159,15 @@ const Hero: React.FC<HeroProps> = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.16, ease: HERO_EASE }}
                         style={{
-                            fontSize: 'clamp(0.92rem, 1.2vw, 1.04rem)',
+                            fontSize: 'clamp(0.92rem, 1.15vw, 1.02rem)',
                             lineHeight: 1.65,
                             fontWeight: 300,
                             color: 'rgba(242, 253, 232, 0.78)',
                             maxWidth: '520px',
-                            margin: '0 0 clamp(1.6rem, 3vw, 2.25rem)',
+                            margin: '0 0 clamp(1.5rem, 2.8vw, 2rem)',
                         }}
                     >
-                        I am <strong style={{ color: '#f2fde8', fontWeight: 600 }}>Md Badal Islam</strong>, a Performance Marketing &amp; Analytics Specialist based in Dhaka, Bangladesh, available remotely worldwide. With 3+ years of experience, I scale brands through Meta Ads, Google Ads, GA4, Server-Side Tracking, and TikTok Marketing.
+                        I am <strong style={{ color: '#f2fde8', fontWeight: 600 }}>Md Badal Islam</strong>, a Performance Marketing &amp; Analytics Specialist based in Dhaka, Bangladesh, helping global brands make smarter growth decisions with Meta Ads, Google Ads, GA4, Server-Side Tracking, and TikTok Marketing.
                     </motion.p>
 
                     {/* Dual CTA Pill Buttons */}
@@ -197,38 +182,39 @@ const Hero: React.FC<HeroProps> = () => {
                             gap: '14px',
                         }}
                     >
-                        <Link
-                            to="/works"
+                        <button
+                            type="button"
+                            onClick={scrollToContact}
                             style={{
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 padding: '14px 30px',
                                 borderRadius: '999px',
-                                backgroundColor: '#f2fde8',
+                                backgroundColor: '#abee77',
                                 color: '#080a07',
+                                border: 'none',
                                 fontSize: '11px',
                                 fontWeight: 800,
                                 letterSpacing: '0.16em',
                                 textTransform: 'uppercase',
-                                textDecoration: 'none',
+                                cursor: 'pointer',
                                 transition: 'transform 0.25s ease, background-color 0.25s ease',
                             }}
                             onMouseEnter={(e) => {
-                                e.currentTarget.style.backgroundColor = '#abee77';
+                                e.currentTarget.style.backgroundColor = '#f2fde8';
                                 e.currentTarget.style.transform = 'translateY(-2px)';
                             }}
                             onMouseLeave={(e) => {
-                                e.currentTarget.style.backgroundColor = '#f2fde8';
+                                e.currentTarget.style.backgroundColor = '#abee77';
                                 e.currentTarget.style.transform = 'translateY(0)';
                             }}
                         >
-                            EXPLORE_WORKS
-                        </Link>
+                            GET GROWTH AUDIT
+                        </button>
 
-                        <button
-                            type="button"
-                            onClick={scrollToContact}
+                        <Link
+                            to="/works"
                             style={{
                                 display: 'inline-flex',
                                 alignItems: 'center',
@@ -242,7 +228,7 @@ const Hero: React.FC<HeroProps> = () => {
                                 fontWeight: 700,
                                 letterSpacing: '0.16em',
                                 textTransform: 'uppercase',
-                                cursor: 'pointer',
+                                textDecoration: 'none',
                                 transition: 'transform 0.25s ease, border-color 0.25s ease, color 0.25s ease',
                             }}
                             onMouseEnter={(e) => {
@@ -256,10 +242,30 @@ const Hero: React.FC<HeroProps> = () => {
                                 e.currentTarget.style.transform = 'translateY(0)';
                             }}
                         >
-                            START_MISSION
-                        </button>
+                            EXPLORE_WORKS
+                        </Link>
+                    </motion.div>
+
+                    {/* Friction-Reducer Proof Microcopy */}
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.8, delay: 0.34 }}
+                        style={{
+                            marginTop: '16px',
+                            fontSize: '10px',
+                            fontWeight: 600,
+                            letterSpacing: '0.14em',
+                            textTransform: 'uppercase',
+                            color: 'rgba(242, 253, 232, 0.5)',
+                        }}
+                    >
+                        3+ Years Experience &bull; 4.8x Avg ROAS &bull; Server-Side Tracking
                     </motion.div>
                 </div>
+
+                {/* Right Column: Motion-Graphics Laptop & Decision Dashboard */}
+                <HeroMotionDashboard />
             </div>
 
             {/* Bottom Full-Width Marquee Strip */}
