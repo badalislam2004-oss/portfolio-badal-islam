@@ -269,11 +269,15 @@ const Services: React.FC<ServicesProps> = () => {
                                 <motion.div
                                     key={service.num}
                                     onClick={() => setActiveIndex(index)}
+                                    animate={{
+                                        backgroundColor: isActive ? 'rgba(130, 194, 42, 0.14)' : 'rgba(0, 0, 0, 0)',
+                                        borderColor: isActive ? 'var(--accent-color)' : 'var(--border-color)',
+                                    }}
                                     whileHover={{
                                         y: -3,
-                                        background: service.hoverBg,
-                                        borderColor: service.hoverBorder,
-                                        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.08)',
+                                        backgroundColor: 'rgba(130, 194, 42, 0.16)',
+                                        borderColor: 'var(--accent-color)',
+                                        boxShadow: '0 8px 24px rgba(130, 194, 42, 0.12)',
                                     }}
                                     transition={{ duration: 0.2, ease: 'easeOut' }}
                                     style={{
@@ -283,9 +287,8 @@ const Services: React.FC<ServicesProps> = () => {
                                         flexDirection: 'column',
                                         justifyContent: 'space-between',
                                         gap: '0.5rem',
-                                        backgroundColor: isActive ? 'rgba(130, 194, 42, 0.08)' : 'var(--bg-color)',
-                                        border: isActive ? `1px solid ${service.hoverBorder}` : '1px solid var(--border-color)',
-                                        borderBottom: isActive ? `3px solid ${service.hoverBorder}` : '1px solid var(--border-color)',
+                                        border: '1px solid var(--border-color)',
+                                        boxShadow: isActive ? 'inset 0 -3px 0 var(--accent-color)' : 'none',
                                     }}
                                 >
                                     <span style={{
