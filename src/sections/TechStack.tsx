@@ -217,12 +217,8 @@ const SkillRow = React.memo(({ category, index }: { category: typeof categories[
         <motion.div
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
-            whileHover={{
-                backgroundColor: 'rgba(130, 194, 42, 0.06)',
-                borderTopColor: 'var(--accent-color)',
-            }}
             viewport={{ once: true }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
+            transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
             style={{
                 display: 'flex',
                 alignItems: 'center',
