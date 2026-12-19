@@ -4,33 +4,43 @@ import { motion } from 'framer-motion';
 /* ─── DATA ─────────────────────────────────────────────────────────────────── */
 const experience = [
     {
-        period: '04/2025 – Present',
-        title: 'Performance Marketing Lead',
-        org: 'GROWTH & ANALYTICS STUDIO',
-        location: 'Dhaka, Bangladesh',
+        period: 'Aug 2026 – Present',
+        title: 'Digital Marketing Expert',
+        org: 'KODEVIO LIMITED · Full-time',
+        location: 'Dhaka 1205, Bangladesh · On-site',
         description:
-            'Leading paid acquisition and server-side measurement across Meta Ads, Google Ads, and TikTok Marketing—scaling eCommerce and SaaS brands with clean GA4 attribution.',
-        tags: ['Meta Ads', 'Google Ads', 'Server-Side Tracking'],
+            'Plan and execute digital marketing campaigns to promote company products and services, driving measurable growth across B2C and B2B channels.',
+        tags: ['B2C Marketing', 'B2B Marketing', 'Campaign Strategy'],
         current: true,
     },
     {
-        period: '04/2024 – 03/2025',
-        title: 'Paid Media & Tracking Specialist',
-        org: 'E-GUIDER GLOBAL',
-        location: 'Remote',
+        period: 'May 2025 – Jul 2026',
+        title: 'Digital Marketing Expert',
+        org: 'SOFTVENCE AGENCY · Full-time',
+        location: 'Dhaka, Bangladesh · On-site',
         description:
-            'Managed multi-channel ad budgets, built custom Google Tag Manager & Meta CAPI setups, and delivered Looker Studio ROAS dashboards for international clients.',
-        tags: ['Google Analytics 4', 'Google Tracking', 'TikTok Marketing'],
+            'Led client project analysis, audience & creative testing, and full-funnel marketing strategy execution for international B2C and B2B clients.',
+        tags: ['B2C Marketing', 'B2B Marketing', 'Marketing Strategy'],
         current: false,
     },
     {
-        period: '01/2023 – 03/2024',
-        title: 'Digital Marketing Strategist',
-        org: 'SCALEWAVE AGENCY',
-        location: 'Dhaka, Bangladesh',
+        period: 'Mar 2024 – Apr 2025',
+        title: 'Meta Ads Expert',
+        org: 'SCALEUP ADS AGENCY · Full-time',
+        location: 'Mohakhali, Dhaka, Bangladesh · On-site',
         description:
-            'Executed high-velocity creative testing on Meta and TikTok, reducing CPA by 32% through funnel optimization and Enhanced Conversions.',
-        tags: ['Meta Ads', 'TikTok Ads', 'CRO'],
+            'Managed client project analysis, ad testing, and high-converting Meta Ads & paid media strategies for B2C and B2B growth.',
+        tags: ['Meta Ads', 'B2C Marketing', 'B2B Marketing'],
+        current: false,
+    },
+    {
+        period: 'Sep 2023 – Feb 2024',
+        title: 'Digital Marketing Executive',
+        org: 'ESHIKHON.COM - ইশিখন.কম · Internship',
+        location: 'Dhaka, Bangladesh · Remote',
+        description:
+            'Executed B2C and B2B digital marketing campaigns, audience research, and performance tracking across paid and organic channels.',
+        tags: ['B2C Marketing', 'B2B Marketing', 'Internship'],
         current: false,
     },
 ];
