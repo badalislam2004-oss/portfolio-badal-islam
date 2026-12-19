@@ -505,16 +505,16 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                             }}
                         >
                             <div>
-                                <h4 style={{ fontSize: '11px', fontWeight: 600, marginBottom: '1rem', opacity: 0.9, letterSpacing: '0.1em' }}>EXPERTISE</h4>
-                                <ul style={{ listStyle: 'none', padding: 0, fontSize: '13px', opacity: 0.7, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                                    <li>Complete Digital Marketing</li>
-                                    <li>Business Research and Marketing Strategy Making</li>
-                                    <li>Content Writing based on Business for Marketing</li>
-                                    <li>Research Audience for Business</li>
-                                    <li>Data-Driven Campaign Optimizations</li>
-                                    <li>Reporting and Analysis</li>
-                                    <li>Website Conversion Tracking Setup</li>
-                                    <li>Server-Side Tracking</li>
+                                <h4 style={{ fontSize: '12px', fontWeight: 800, marginBottom: '1rem', color: 'var(--accent-color)', letterSpacing: '0.12em' }}>EXPERTISE</h4>
+                                <ul style={{ listStyle: 'none', padding: 0, fontSize: '12px', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', opacity: 0.88, display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                                    <li>COMPLETE DIGITAL MARKETING</li>
+                                    <li>BUSINESS RESEARCH &amp; MARKETING STRATEGY</li>
+                                    <li>BUSINESS-BASED MARKETING CONTENT WRITING</li>
+                                    <li>AUDIENCE RESEARCH FOR BUSINESS</li>
+                                    <li>DATA-DRIVEN CAMPAIGN OPTIMIZATION</li>
+                                    <li>REPORTING &amp; ANALYSIS</li>
+                                    <li>WEBSITE CONVERSION TRACKING SETUP</li>
+                                    <li>SERVER-SIDE TRACKING</li>
                                 </ul>
                             </div>
                             <div>
