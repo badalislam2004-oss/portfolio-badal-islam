@@ -95,7 +95,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                         style={{
                             display: 'inline-flex',
                             alignItems: 'center',
-                            gap: '2px',
+                            gap: '10px',
                             width: 'fit-content',
                             textDecoration: 'none',
                             color: headerTextColor,
@@ -108,8 +108,15 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                         aria-label="Go to homepage"
                         className="header-logo"
                     >
-                        <span>BADAL ISLAM</span>
-                        <span style={{ color: headerAccentColor }}>.</span>
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true" style={{ flexShrink: 0 }}>
+                            <rect width="32" height="32" rx="7" fill="var(--sulu-900, #2b5017)" />
+                            <path d="M9 22L15 16L19 19L24 10" stroke={headerAccentColor} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                            <path d="M20 10H24V14" stroke={headerAccentColor} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
+                            <span>BADAL ISLAM</span>
+                            <span style={{ color: headerAccentColor }}>.</span>
+                        </span>
                     </Link>
                 </div>
 
