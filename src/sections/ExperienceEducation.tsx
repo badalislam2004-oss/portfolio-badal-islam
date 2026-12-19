@@ -53,7 +53,7 @@ const education = [
         location: 'Online Certification',
         description:
             'Advanced web analytics implementation, server-side tagging architecture, and accurate conversion measurement.',
-        tags: ['Server-Side Tracking', 'Web Analytics', 'GA4 & GTM'],
+        tags: ['Server-Side Tracking', 'Web Analytics', 'GA4 & GTM', 'Enhanced Tracking Setup', 'Website Conversion Tracking'],
         current: true,
     },
     {
