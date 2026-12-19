@@ -519,11 +519,15 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                             </div>
                             <div>
                                 <h4 style={{ fontSize: '15px', fontWeight: 900, marginBottom: '1rem', color: 'var(--accent-color)', letterSpacing: '0.16em' }}>FOCUS</h4>
-                                <ul style={{ listStyle: 'none', padding: 0, fontSize: '13px', opacity: 0.7, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                                    <li>SCALABLE ENGINES</li>
-                                    <li>BSc CSE RIGOR</li>
-                                    <li>INDUSTRIAL DESIGN</li>
-                                    <li>GROWTH LOOPS</li>
+                                <ul style={{ listStyle: 'none', padding: 0, fontSize: '12px', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', opacity: 0.88, display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                                    <li>GOOGLE ADS</li>
+                                    <li>META ADS</li>
+                                    <li>TIKTOK ADS</li>
+                                    <li>SEO</li>
+                                    <li>ENHANCED TRACKING SETUP</li>
+                                    <li>GOOGLE TAG MANAGER (GTM)</li>
+                                    <li>GOOGLE ANALYTICS (GA4)</li>
+                                    <li>MICROSOFT CLARITY</li>
                                 </ul>
                             </div>
                         </motion.div>
