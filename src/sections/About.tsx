@@ -484,6 +484,12 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                             }}
                         >
                             <p style={{ margin: 0 }}>
+                                I am <strong style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Md Badal Islam</strong>, a Performance Marketing &amp; Analytics Specialist with <strong style={{ color: 'var(--accent-color)', fontWeight: 600 }}>3+ years of hands-on experience</strong>. I bridge the gap between high-converting creative strategy and precision data engineering across <strong style={{ fontWeight: 600 }}>Meta Ads, Google Ads &amp; TikTok Marketing</strong>.
+                            </p>
+                            <p style={{ margin: 0 }}>
+                                Equipped with deep expertise in <strong style={{ fontWeight: 600 }}>Google Analytics (GA4) &amp; Server-Side Google Tracking</strong>, my mission is to turn ad spend into predictable, scalable revenue. I eliminate tracking blind spots and build profitable growth engines.
+                            </p>
+                            <p style={{ margin: 0 }}>
                                 I&rsquo;m based in Bangladesh and help businesses get more from their advertising budgets with practical campaign planning, reliable conversion tracking, and ongoing optimization.
                             </p>
                             <p style={{ margin: 0 }}>
