@@ -8,17 +8,17 @@ interface ServicesProps {
 const services = [
     {
         num: '01',
-        title: 'META & TIKTOK ADS',
-        tag: 'Paid Social',
-        description: 'Scaling high-ROAS paid social campaigns across Meta (Facebook & Instagram) and TikTok. Creative testing, audience architecture, and full-funnel conversion scaling.',
-        tools: ['Meta Ads', 'TikTok Ads', 'CBO / ABO', 'Creative Testing', 'Retargeting'],
-    },
-    {
-        num: '02',
         title: 'GOOGLE ADS & SEARCH',
         tag: 'Paid Search',
         description: 'Capturing high-intent demand with precision Search, Shopping, and Performance Max campaigns engineered for maximum ROAS and lower CPA.',
         tools: ['Google Ads', 'Search', 'Performance Max', 'Shopping Ads', 'YouTube Ads'],
+    },
+    {
+        num: '02',
+        title: 'META & TIKTOK ADS',
+        tag: 'Paid Social',
+        description: 'Scaling high-ROAS paid social campaigns across Meta (Facebook & Instagram) and TikTok. Creative testing, audience architecture, and full-funnel conversion scaling.',
+        tools: ['Meta Ads', 'TikTok Ads', 'CBO / ABO', 'Creative Testing', 'Retargeting'],
     },
     {
         num: '03',
@@ -160,17 +160,31 @@ const Services: React.FC<ServicesProps> = () => {
 
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
                                     {activeService.tools.map(tool => (
-                                        <span key={tool} style={{
-                                            fontSize: '10px',
-                                            fontWeight: 800,
-                                            opacity: 0.75,
-                                            letterSpacing: '0.12em',
-                                            border: '1px solid var(--border-color)',
-                                            padding: '6px 14px',
-                                            textTransform: 'uppercase'
-                                        }}>
+                                        <motion.span
+                                            key={tool}
+                                            whileHover={{
+                                                y: -2,
+                                                scale: 1.05,
+                                                borderColor: 'var(--accent-color)',
+                                                color: 'var(--accent-color)',
+                                                backgroundColor: 'rgba(130, 194, 42, 0.12)',
+                                                opacity: 1,
+                                            }}
+                                            transition={{ duration: 0.18, ease: 'easeOut' }}
+                                            style={{
+                                                fontSize: '10px',
+                                                fontWeight: 800,
+                                                opacity: 0.75,
+                                                letterSpacing: '0.12em',
+                                                border: '1px solid var(--border-color)',
+                                                padding: '6px 14px',
+                                                textTransform: 'uppercase',
+                                                cursor: 'pointer',
+                                                display: 'inline-block',
+                                            }}
+                                        >
                                             {tool}
-                                        </span>
+                                        </motion.span>
                                     ))}
                                 </div>
                             </motion.div>
@@ -225,10 +239,14 @@ const Services: React.FC<ServicesProps> = () => {
                         {services.map((service, index) => {
                             const isActive = activeIndex === index;
                             return (
-                                <div
+                                <motion.div
                                     key={service.num}
                                     onClick={() => setActiveIndex(index)}
                                     onMouseEnter={() => setActiveIndex(index)}
+                                    whileHover={{
+                                        backgroundColor: 'rgba(130, 194, 42, 0.12)',
+                                    }}
+                                    transition={{ duration: 0.2, ease: 'easeOut' }}
                                     style={{
                                         padding: '1.5rem 1.75rem',
                                         cursor: 'pointer',
@@ -236,8 +254,8 @@ const Services: React.FC<ServicesProps> = () => {
                                         flexDirection: 'column',
                                         justifyContent: 'space-between',
                                         gap: '0.5rem',
-                                        backgroundColor: isActive ? 'rgba(var(--text-color-rgb), 0.03)' : 'var(--bg-color)',
-                                        transition: 'background-color 0.2s ease',
+                                        backgroundColor: isActive ? 'rgba(130, 194, 42, 0.08)' : 'var(--bg-color)',
+                                        borderBottom: isActive ? '2px solid var(--accent-color)' : '2px solid transparent',
                                     }}
                                 >
                                     <span style={{
@@ -260,7 +278,7 @@ const Services: React.FC<ServicesProps> = () => {
                                     }}>
                                         {service.title}
                                     </h4>
-                                </div>
+                                </motion.div>
                             );
                         })}
                     </div>
