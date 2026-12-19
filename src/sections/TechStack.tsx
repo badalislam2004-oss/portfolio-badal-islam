@@ -186,15 +186,7 @@ const categories: { label: string; dir: number; items: Skill[] }[] = [
 
 /* ─── SKILL PILL ──────────────────────────────────────────────────────────── */
 const SkillPill = React.memo(({ skill }: { skill: Skill }) => (
-    <motion.span
-        whileHover={{
-            y: -2,
-            scale: 1.06,
-            borderColor: 'var(--accent-color)',
-            backgroundColor: 'rgba(130, 194, 42, 0.12)',
-            boxShadow: '0 4px 12px rgba(130, 194, 42, 0.18)',
-        }}
-        transition={{ duration: 0.18, ease: 'easeOut' }}
+    <span
         style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -208,12 +200,11 @@ const SkillPill = React.memo(({ skill }: { skill: Skill }) => (
             backgroundColor: 'rgba(var(--text-color-rgb), 0.04)',
             flexShrink: 0,
             whiteSpace: 'nowrap',
-            cursor: 'pointer',
         }}
     >
         {skill.renderIcon()}
         {skill.name}
-    </motion.span>
+    </span>
 ));
 
 /* ─── MARQUEE ROW ─────────────────────────────────────────────────────────── */
@@ -226,8 +217,12 @@ const SkillRow = React.memo(({ category, index }: { category: typeof categories[
         <motion.div
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
+            whileHover={{
+                backgroundColor: 'rgba(130, 194, 42, 0.06)',
+                borderTopColor: 'var(--accent-color)',
+            }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
             style={{
                 display: 'flex',
                 alignItems: 'center',
