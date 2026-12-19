@@ -22,17 +22,17 @@ const services = [
     },
     {
         num: '03',
+        title: 'ENHANCED WEBSITE TRACKING SETUP',
+        tag: 'Measurement',
+        description: 'Bulletproof client-side and server-side conversion tracking. Fixing iOS14+ data loss with GTM, Meta CAPI, TikTok Events API, and Enhanced Conversions.',
+        tools: ['Google Tag Manager', 'Server-Side GTM', 'Meta CAPI', 'Enhanced Conversions', 'TikTok Pixel'],
+    },
+    {
+        num: '04',
         title: 'GOOGLE ANALYTICS (GA4)',
         tag: 'Data & Insights',
         description: 'Transforming raw traffic into actionable revenue intelligence. Custom GA4 eCommerce funnels, attribution modeling, and Looker Studio executive dashboards.',
         tools: ['Google Analytics 4', 'Looker Studio', 'Funnel Analysis', 'Attribution', 'Cohorts'],
-    },
-    {
-        num: '04',
-        title: 'GOOGLE TRACKING & CAPI',
-        tag: 'Measurement',
-        description: 'Bulletproof client-side and server-side conversion tracking. Fixing iOS14+ data loss with GTM, Meta CAPI, TikTok Events API, and Enhanced Conversions.',
-        tools: ['Google Tag Manager', 'Server-Side GTM', 'Meta CAPI', 'Enhanced Conversions', 'TikTok Pixel'],
     },
 ];
 
@@ -96,8 +96,13 @@ const Services: React.FC<ServicesProps> = () => {
                 </div>
 
                 {/* ── DESKTOP/TABLET INTERACTIVE LAYOUT ────────────────────────────── */}
-                <div
+                <motion.div
                     className="services-desktop-layout"
+                    whileHover={{
+                        borderColor: 'var(--accent-color)',
+                        boxShadow: '0 12px 36px rgba(130, 194, 42, 0.12)',
+                    }}
+                    transition={{ duration: 0.25, ease: 'easeOut' }}
                     style={{
                         border: '1px solid var(--border-color)',
                         backgroundColor: 'var(--bg-color)',
@@ -211,8 +216,10 @@ const Services: React.FC<ServicesProps> = () => {
                             }}>
                                 {activeService.num}
                             </div>
-                            <a
+                            <motion.a
                                 href="#contact"
+                                whileHover={{ x: 4, scale: 1.03 }}
+                                transition={{ duration: 0.18, ease: 'easeOut' }}
                                 style={{
                                     fontSize: '10px',
                                     fontWeight: 800,
@@ -221,10 +228,11 @@ const Services: React.FC<ServicesProps> = () => {
                                     textTransform: 'uppercase',
                                     textDecoration: 'none',
                                     whiteSpace: 'nowrap',
+                                    display: 'inline-block',
                                 }}
                             >
                                 VIEW SERVICE DETAILS ↗
-                            </a>
+                            </motion.a>
                         </div>
                     </div>
 
@@ -282,7 +290,7 @@ const Services: React.FC<ServicesProps> = () => {
                             );
                         })}
                     </div>
-                </div>
+                </motion.div>
 
                 {/* ── MOBILE FULLY OPEN LAYOUT ────────────────────────────── */}
                 <div className="services-mobile-layout" style={{ display: 'none', flexDirection: 'column', gap: '2rem' }}>
