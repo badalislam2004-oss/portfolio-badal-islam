@@ -169,7 +169,7 @@ const categories: { label: string; dir: number; items: Skill[] }[] = [
         ],
     },
     {
-        label: 'Google Tracking',
+        label: 'Conversions Tracking',
         dir: 1,
         items: [
             { name: 'Google Tag Manager', renderIcon: GTMLogo },
