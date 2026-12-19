@@ -455,121 +455,45 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                             />
                         </motion.div>
 
-                        {/* Bio Heading & Paragraphs */}
-                        <motion.h3
-                            variants={itemVariants}
+                        {/* Bio Paragraphs (original clean placement) */}
+                        <p
                             style={{
-                                fontSize: 'clamp(1.35rem, 2.2vw, 1.9rem)',
-                                fontWeight: 400,
-                                lineHeight: 1.35,
-                                marginBottom: '1.5rem',
-                                color: 'var(--text-color)',
-                            }}
-                        >
-                            I&rsquo;m <strong style={{ fontWeight: 700 }}>Md. Badal Islam</strong>, a Digital Marketing and Conversion Tracking Specialist.
-                        </motion.h3>
-
-                        <motion.div
-                            variants={itemVariants}
-                            style={{
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: '1rem',
-                                fontSize: 'clamp(0.95rem, 1.15vw, 1.05rem)',
+                                fontSize: 'clamp(1rem, 1.8vw, 1.4rem)',
                                 fontWeight: 300,
-                                lineHeight: 1.7,
-                                color: 'var(--text-color)',
-                                opacity: 0.85,
-                                marginBottom: '2.2rem',
-                            }}
-                        >
-                            <p style={{ margin: 0 }}>
-                                I am <strong style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Md Badal Islam</strong>, a Performance Marketing &amp; Analytics Specialist with <strong style={{ color: 'var(--accent-color)', fontWeight: 600 }}>3+ years of hands-on experience</strong>. I bridge the gap between high-converting creative strategy and precision data engineering across <strong style={{ fontWeight: 600 }}>Meta Ads, Google Ads &amp; TikTok Marketing</strong>.
-                            </p>
-                            <p style={{ margin: 0 }}>
-                                Equipped with deep expertise in <strong style={{ fontWeight: 600 }}>Google Analytics (GA4) &amp; Server-Side Google Tracking</strong>, my mission is to turn ad spend into predictable, scalable revenue. I eliminate tracking blind spots and build profitable growth engines.
-                            </p>
-                            <p style={{ margin: 0 }}>
-                                I&rsquo;m based in Bangladesh and help businesses get more from their advertising budgets with practical campaign planning, reliable conversion tracking, and ongoing optimization.
-                            </p>
-                            <p style={{ margin: 0 }}>
-                                Every campaign starts with the business goals and the people it needs to reach. I help shape a suitable strategy, keep an eye on results, and look for practical ways to improve efficiency.
-                            </p>
-                            <p style={{ margin: 0 }}>
-                                Good decisions depend on trustworthy measurement. I use Google Tag Manager (GTM), Google Analytics 4 (GA4), Google Ads conversion tracking, and Meta tracking tools to show what&rsquo;s happening across campaigns and guide the next steps.
-                            </p>
-                            <p style={{ margin: 0 }}>
-                                I&rsquo;m especially interested in performance marketing, paid media, conversion tracking, and marketing analytics. I enjoy working with business owners, agencies, and marketing teams on Google Ads, Meta Ads, lead generation, and E-commerce campaigns.
-                            </p>
-                        </motion.div>
-
-                        {/* 2x2 Highlight Cards */}
-                        <motion.div
-                            variants={itemVariants}
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-                                gap: '1rem',
-                                width: '100%',
+                                lineHeight: 1.6,
                                 marginBottom: '2rem',
+                                color: 'var(--text-color)',
+                                opacity: 0.9,
                             }}
                         >
-                            {[
-                                { title: 'Specialty', desc: 'Digital marketing & conversion tracking' },
-                                { title: 'Campaigns', desc: 'Google Ads, Meta Ads, lead generation & E-commerce' },
-                                { title: 'Measurement', desc: 'GTM, GA4, Google Ads conversion tracking & Meta' },
-                                { title: 'Approach', desc: 'Strategic, data-driven campaign improvement' },
-                            ].map((card) => (
-                                <div
-                                    key={card.title}
-                                    style={{
-                                        padding: '1.15rem 1.25rem',
-                                        borderRadius: '10px',
-                                        border: '1px solid var(--border-color)',
-                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.03)',
-                                    }}
-                                >
-                                    <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--accent-color)', marginBottom: '0.4rem' }}>
-                                        {card.title}
-                                    </div>
-                                    <div style={{ fontSize: '13px', lineHeight: 1.5, opacity: 0.85 }}>
-                                        {card.desc}
-                                    </div>
-                                </div>
-                            ))}
-                        </motion.div>
+                            I&rsquo;m <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Md. Badal Islam</span>, a Performance Marketing &amp; Conversion Tracking Specialist with <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>3+ years of hands-on experience</span>. Based in Bangladesh, I help businesses get more from their advertising budgets with practical campaign planning, reliable conversion tracking, and ongoing optimization across <span style={{ fontWeight: 600 }}>Meta Ads, Google Ads &amp; TikTok Marketing</span>.
+                        </p>
 
-                        <motion.div variants={itemVariants} style={{ marginBottom: '2.5rem' }}>
-                            <a
-                                href="https://www.linkedin.com/in/Badalhossain1278"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    padding: '12px 24px',
-                                    borderRadius: '10px',
-                                    border: '1px solid var(--border-color)',
-                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.04)',
-                                    color: 'var(--text-color)',
-                                    fontSize: '13px',
-                                    fontWeight: 700,
-                                    textDecoration: 'none',
-                                    transition: 'border-color 0.25s ease, color 0.25s ease',
-                                }}
-                                onMouseEnter={(e) => {
-                                    e.currentTarget.style.borderColor = 'var(--accent-color)';
-                                    e.currentTarget.style.color = 'var(--accent-color)';
-                                }}
-                                onMouseLeave={(e) => {
-                                    e.currentTarget.style.borderColor = 'var(--border-color)';
-                                    e.currentTarget.style.color = 'var(--text-color)';
-                                }}
-                            >
-                                View my LinkedIn
-                            </a>
-                        </motion.div>
+                        <p
+                            style={{
+                                fontSize: 'clamp(1rem, 1.8vw, 1.4rem)',
+                                fontWeight: 300,
+                                lineHeight: 1.6,
+                                marginBottom: '2rem',
+                                color: 'var(--text-color)',
+                                opacity: 0.9,
+                            }}
+                        >
+                            Every campaign starts with the business goals and the people it needs to reach. Equipped with deep expertise in <span style={{ fontWeight: 600 }}>Google Tag Manager (GTM), Google Analytics 4 (GA4), Server-Side Tracking, Google Ads conversion tracking, and Meta tracking tools</span>, I eliminate tracking blind spots and turn ad spend into predictable, scalable revenue.
+                        </p>
+
+                        <p
+                            style={{
+                                fontSize: 'clamp(0.9rem, 1.2vw, 1.1rem)',
+                                fontWeight: 300,
+                                lineHeight: 1.8,
+                                marginBottom: '3rem',
+                                color: 'var(--text-color)',
+                                opacity: 0.75,
+                            }}
+                        >
+                            I&rsquo;m especially interested in <span style={{ color: 'var(--accent-color)' }}>performance marketing</span>, <span style={{ color: 'var(--accent-color)' }}>paid media</span>, and <span style={{ color: 'var(--accent-color)' }}>marketing analytics</span>—working with business owners, agencies, and marketing teams on Google Ads, Meta Ads, lead generation, and E-commerce campaigns.
+                        </p>
 
                         <motion.div
                             variants={itemVariants}
