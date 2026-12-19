@@ -251,25 +251,29 @@ const Services: React.FC<ServicesProps> = () => {
                         </div>
                     </motion.div>
 
-                    {/* SELECTOR GRID (4 Tabs) */}
-                    <div style={{
+                    {/* SELECTOR GRID (4 Separate Clickable Boxes) */}
+                </motion.div>
+
+                <div
+                    className="services-desktop-layout"
+                    style={{
                         display: 'grid',
                         gridTemplateColumns: 'repeat(4, 1fr)',
-                        gap: '1px',
-                        backgroundColor: 'var(--border-color)',
-                        borderTop: '1px solid var(--border-color)',
-                    }}>
+                        gap: '1rem',
+                        marginTop: '1.25rem',
+                    }}
+                >
                         {services.map((service, index) => {
                             const isActive = activeIndex === index;
                             return (
                                 <motion.div
                                     key={service.num}
                                     onClick={() => setActiveIndex(index)}
-                                    onMouseEnter={() => setActiveIndex(index)}
                                     whileHover={{
-                                        y: -2,
+                                        y: -3,
                                         background: service.hoverBg,
-                                        borderBottomColor: service.hoverBorder,
+                                        borderColor: service.hoverBorder,
+                                        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.08)',
                                     }}
                                     transition={{ duration: 0.2, ease: 'easeOut' }}
                                     style={{
@@ -280,7 +284,8 @@ const Services: React.FC<ServicesProps> = () => {
                                         justifyContent: 'space-between',
                                         gap: '0.5rem',
                                         backgroundColor: isActive ? 'rgba(130, 194, 42, 0.08)' : 'var(--bg-color)',
-                                        borderBottom: isActive ? `2px solid ${service.hoverBorder}` : '2px solid transparent',
+                                        border: isActive ? `1px solid ${service.hoverBorder}` : '1px solid var(--border-color)',
+                                        borderBottom: isActive ? `3px solid ${service.hoverBorder}` : '1px solid var(--border-color)',
                                     }}
                                 >
                                     <span style={{
@@ -306,8 +311,7 @@ const Services: React.FC<ServicesProps> = () => {
                                 </motion.div>
                             );
                         })}
-                    </div>
-                </motion.div>
+                </div>
 
                 {/* ── MOBILE FULLY OPEN LAYOUT ────────────────────────────── */}
                 <div className="services-mobile-layout" style={{ display: 'none', flexDirection: 'column', gap: '2rem' }}>
