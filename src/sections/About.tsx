@@ -466,7 +466,7 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                                 opacity: 0.9,
                             }}
                         >
-                            I&rsquo;m <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Md. Badal Islam</span>, a Performance Marketing &amp; Conversion Tracking Specialist with years of hands-on experience helping worldwide clients improve their businesses&rsquo; advertising.
+                            I&rsquo;m <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Md. Badal Islam</span>, a <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>Performance Marketing &amp; Conversion Tracking Specialist</span> with years of hands-on experience helping <span style={{ fontWeight: 600 }}>worldwide clients</span> improve their businesses&rsquo; advertising.
                         </p>
 
                         <p
@@ -479,7 +479,7 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                                 opacity: 0.9,
                             }}
                         >
-                            I specialize in <span style={{ fontWeight: 600 }}>Google Ads, Meta Ads, TikTok Marketing, Lead Generation, and E-commerce Campaigns</span>, combining strategic campaign management with data-driven optimization to help businesses reach the right audiences and make better use of their advertising budgets.
+                            I specialize in <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Google Ads</span>, <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Meta Ads</span>, <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>TikTok Marketing</span>, <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>Lead Generation</span>, and <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>E-commerce Campaigns</span>, combining strategic campaign management with <span style={{ fontWeight: 600 }}>data-driven optimization</span> to help businesses reach the right audiences and make better use of their advertising budgets.
                         </p>
 
                         <p
@@ -492,7 +492,7 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                                 opacity: 0.85,
                             }}
                         >
-                            My technical expertise includes <span style={{ fontWeight: 600 }}>Google Tag Manager (GTM), Google Analytics 4 (GA4), Google Ads Conversion Tracking, Meta Pixel, Conversions API (CAPI), and Server-Side Tracking</span> for setting up Enhanced Conversions tracking. I focus on building reliable tracking systems that provide meaningful insights, reduce data gaps, and support smarter marketing decisions.
+                            My technical expertise includes <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>Google Tag Manager (GTM)</span>, <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>Google Analytics 4 (GA4)</span>, <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>Google Ads Conversion Tracking</span>, <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>Meta Pixel</span>, <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>Conversions API (CAPI)</span>, and <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>Server-Side Tracking</span> for setting up <span style={{ fontWeight: 600 }}>Enhanced Conversions tracking</span>. I focus on building reliable tracking systems that provide meaningful insights, reduce data gaps, and support <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>smarter marketing decisions</span>.
                         </p>
 
                         <p
@@ -502,10 +502,10 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                                 lineHeight: 1.8,
                                 marginBottom: '3rem',
                                 color: 'var(--text-color)',
-                                opacity: 0.78,
+                                opacity: 0.82,
                             }}
                         >
-                            I believe effective data-driven marketing goes beyond clicks and impressions. It&rsquo;s about understanding business goals, measuring what matters, and continuously improving campaigns through accurate data and strategic execution. My goal is to help businesses turn marketing insights into measurable opportunities for sustainable growth.
+                            I believe effective data-driven marketing goes beyond clicks and impressions. It&rsquo;s about <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>understanding business goals</span>, <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>measuring what matters</span>, and continuously improving campaigns through accurate data and strategic execution. My goal is to help businesses turn marketing insights into measurable opportunities for <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>sustainable growth</span>.
                         </p>
 
                         <motion.div
