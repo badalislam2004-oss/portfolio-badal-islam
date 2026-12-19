@@ -63,7 +63,7 @@ const education = [
         location: 'Online Certification',
         description:
             'AI-powered Google Ads campaign structuring, automated bidding strategies, and high-ROAS search & Performance Max optimization.',
-        tags: ['Google Ads', 'AI Optimization', 'PPC'],
+        tags: ['Google Ads', 'AI Optimization', 'PPC', 'P-Max campaign (Standard & Feed Only)', 'YouTube Ads', 'Display Ads', 'Search Ads', 'Demand Gen Ads'],
         current: false,
     },
     {
