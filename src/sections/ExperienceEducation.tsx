@@ -47,23 +47,43 @@ const experience = [
 
 const education = [
     {
-        period: '03/2021 – 04/2025',
-        title: 'BSc in CSE',
-        org: 'Daffodil International University',
-        location: 'Dhaka, Bangladesh',
+        period: 'Certified',
+        title: 'Web Analytics Mastery with Server-side Tracking',
+        org: 'Skilluper',
+        location: 'Online Certification',
         description:
-            'Currently pursuing a Bachelor of Science in Computer Science and Engineering. Focused on algorithm design and software engineering principles.',
-        tags: ['Data Structures', 'Algorithms', 'Software Engineering'],
+            'Advanced web analytics implementation, server-side tagging architecture, and accurate conversion measurement.',
+        tags: ['Server-Side Tracking', 'Web Analytics', 'GA4 & GTM'],
         current: true,
     },
     {
-        period: '2018 – 2020',
-        title: 'Higher School Certificate',
-        org: 'Savar Model College',
-        location: 'Savar, Dhaka',
+        period: 'Certified',
+        title: 'AI-Driven Google Ads Mastery',
+        org: 'Skilluper',
+        location: 'Online Certification',
         description:
-            'Completed secondary education with a focus on Science. Developed strong foundational knowledge in mathematics and physics.',
-        tags: ['Science', 'Mathematics', 'Physics'],
+            'AI-powered Google Ads campaign structuring, automated bidding strategies, and high-ROAS search & Performance Max optimization.',
+        tags: ['Google Ads', 'AI Optimization', 'PPC'],
+        current: false,
+    },
+    {
+        period: 'Issued May 2024',
+        title: 'Complete Digital Marketing',
+        org: 'eShikhon.com - ইশিখন.কম',
+        location: 'Credential ID: 4310105-4113603-132672',
+        description:
+            'Comprehensive digital marketing certification covering Google PPC, Enhanced Conversion Tracking via GTM & GA4, and multi-channel paid media.',
+        tags: ['Google PPC', 'GTM & GA4', 'Digital Marketing'],
+        current: false,
+    },
+    {
+        period: 'Issued Jan 2020 – Jun 2020',
+        title: 'Database Programing',
+        org: 'Bangladesh Technical Education Board',
+        location: 'Credential ID: 3000669125',
+        description:
+            'Technical board certification in database programming, structured data management, and analytical fundamentals.',
+        tags: ['Database', 'Technical Board', 'Analytics'],
         current: false,
     },
 ];
@@ -275,8 +295,8 @@ const ExperienceEducation: React.FC = () => {
                                 margin: 0,
                             }}
                         >
-                            Experience &<br />
-                            <span style={{ color: 'var(--accent-color)' }}>Education.</span>
+                            Experience &amp;<br />
+                            <span style={{ color: 'var(--accent-color)' }}>Certifications.</span>
                         </motion.h2>
                     </div>
 
@@ -367,7 +387,7 @@ const ExperienceEducation: React.FC = () => {
                                 <path d="M6 12v5c3 3 9 3 12 0v-5" />
                             </svg>
                             <span style={{ fontSize: '9px', fontWeight: 900, letterSpacing: '0.25em', opacity: 0.5, textTransform: 'uppercase' }}>
-                                Education & Certs
+                                Licenses &amp; Certifications
                             </span>
                             <span style={{ fontSize: '8px', fontWeight: 800, color: 'var(--accent-color)', marginLeft: 'auto', opacity: 0.6 }}>
                                 {education.length} entries
