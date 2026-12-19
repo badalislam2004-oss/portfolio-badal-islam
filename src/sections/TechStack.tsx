@@ -113,7 +113,7 @@ const SkillRow = React.memo(({ category, index }: { category: typeof categories[
         >
             <div style={{
                 flexShrink: 0,
-                width: 'clamp(100px, 12vw, 160px)',
+                width: 'clamp(130px, 16vw, 210px)',
                 padding: '1.2rem 1.2rem 1.2rem 0',
                 borderRight: '1px solid var(--border-color)',
                 backgroundColor: 'var(--bg-color)',
@@ -121,7 +121,7 @@ const SkillRow = React.memo(({ category, index }: { category: typeof categories[
                 display: 'flex',
                 alignItems: 'center'
             }}>
-                <span style={{ fontSize: '7.5px', fontWeight: 900, letterSpacing: '0.2em', opacity: 0.28, textTransform: 'uppercase', display: 'block' }}>
+                <span style={{ fontSize: 'clamp(10px, 1vw, 12px)', fontWeight: 800, letterSpacing: '0.14em', color: 'var(--accent-color)', opacity: 1, textTransform: 'uppercase', display: 'block' }}>
                     {category.label}
                 </span>
             </div>
