@@ -18,8 +18,8 @@
   --bg-color-rgb: 7, 10, 6;
   --text-color: var(--sulu-50);
   --text-color-rgb: 242, 253, 232;
-  --accent-color: var(--sulu-300);
-  --accent-color-rgb: 171, 238, 119;
+  --accent-color: #8cff2d;
+  --accent-color-rgb: 140, 255, 45;
   --accent-contrast: #070a06;
   --accent-inverted: var(--sulu-600);
   --portrait-glow: radial-gradient(closest-side at 50% 50%, rgba(171, 238, 119, 0.22) 0%, rgba(73, 157, 19, 0.14) 42%, rgba(19, 44, 7, 0.08) 70%, transparent 92%);
