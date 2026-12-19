@@ -12,8 +12,8 @@ const services = [
         tag: 'Paid Search',
         description: 'Capturing high-intent demand with precision Search, Shopping, and Performance Max campaigns engineered for maximum ROAS and lower CPA.',
         tools: ['Google Ads', 'Search', 'Performance Max', 'Shopping Ads', 'YouTube Ads'],
-        hoverBg: 'linear-gradient(135deg, rgba(66, 133, 244, 0.14), rgba(52, 168, 83, 0.14))',
-        hoverBorder: '#4285F4',
+        hoverBg: 'linear-gradient(135deg, rgba(130, 194, 42, 0.16), rgba(130, 194, 42, 0.06))',
+        hoverBorder: 'var(--accent-color)',
     },
     {
         num: '02',
@@ -21,8 +21,8 @@ const services = [
         tag: 'Paid Social',
         description: 'Scaling high-ROAS paid social campaigns across Meta (Facebook & Instagram) and TikTok. Creative testing, audience architecture, and full-funnel conversion scaling.',
         tools: ['Meta Ads', 'TikTok Ads', 'CBO / ABO', 'Creative Testing', 'Retargeting'],
-        hoverBg: 'linear-gradient(135deg, rgba(0, 129, 251, 0.14), rgba(255, 0, 80, 0.12))',
-        hoverBorder: '#0081FB',
+        hoverBg: 'linear-gradient(135deg, rgba(130, 194, 42, 0.16), rgba(130, 194, 42, 0.06))',
+        hoverBorder: 'var(--accent-color)',
     },
     {
         num: '03',
@@ -30,8 +30,8 @@ const services = [
         tag: 'Measurement',
         description: 'Bulletproof client-side and server-side conversion tracking. Fixing iOS14+ data loss with GTM, Meta CAPI, TikTok Events API, and Enhanced Conversions.',
         tools: ['Google Tag Manager', 'Server-Side GTM', 'Meta CAPI', 'Enhanced Conversions', 'TikTok Pixel'],
-        hoverBg: 'linear-gradient(135deg, rgba(130, 194, 42, 0.18), rgba(0, 196, 159, 0.14))',
-        hoverBorder: '#82C22A',
+        hoverBg: 'linear-gradient(135deg, rgba(130, 194, 42, 0.16), rgba(130, 194, 42, 0.06))',
+        hoverBorder: 'var(--accent-color)',
     },
     {
         num: '04',
@@ -39,8 +39,8 @@ const services = [
         tag: 'Data & Insights',
         description: 'Transforming raw traffic into actionable revenue intelligence. Custom GA4 eCommerce funnels, attribution modeling, and Looker Studio executive dashboards.',
         tools: ['Google Analytics 4', 'Looker Studio', 'Funnel Analysis', 'Attribution', 'Cohorts'],
-        hoverBg: 'linear-gradient(135deg, rgba(249, 171, 0, 0.16), rgba(227, 116, 0, 0.14))',
-        hoverBorder: '#F9AB00',
+        hoverBg: 'linear-gradient(135deg, rgba(130, 194, 42, 0.16), rgba(130, 194, 42, 0.06))',
+        hoverBorder: 'var(--accent-color)',
     },
 ];
 
