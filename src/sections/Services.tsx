@@ -64,86 +64,109 @@ const Services: React.FC<ServicesProps> = () => {
                         viewport={{ once: true }}
                         transition={{ delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
                         style={{
-                            fontSize: 'clamp(2.2rem, 6vw, 5rem)',
+                            fontSize: 'clamp(2.2rem, 5.5vw, 4.5rem)',
                             fontWeight: 800,
-                            lineHeight: 0.9,
+                            lineHeight: 1.05,
                             letterSpacing: '-0.04em',
                             textTransform: 'uppercase',
                             margin: 0,
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'flex-start',
+                            gap: '4px',
                         }}
                     >
-                        Precision<br />
-                        <span style={{ color: 'var(--accent-color)' }}>Dynamics.</span>
+                        <span style={{
+                            backgroundColor: 'var(--accent-color)',
+                            color: '#0A0D08',
+                            padding: '0.04em 0.22em',
+                            display: 'inline-block',
+                        }}>
+                            Precision
+                        </span>
+                        <span style={{
+                            backgroundColor: 'var(--accent-color)',
+                            color: '#0A0D08',
+                            padding: '0.04em 0.22em',
+                            display: 'inline-block',
+                        }}>
+                            Dynamics.
+                        </span>
                     </motion.h2>
                 </div>
 
                 {/* ── DESKTOP/TABLET INTERACTIVE LAYOUT ────────────────────────────── */}
-                <div className="services-desktop-layout">
+                <div
+                    className="services-desktop-layout"
+                    style={{
+                        border: '1px solid var(--border-color)',
+                        backgroundColor: 'var(--bg-color)',
+                    }}
+                >
                     {/* BIG CARD (Detail Focus) */}
                     <div style={{
-                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                        minHeight: '520px',
-                        marginBottom: '2rem',
-                        padding: 'clamp(2rem, 5vw, 6rem)',
+                        padding: 'clamp(2.5rem, 5vw, 4.5rem)',
                         position: 'relative',
                         overflow: 'hidden',
                         display: 'flex',
-                        alignItems: 'center'
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        minHeight: '340px',
                     }}>
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={activeIndex}
-                                initial={{ opacity: 0, y: 15 }}
+                                initial={{ opacity: 0, y: 12 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -10 }}
-                                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                                style={{ maxWidth: '850px', zIndex: 2, width: '100%' }}
+                                exit={{ opacity: 0, y: -8 }}
+                                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                                style={{ maxWidth: '680px', zIndex: 2, width: '100%' }}
                             >
                                 <span style={{
-                                    fontSize: '11px',
+                                    fontSize: '10px',
                                     fontWeight: 800,
-                                    color: 'var(--accent-color)',
-                                    letterSpacing: '0.35em',
+                                    backgroundColor: 'var(--accent-color)',
+                                    color: '#0A0D08',
+                                    letterSpacing: '0.15em',
                                     textTransform: 'uppercase',
-                                    display: 'block',
-                                    marginBottom: '1.5rem'
+                                    display: 'inline-block',
+                                    padding: '4px 10px',
+                                    marginBottom: '1.25rem'
                                 }}>
                                     {activeService.tag} // {activeService.num}
                                 </span>
 
-                                <div style={{ minHeight: 'clamp(5rem, 10vw, 10rem)', display: 'flex', alignItems: 'flex-start' }}>
-                                    <h3 style={{
-                                        fontSize: 'clamp(2.5rem, 5vw, 5rem)',
-                                        fontWeight: 900,
-                                        lineHeight: 0.9,
-                                        margin: 0,
-                                        letterSpacing: '-0.05em',
-                                        textTransform: 'uppercase'
-                                    }}>
-                                        {activeService.title}
-                                    </h3>
-                                </div>
+                                <h3 style={{
+                                    fontSize: 'clamp(1.8rem, 3.8vw, 3.1rem)',
+                                    fontWeight: 800,
+                                    lineHeight: 1.05,
+                                    margin: '0 0 1.1rem',
+                                    letterSpacing: '-0.03em',
+                                    textTransform: 'uppercase'
+                                }}>
+                                    {activeService.title}
+                                </h3>
 
                                 <p style={{
-                                    fontSize: '1.1rem',
-                                    lineHeight: 1.6,
-                                    opacity: 0.6,
-                                    fontWeight: 300,
+                                    fontSize: '1rem',
+                                    lineHeight: 1.65,
+                                    opacity: 0.72,
+                                    fontWeight: 400,
                                     maxWidth: '600px',
-                                    margin: '2rem 0 3rem'
+                                    margin: '0 0 2rem'
                                 }}>
                                     {activeService.description}
                                 </p>
 
-                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
                                     {activeService.tools.map(tool => (
                                         <span key={tool} style={{
-                                            fontSize: '9px',
+                                            fontSize: '10px',
                                             fontWeight: 800,
-                                            opacity: 0.4,
-                                            letterSpacing: '0.15em',
+                                            opacity: 0.75,
+                                            letterSpacing: '0.12em',
                                             border: '1px solid var(--border-color)',
-                                            padding: '5px 12px',
+                                            padding: '6px 14px',
                                             textTransform: 'uppercase'
                                         }}>
                                             {tool}
@@ -153,64 +176,91 @@ const Services: React.FC<ServicesProps> = () => {
                             </motion.div>
                         </AnimatePresence>
 
-                        {/* Industrial Watermark */}
+                        {/* Right Side Watermark + Action Link */}
                         <div style={{
-                            position: 'absolute',
-                            right: '-5%',
-                            bottom: '-10%',
-                            fontSize: 'min(30vw, 400px)',
-                            fontWeight: 900,
-                            opacity: 0.02,
-                            lineHeight: 1,
-                            pointerEvents: 'none'
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'flex-end',
+                            justifyContent: 'flex-end',
+                            alignSelf: 'flex-end',
+                            zIndex: 2,
+                            position: 'relative',
                         }}>
-                            {activeService.num}
+                            <div style={{
+                                fontSize: 'clamp(5.5rem, 11vw, 9.5rem)',
+                                fontWeight: 900,
+                                opacity: 0.05,
+                                lineHeight: 0.85,
+                                pointerEvents: 'none',
+                                userSelect: 'none',
+                                marginBottom: '-0.5rem',
+                            }}>
+                                {activeService.num}
+                            </div>
+                            <a
+                                href="#contact"
+                                style={{
+                                    fontSize: '10px',
+                                    fontWeight: 800,
+                                    letterSpacing: '0.15em',
+                                    color: 'var(--accent-color)',
+                                    textTransform: 'uppercase',
+                                    textDecoration: 'none',
+                                    whiteSpace: 'nowrap',
+                                }}
+                            >
+                                VIEW SERVICE DETAILS ↗
+                            </a>
                         </div>
                     </div>
 
-                    {/* SELECTOR GRID (4 Cards) */}
+                    {/* SELECTOR GRID (4 Tabs) */}
                     <div style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                        gridTemplateColumns: 'repeat(4, 1fr)',
                         gap: '1px',
                         backgroundColor: 'var(--border-color)',
-                        border: '1px solid var(--border-color)'
+                        borderTop: '1px solid var(--border-color)',
                     }}>
                         {services.map((service, index) => {
                             const isActive = activeIndex === index;
                             return (
-                                <motion.div
+                                <div
                                     key={service.num}
+                                    onClick={() => setActiveIndex(index)}
                                     onMouseEnter={() => setActiveIndex(index)}
-                                    animate={{
-                                        backgroundColor: isActive ? 'var(--accent-color)' : 'var(--bg-color)',
-                                        color: isActive ? 'var(--accent-contrast)' : 'var(--text-color)'
-                                    }}
-                                    transition={{ duration: 0.3 }}
                                     style={{
-                                        padding: '2.5rem 2rem',
+                                        padding: '1.5rem 1.75rem',
                                         cursor: 'pointer',
                                         display: 'flex',
                                         flexDirection: 'column',
                                         justifyContent: 'space-between',
-                                        minHeight: '220px'
+                                        gap: '0.5rem',
+                                        backgroundColor: isActive ? 'rgba(var(--text-color-rgb), 0.03)' : 'var(--bg-color)',
+                                        transition: 'background-color 0.2s ease',
                                     }}
                                 >
-                                    <span style={{ fontSize: '12px', fontWeight: 800, opacity: isActive ? 0.7 : 0.2 }}>{service.num}</span>
-                                    <div style={{ minHeight: '2.8rem', display: 'flex', alignItems: 'flex-end' }}>
-                                        <h4 style={{
-                                            fontSize: '1.05rem',
-                                            fontWeight: 800,
-                                            margin: 0,
-                                            lineHeight: 1.2,
-                                            textTransform: 'uppercase',
-                                            letterSpacing: '-0.02em',
-                                            width: '100%'
-                                        }}>
-                                            {service.title}
-                                        </h4>
-                                    </div>
-                                </motion.div>
+                                    <span style={{
+                                        fontSize: '10px',
+                                        fontWeight: 800,
+                                        color: isActive ? 'var(--accent-color)' : 'var(--text-color)',
+                                        opacity: isActive ? 1 : 0.35,
+                                        letterSpacing: '0.1em',
+                                    }}>
+                                        {service.num}
+                                    </span>
+                                    <h4 style={{
+                                        fontSize: '0.85rem',
+                                        fontWeight: 800,
+                                        margin: 0,
+                                        lineHeight: 1.25,
+                                        textTransform: 'uppercase',
+                                        letterSpacing: '0.02em',
+                                        opacity: isActive ? 1 : 0.65,
+                                    }}>
+                                        {service.title}
+                                    </h4>
+                                </div>
                             );
                         })}
                     </div>
