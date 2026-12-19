@@ -186,7 +186,16 @@ const categories: { label: string; dir: number; items: Skill[] }[] = [
 
 /* ─── SKILL PILL ──────────────────────────────────────────────────────────── */
 const SkillPill = React.memo(({ skill }: { skill: Skill }) => (
-    <span
+    <motion.span
+        whileHover={{
+            y: -2,
+            scale: 1.04,
+            borderColor: 'var(--accent-color)',
+            backgroundColor: 'var(--accent-color)',
+            color: '#0A0D08',
+            boxShadow: '0 6px 16px rgba(130, 194, 42, 0.25)',
+        }}
+        transition={{ duration: 0.18, ease: 'easeOut' }}
         style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -200,11 +209,12 @@ const SkillPill = React.memo(({ skill }: { skill: Skill }) => (
             backgroundColor: 'rgba(var(--text-color-rgb), 0.04)',
             flexShrink: 0,
             whiteSpace: 'nowrap',
+            cursor: 'pointer',
         }}
     >
         {skill.renderIcon()}
         {skill.name}
-    </span>
+    </motion.span>
 ));
 
 /* ─── MARQUEE ROW ─────────────────────────────────────────────────────────── */
