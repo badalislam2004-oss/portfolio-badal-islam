@@ -226,9 +226,11 @@ const TimelineEntry = ({
                             key={tag}
                             whileHover={{
                                 y: -2,
-                                scale: 1.04,
+                                scale: 1.05,
                                 borderColor: 'var(--accent-color)',
                                 color: 'var(--accent-color)',
+                                backgroundColor: 'rgba(130, 194, 42, 0.12)',
+                                boxShadow: '0 4px 12px rgba(130, 194, 42, 0.18)',
                                 opacity: 1,
                             }}
                             transition={{ duration: 0.18, ease: 'easeOut' }}
