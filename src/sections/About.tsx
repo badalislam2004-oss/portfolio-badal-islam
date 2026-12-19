@@ -505,7 +505,7 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                             }}
                         >
                             <div>
-                                <h4 style={{ fontSize: '12px', fontWeight: 800, marginBottom: '1rem', color: 'var(--accent-color)', letterSpacing: '0.12em' }}>EXPERTISE</h4>
+                                <h4 style={{ fontSize: '15px', fontWeight: 900, marginBottom: '1rem', color: 'var(--accent-color)', letterSpacing: '0.16em' }}>EXPERTISE</h4>
                                 <ul style={{ listStyle: 'none', padding: 0, fontSize: '12px', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', opacity: 0.88, display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
                                     <li>COMPLETE DIGITAL MARKETING</li>
                                     <li>BUSINESS RESEARCH &amp; MARKETING STRATEGY</li>
@@ -518,7 +518,7 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                                 </ul>
                             </div>
                             <div>
-                                <h4 style={{ fontSize: '11px', fontWeight: 600, marginBottom: '1rem', opacity: 0.9, letterSpacing: '0.1em' }}>FOCUS</h4>
+                                <h4 style={{ fontSize: '15px', fontWeight: 900, marginBottom: '1rem', color: 'var(--accent-color)', letterSpacing: '0.16em' }}>FOCUS</h4>
                                 <ul style={{ listStyle: 'none', padding: 0, fontSize: '13px', opacity: 0.7, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                                     <li>SCALABLE ENGINES</li>
                                     <li>BSc CSE RIGOR</li>
