@@ -49,19 +49,22 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                             </h1>
 
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'clamp(1rem, 6vw, 3rem)', maxWidth: '1000px', marginBottom: '3rem' }}>
-                                <p style={{ fontSize: '1.1rem', fontWeight: 300, lineHeight: 1.7, opacity: 0.7 }}>
-                                    My journey in engineering is driven by a singular obsession: <strong>Architectural Perfection</strong>.
-                                    I started in the deep waters of <strong>C, C++, Java, and Python</strong>, where I learned that every byte is a choice and every instruction is a commitment.
-                                    This fundamental rigor is the DNA of everything I build today.
-                                    Whether operating as a deep <strong>Performance Marketer and Plugin Developer</strong>, building robust solutions as an <strong>Android App Developer</strong>, or crafting high-performance platforms as a <strong>Raw Code Website Developer</strong>, I apply the same low-level precision to high-level manifestation.
-                                </p>
-                                <p style={{ fontSize: '1.1rem', fontWeight: 300, lineHeight: 1.7, opacity: 0.7 }}>
-                                    As a <strong>BSc in CSE</strong> graduate from <strong>Daffodil International University</strong>,
-                                    I don't just develop software; I engineer ecosystems. Beyond the code, I am a <strong>Quick Learner, Creative Thinker, Tech Explorer, and an avid Gamer</strong> at heart. I believe that code should not only function
-                                    but should scale infinitely and intuitively. By merging my comprehensive language knowledge with
-                                    industrial development protocols, I transform complex business challenges into
-                                    highly optimized, SEO-friendly digital engines that dominate the market.
-                                </p>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '1.05rem', fontWeight: 300, lineHeight: 1.7, opacity: 0.85 }}>
+                                    <p style={{ margin: 0 }}>
+                                        I&rsquo;m <strong>Md. Badal Islam</strong>, a Performance Marketing, Digital Marketing &amp; Conversion Tracking Specialist with <strong>3+ years of hands-on experience</strong>. Based in Bangladesh, I bridge high-converting creative strategy with precision data engineering across <strong>Meta Ads, Google Ads &amp; TikTok Marketing</strong>.
+                                    </p>
+                                    <p style={{ margin: 0 }}>
+                                        Every campaign starts with business goals and the people it needs to reach. I help shape a suitable strategy, keep an eye on results, and look for practical ways to improve efficiency and turn ad spend into predictable, scalable revenue.
+                                    </p>
+                                </div>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '1.05rem', fontWeight: 300, lineHeight: 1.7, opacity: 0.85 }}>
+                                    <p style={{ margin: 0 }}>
+                                        Good decisions depend on trustworthy measurement. Equipped with deep expertise in <strong>Google Tag Manager (GTM), Google Analytics 4 (GA4), Server-Side Tracking, Google Ads conversion tracking, and Meta tracking tools</strong>, I eliminate tracking blind spots and guide the next steps.
+                                    </p>
+                                    <p style={{ margin: 0 }}>
+                                        I&rsquo;m especially interested in performance marketing, paid media, conversion tracking, and marketing analytics—working with business owners, agencies, and marketing teams on Google Ads, Meta Ads, lead generation, and E-commerce campaigns.
+                                    </p>
+                                </div>
                             </div>
 
                             <motion.div
