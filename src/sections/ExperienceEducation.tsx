@@ -142,16 +142,16 @@ const TimelineEntry = ({
                 style={{
                     flex: 1,
                     paddingLeft: '1rem',
-                    paddingBottom: isLast ? '1.5rem' : '2rem',
+                    paddingBottom: isLast ? '2rem' : '2.75rem',
                 }}
             >
                 {/* Period */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.35rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.45rem' }}>
                     <span
                         style={{
-                            fontSize: '8px',
+                            fontSize: '10px',
                             fontWeight: 800,
-                            letterSpacing: '0.18em',
+                            letterSpacing: '0.2em',
                             color: item.current ? 'var(--accent-color)' : 'var(--text-color)',
                             opacity: item.current ? 1 : 0.4,
                             textTransform: 'uppercase',
@@ -181,11 +181,11 @@ const TimelineEntry = ({
                 {/* Title */}
                 <h3
                     style={{
-                        fontSize: 'clamp(0.9rem, 1.2vw, 1.05rem)',
+                        fontSize: 'clamp(1.05rem, 1.4vw, 1.25rem)',
                         fontWeight: 700,
-                        letterSpacing: '-0.02em',
-                        margin: '0 0 0.2rem',
-                        lineHeight: 1.2,
+                        letterSpacing: '-0.01em',
+                        margin: '0 0 0.25rem',
+                        lineHeight: 1.25,
                     }}
                 >
                     {item.title}
@@ -194,11 +194,11 @@ const TimelineEntry = ({
                 {/* Org + location */}
                 <div
                     style={{
-                        fontSize: '8.5px',
+                        fontSize: '11px',
                         fontWeight: 600,
-                        opacity: 0.35,
-                        letterSpacing: '0.06em',
-                        marginBottom: '0.65rem',
+                        opacity: 0.55,
+                        letterSpacing: '0.07em',
+                        marginBottom: '0.8rem',
                     }}
                 >
                     {item.org}
@@ -209,29 +209,29 @@ const TimelineEntry = ({
                 {/* Description — always visible but truncatable */}
                 <p
                     style={{
-                        fontSize: 'clamp(0.8rem, 0.95vw, 0.875rem)',
+                        fontSize: 'clamp(0.9rem, 1.05vw, 0.98rem)',
                         fontWeight: 300,
-                        lineHeight: 1.7,
-                        opacity: 0.55,
-                        margin: '0 0 0.75rem',
+                        lineHeight: 1.75,
+                        opacity: 0.72,
+                        margin: '0 0 0.95rem',
                     }}
                 >
                     {item.description}
                 </p>
 
                 {/* Tags */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                     {item.tags.map((tag) => (
                         <span
                             key={tag}
                             style={{
-                                fontSize: '7px',
+                                fontSize: '9px',
                                 fontWeight: 800,
-                                letterSpacing: '0.1em',
-                                padding: '3px 8px',
+                                letterSpacing: '0.12em',
+                                padding: '4px 10px',
                                 border: '1px solid var(--border-color)',
                                 borderRadius: '0',
-                                opacity: 0.45,
+                                opacity: 0.65,
                                 textTransform: 'uppercase',
                             }}
                         >
