@@ -455,7 +455,7 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                             />
                         </motion.div>
 
-                        {/* Bio Paragraphs (original clean placement) */}
+                        {/* Bio Paragraphs */}
                         <p
                             style={{
                                 fontSize: 'clamp(1rem, 1.8vw, 1.4rem)',
@@ -466,7 +466,7 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                                 opacity: 0.9,
                             }}
                         >
-                            I&rsquo;m <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Md. Badal Islam</span>, a Performance Marketing &amp; Conversion Tracking Specialist with <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>3+ years of hands-on experience</span>. Based in Bangladesh, I help businesses get more from their advertising budgets with practical campaign planning, reliable conversion tracking, and ongoing optimization across <span style={{ fontWeight: 600 }}>Meta Ads, Google Ads &amp; TikTok Marketing</span>.
+                            I&rsquo;m <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Md. Badal Islam</span>, a Performance Marketing &amp; Conversion Tracking Specialist with years of hands-on experience helping worldwide clients improve their businesses&rsquo; advertising.
                         </p>
 
                         <p
@@ -479,7 +479,20 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                                 opacity: 0.9,
                             }}
                         >
-                            Every campaign starts with the business goals and the people it needs to reach. Equipped with deep expertise in <span style={{ fontWeight: 600 }}>Google Tag Manager (GTM), Google Analytics 4 (GA4), Server-Side Tracking, Google Ads conversion tracking, and Meta tracking tools</span>, I eliminate tracking blind spots and turn ad spend into predictable, scalable revenue.
+                            I specialize in <span style={{ fontWeight: 600 }}>Google Ads, Meta Ads, TikTok Marketing, Lead Generation, and E-commerce Campaigns</span>, combining strategic campaign management with data-driven optimization to help businesses reach the right audiences and make better use of their advertising budgets.
+                        </p>
+
+                        <p
+                            style={{
+                                fontSize: 'clamp(0.95rem, 1.3vw, 1.15rem)',
+                                fontWeight: 300,
+                                lineHeight: 1.75,
+                                marginBottom: '2rem',
+                                color: 'var(--text-color)',
+                                opacity: 0.85,
+                            }}
+                        >
+                            My technical expertise includes <span style={{ fontWeight: 600 }}>Google Tag Manager (GTM), Google Analytics 4 (GA4), Google Ads Conversion Tracking, Meta Pixel, Conversions API (CAPI), and Server-Side Tracking</span> for setting up Enhanced Conversions tracking. I focus on building reliable tracking systems that provide meaningful insights, reduce data gaps, and support smarter marketing decisions.
                         </p>
 
                         <p
@@ -489,10 +502,10 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                                 lineHeight: 1.8,
                                 marginBottom: '3rem',
                                 color: 'var(--text-color)',
-                                opacity: 0.75,
+                                opacity: 0.78,
                             }}
                         >
-                            I&rsquo;m especially interested in <span style={{ color: 'var(--accent-color)' }}>performance marketing</span>, <span style={{ color: 'var(--accent-color)' }}>paid media</span>, and <span style={{ color: 'var(--accent-color)' }}>marketing analytics</span>—working with business owners, agencies, and marketing teams on Google Ads, Meta Ads, lead generation, and E-commerce campaigns.
+                            I believe effective data-driven marketing goes beyond clicks and impressions. It&rsquo;s about understanding business goals, measuring what matters, and continuously improving campaigns through accurate data and strategic execution. My goal is to help businesses turn marketing insights into measurable opportunities for sustainable growth.
                         </p>
 
                         <motion.div
