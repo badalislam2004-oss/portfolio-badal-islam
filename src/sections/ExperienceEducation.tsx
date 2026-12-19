@@ -63,7 +63,7 @@ const education = [
         location: 'Online Certification',
         description:
             'AI-powered Google Ads campaign structuring, automated bidding strategies, and high-ROAS search & Performance Max optimization.',
-        tags: ['Google Ads', 'AI Optimization', 'PPC', 'P-Max campaign (Standard & Feed Only)', 'YouTube Ads', 'Display Ads', 'Search Ads', 'Demand Gen Ads'],
+        tags: ['Google Ads', 'AI Optimization', 'PPC', 'P-Max Campaign (Standard & Feed Only)', 'YouTube Ads', 'Display Ads', 'Search Ads', 'Demand Gen Ads'],
         current: false,
     },
     {
@@ -78,7 +78,7 @@ const education = [
     },
     {
         period: 'Issued Jan 2020 – Jun 2020',
-        title: 'Database Programing',
+        title: 'Database Programming',
         org: 'Bangladesh Technical Education Board',
         location: 'Credential ID: 3000669125',
         description:
@@ -222,21 +222,31 @@ const TimelineEntry = ({
                 {/* Tags */}
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                     {item.tags.map((tag) => (
-                        <span
+                        <motion.span
                             key={tag}
+                            whileHover={{
+                                y: -2,
+                                scale: 1.04,
+                                borderColor: 'var(--accent-color)',
+                                color: 'var(--accent-color)',
+                                opacity: 1,
+                            }}
+                            transition={{ duration: 0.18, ease: 'easeOut' }}
                             style={{
                                 fontSize: '9px',
-                                fontWeight: 800,
+                                fontWeight: 900,
                                 letterSpacing: '0.12em',
                                 padding: '4px 10px',
                                 border: '1px solid var(--border-color)',
                                 borderRadius: '0',
-                                opacity: 0.65,
+                                opacity: 0.85,
                                 textTransform: 'uppercase',
+                                cursor: 'pointer',
+                                display: 'inline-block',
                             }}
                         >
                             {tag}
-                        </span>
+                        </motion.span>
                     ))}
                 </div>
             </div>
