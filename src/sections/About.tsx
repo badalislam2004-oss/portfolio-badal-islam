@@ -455,47 +455,115 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                             />
                         </motion.div>
 
-                        {/* Relocated Intro Paragraph */}
-                        <motion.p
+                        {/* Bio Heading & Paragraphs */}
+                        <motion.h3
                             variants={itemVariants}
                             style={{
-                                fontSize: 'clamp(1rem, 1.8vw, 1.4rem)',
-                                fontWeight: 300,
-                                lineHeight: 1.6,
-                                marginBottom: '2rem',
+                                fontSize: 'clamp(1.35rem, 2.2vw, 1.9rem)',
+                                fontWeight: 400,
+                                lineHeight: 1.35,
+                                marginBottom: '1.5rem',
                                 color: 'var(--text-color)',
-                                opacity: 0.9
                             }}
                         >
-                            I am <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Md Badal Islam</span>, a Performance Marketing &amp; Analytics Specialist with <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>3+ years of hands-on experience</span>. I bridge the gap between high-converting creative strategy and precision data engineering across <span style={{ fontWeight: 600 }}>Meta Ads, Google Ads &amp; TikTok Marketing</span>.
-                        </motion.p>
+                            I&rsquo;m <strong style={{ fontWeight: 700 }}>Md. Badal Islam</strong>, a Digital Marketing and Conversion Tracking Specialist.
+                        </motion.h3>
 
-                        <motion.p
+                        <motion.div
                             variants={itemVariants}
                             style={{
-                                fontSize: 'clamp(1rem, 1.8vw, 1.4rem)',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '1rem',
+                                fontSize: 'clamp(0.95rem, 1.15vw, 1.05rem)',
                                 fontWeight: 300,
-                                lineHeight: 1.6,
+                                lineHeight: 1.7,
+                                color: 'var(--text-color)',
+                                opacity: 0.85,
+                                marginBottom: '2.2rem',
+                            }}
+                        >
+                            <p style={{ margin: 0 }}>
+                                I&rsquo;m based in Bangladesh and help businesses get more from their advertising budgets with practical campaign planning, reliable conversion tracking, and ongoing optimization.
+                            </p>
+                            <p style={{ margin: 0 }}>
+                                Every campaign starts with the business goals and the people it needs to reach. I help shape a suitable strategy, keep an eye on results, and look for practical ways to improve efficiency.
+                            </p>
+                            <p style={{ margin: 0 }}>
+                                Good decisions depend on trustworthy measurement. I use Google Tag Manager (GTM), Google Analytics 4 (GA4), Google Ads conversion tracking, and Meta tracking tools to show what&rsquo;s happening across campaigns and guide the next steps.
+                            </p>
+                            <p style={{ margin: 0 }}>
+                                I&rsquo;m especially interested in performance marketing, paid media, conversion tracking, and marketing analytics. I enjoy working with business owners, agencies, and marketing teams on Google Ads, Meta Ads, lead generation, and E-commerce campaigns.
+                            </p>
+                        </motion.div>
+
+                        {/* 2x2 Highlight Cards */}
+                        <motion.div
+                            variants={itemVariants}
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                                gap: '1rem',
+                                width: '100%',
                                 marginBottom: '2rem',
-                                opacity: 0.9
                             }}
                         >
-                            Equipped with deep expertise in <span style={{ fontWeight: 600 }}>Google Analytics (GA4) &amp; Server-Side Google Tracking</span>, my mission is to turn ad spend into predictable, scalable revenue. I eliminate tracking blind spots and build profitable growth engines.
-                        </motion.p>
+                            {[
+                                { title: 'Specialty', desc: 'Digital marketing & conversion tracking' },
+                                { title: 'Campaigns', desc: 'Google Ads, Meta Ads, lead generation & E-commerce' },
+                                { title: 'Measurement', desc: 'GTM, GA4, Google Ads conversion tracking & Meta' },
+                                { title: 'Approach', desc: 'Strategic, data-driven campaign improvement' },
+                            ].map((card) => (
+                                <div
+                                    key={card.title}
+                                    style={{
+                                        padding: '1.15rem 1.25rem',
+                                        borderRadius: '10px',
+                                        border: '1px solid var(--border-color)',
+                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.03)',
+                                    }}
+                                >
+                                    <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--accent-color)', marginBottom: '0.4rem' }}>
+                                        {card.title}
+                                    </div>
+                                    <div style={{ fontSize: '13px', lineHeight: 1.5, opacity: 0.85 }}>
+                                        {card.desc}
+                                    </div>
+                                </div>
+                            ))}
+                        </motion.div>
 
-                        <motion.p
-                            variants={itemVariants}
-                            style={{
-                                fontSize: 'clamp(0.9rem, 1.2vw, 1.1rem)',
-                                fontWeight: 300,
-                                lineHeight: 1.8,
-                                marginBottom: '3rem',
-                                opacity: 0.7
-                            }}
-                        >
-                            Specializing in <span style={{ color: 'var(--accent-color)' }}>C/C++</span>, <span style={{ color: 'var(--accent-color)' }}>Java</span>, and advanced
-                            <span style={{ color: 'var(--accent-color)' }}> WP Plugin Architecture</span>, I architect systems that excel in performance and reliability.
-                        </motion.p>
+                        <motion.div variants={itemVariants} style={{ marginBottom: '2.5rem' }}>
+                            <a
+                                href="https://www.linkedin.com/in/Badalhossain1278"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    padding: '12px 24px',
+                                    borderRadius: '10px',
+                                    border: '1px solid var(--border-color)',
+                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.04)',
+                                    color: 'var(--text-color)',
+                                    fontSize: '13px',
+                                    fontWeight: 700,
+                                    textDecoration: 'none',
+                                    transition: 'border-color 0.25s ease, color 0.25s ease',
+                                }}
+                                onMouseEnter={(e) => {
+                                    e.currentTarget.style.borderColor = 'var(--accent-color)';
+                                    e.currentTarget.style.color = 'var(--accent-color)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.currentTarget.style.borderColor = 'var(--border-color)';
+                                    e.currentTarget.style.color = 'var(--text-color)';
+                                }}
+                            >
+                                View my LinkedIn
+                            </a>
+                        </motion.div>
 
                         <motion.div
                             variants={itemVariants}
