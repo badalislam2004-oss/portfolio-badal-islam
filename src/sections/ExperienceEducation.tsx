@@ -10,7 +10,7 @@ const experience = [
         location: 'Dhaka 1205, Bangladesh · On-site',
         description:
             'Plan and execute digital marketing campaigns to promote company products and services, driving measurable growth across B2C and B2B channels.',
-        tags: ['B2C Marketing', 'B2B Marketing', 'Campaign Strategy'],
+        tags: ['Lead Generation', 'E-Commerce', 'Strategy Developments', 'Brand Awareness', 'Local Services'],
         current: true,
     },
     {
@@ -20,7 +20,7 @@ const experience = [
         location: 'Dhaka, Bangladesh · On-site',
         description:
             'Led client project analysis, audience & creative testing, and full-funnel marketing strategy execution for international B2C and B2B clients.',
-        tags: ['B2C Marketing', 'B2B Marketing', 'Marketing Strategy'],
+        tags: ['Lead Generation', 'E-Commerce', 'Strategy Developments', 'Brand Awareness', 'Local Services'],
         current: false,
     },
     {
@@ -30,7 +30,7 @@ const experience = [
         location: 'Mohakhali, Dhaka, Bangladesh · On-site',
         description:
             'Managed client project analysis, ad testing, and high-converting Meta Ads & paid media strategies for B2C and B2B growth.',
-        tags: ['Meta Ads', 'B2C Marketing', 'B2B Marketing'],
+        tags: ['Meta Ads', 'Lead Generation', 'E-Commerce', 'Brand Awareness', 'Local Services'],
         current: false,
     },
     {
@@ -40,7 +40,7 @@ const experience = [
         location: 'Dhaka, Bangladesh · Remote',
         description:
             'Executed B2C and B2B digital marketing campaigns, audience research, and performance tracking across paid and organic channels.',
-        tags: ['B2C Marketing', 'B2B Marketing', 'Internship'],
+        tags: ['Lead Generation', 'Strategy Developments', 'Brand Awareness', 'Local Services'],
         current: false,
     },
 ];
