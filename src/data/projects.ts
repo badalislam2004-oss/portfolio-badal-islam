@@ -17,7 +17,7 @@ export const projects: Project[] = [
         title: 'Every Lead Counted (Custom Form)',
         category: 'Google Tracking',
         description: 'Custom JavaScript + MutationObserver GTM setup capturing slide-to-send form leads, hashing email & phone for Enhanced Conversions, and firing GA4 lead events.',
-        image: '/projects/optimized/placeholder.webp',
+        image: '/case-studies/every-lead-counted-thumb.jpg',
         tags: ['GTM', 'GA4', 'Custom JavaScript', 'Enhanced Conversions'],
         link: '/case-studies/every-lead-counted-case-study.html'
     },
