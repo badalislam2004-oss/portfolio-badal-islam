@@ -152,8 +152,8 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                     fontWeight: 500
                                 }}>
                                     {[
-                                        { name: 'Facebook', url: 'https://www.facebook.com/Badal.hossain.81427' },
-                                        { name: 'LinkedIn', url: 'https://www.linkedin.com/in/Badalhossain1278' },
+                                        { name: 'Facebook', url: 'https://www.facebook.com/mdbadalislams' },
+                                        { name: 'LinkedIn', url: 'https://www.linkedin.com/in/mdbadalislam/' },
                                         { name: 'GitHub', url: 'https://github.com/mdbadalislam' }
                                     ].map((social) => (
                                         <a
