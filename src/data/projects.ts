@@ -21,4 +21,13 @@ export const projects: Project[] = [
         tags: ['GTM', 'GA4', 'Custom JavaScript', 'Enhanced Conversions'],
         link: '/case-studies/every-lead-counted-case-study.html'
     },
+    {
+        id: 'shopify-tracking-case-study',
+        title: 'Shopify Event Tracking (Custom Pixel & GTM)',
+        category: 'Google Tracking',
+        description: 'End-to-end Shopify Customer Events Custom Pixel + GTM dataLayer integration tracking view_item, add_to_cart, begin_checkout, and purchase with zero data loss.',
+        image: '/case-studies/shopify-tracking-thumb.jpg',
+        tags: ['Shopify', 'Custom Pixel', 'GTM', 'GA4'],
+        link: '/case-studies/shopify-tracking-case-study.html'
+    },
 ];
