@@ -9,7 +9,7 @@ const markup = `
   <h1>Scale revenue<br><span class="a">with data-driven</span><br><span class="w" data-bi="w">performance ads.</span></h1>
   <p class="sub">I am <b>Md Badal Islam</b>, a Performance Marketing &amp; Analytics Specialist helping global brands make smarter growth decisions with Meta Ads, Google Ads, GA4, Server-Side Tracking and TikTok Marketing.</p>
   <div class="cta"><a class="btn p" href="https://wa.me/8801518961086">Get growth audit</a><a class="btn" href="https://www.linkedin.com/in/mdbadalislams/">Explore_works</a></div>
-  <div class="st">3+ years experience &bull; 5x avg ROAS &bull; Server-side tracking</div>
+  <div class="st">3+ years experience &bull; 5x avg ROAS &bull; Website Conversion Tracking</div>
  </div>
  <div class="holo"><div class="scene">
 <div class="pn srch" style="left:18%;top:4%;width:64%;height:9%;--z:80px;--d:7s"><span class="ty" data-bi="ty">google ads roas...</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></div>
