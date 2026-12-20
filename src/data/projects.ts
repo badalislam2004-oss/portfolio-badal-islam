@@ -13,6 +13,15 @@ export interface Project {
 
 export const projects: Project[] = [
     {
+        id: 'shopify-tracking-case-study',
+        title: 'Shopify Server-Side Tracking & GA4',
+        category: 'Google Tracking',
+        description: 'End-to-end Shopify conversion tracking case study: Web + Server-Side GTM, Meta CAPI deduplication, Google Ads Enhanced Conversions, and GA4 eCommerce funnel accuracy.',
+        image: '/projects/optimized/placeholder.webp',
+        tags: ['Shopify', 'Server-Side GTM', 'Meta CAPI', 'GA4', 'Enhanced Conversions'],
+        link: '/case-studies/shopify-tracking-case-study.html'
+    },
+    {
         id: 'master-1',
         title: 'Business Tycoon Pro',
         category: 'Google Ads',
