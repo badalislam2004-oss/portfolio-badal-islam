@@ -21,14 +21,9 @@ function draw(t){
  const seg=(f,n)=>{let pp=null;for(let k=0;k<=n;k++){const q=pr(f(k/n*6.2832),ry);if(pp){x.globalAlpha=.07+.25*(q[2]+pp[2]+2)/4;x.beginPath();x.moveTo(pp[0],pp[1]);x.lineTo(q[0],q[1]);x.stroke()}pp=q}};
  for(let la=-75;la<=75;la+=15){const y=Math.sin(la*.01745),r=Math.cos(la*.01745);seg(a=>[r*Math.cos(a),y,r*Math.sin(a)],64)}
  for(let lo=0;lo<6;lo++){const a0=lo*Math.PI/6;seg(f=>[Math.cos(f)*Math.cos(a0),Math.sin(f),Math.cos(f)*Math.sin(a0)],64)}
- ring(1.0,1.32,R*.012,.25);ring(-.55,1.12,1.2,.35);ring(.2,1.5,1,.2);
  x.fillStyle=C.dot;for(const p of P){const q=pr(p,ry);x.globalAlpha=.12+.5*(q[2]+1.2)/2.4;x.fillRect(q[0],q[1],p[3],p[3])}
  x.fillStyle=C.node;for(const p of N){const q=pr(p,ry);x.globalAlpha=.3+.5*(q[2]+1)/2;x.beginPath();x.arc(q[0],q[1],p[3],0,6.2832);x.fill()}
- const th=t*.4+1,q=pr(ob(th,1.0,1.32),0),q2=pr(ob(th+.03,1.0,1.32),0),ang=Math.atan2(q2[1]-q[1],q2[0]-q[0]),s=R*.07*(1+q[2]*.18);
- x.globalAlpha=1;x.save();x.translate(q[0],q[1]);x.rotate(ang+.6);
- x.fillStyle=C.panel;x.fillRect(-s*.16,-s*1.9,s*.32,s*3.8);
- x.fillStyle=C.sat;x.beginPath();for(let k=0;k<6;k++){const a=k*1.0472,px=Math.cos(a)*s*.62,py=Math.sin(a)*s*.62;k?x.lineTo(px,py):x.moveTo(px,py)}x.fill();
- x.fillStyle="#a35cff";x.fillRect(-s*.05,-s*1.9,s*.1,s*.14);x.restore();x.globalAlpha=1}
+ x.globalAlpha=1}
 function loop(ms){if(dead)return;T=ms/1000;draw(T);raf=requestAnimationFrame(loop)}
 col();rs();on('resize',rs);
 if(!RM){on('pointermove',e=>{mx=e.clientX/innerWidth-.5});raf=requestAnimationFrame(loop)}
