@@ -14,14 +14,9 @@ const Works: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
     const [currentPage, setCurrentPage] = useState(1);
 
     const filteredProjects = useMemo(() => {
-        let list = activeFilter === 'All'
-            ? [...projects].sort((a, b) => {
-                if (a.category === 'Meta Ads' && b.category !== 'Meta Ads') return -1;
-                if (a.category !== 'Meta Ads' && b.category === 'Meta Ads') return 1;
-                return 0;
-            })
+        return activeFilter === 'All'
+            ? [...projects]
             : projects.filter((p) => p.category === activeFilter);
-        return list;
     }, [activeFilter]);
 
     // Pagination Logic
