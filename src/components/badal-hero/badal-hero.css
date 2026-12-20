@@ -74,8 +74,8 @@
 .bi-hero .dn svg{width:100%;display:block}
 .bi-hero .lb2{font:700 .85em/1.9 ui-monospace,Menlo,monospace;color:var(--mut)}
 .bi-hero .tt{font:700 .85em ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--mut);display:block}
-.bi-hero .srch{flex-direction:row;align-items:center;justify-content:space-between;padding:0 1.6em;border-radius:99px;font-size:1.15em}
-.bi-hero .ty{font:600 1em ui-monospace,Menlo,monospace;white-space:nowrap;border-right:2px solid var(--acc);padding-right:3px;animation:bi-blink .8s step-end infinite}
+.bi-hero .srch{flex-direction:row;align-items:center;justify-content:space-between;padding:0 1.8em;border-radius:99px;font-size:1.45em;border:1.5px solid var(--acc)!important}
+.bi-hero .ty{font:700 1em ui-monospace,Menlo,monospace;color:var(--acc);white-space:nowrap;border-right:2px solid var(--acc);padding-right:3px;animation:bi-blink .8s step-end infinite}
 @keyframes bi-blink{50%{border-color:transparent}}
 .bi-hero .mn{flex:1;display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto 1fr;gap:.6em;padding:.9em;min-height:0}
 .bi-hero .dr{display:flex;gap:.6em;align-items:center}
