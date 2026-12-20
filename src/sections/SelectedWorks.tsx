@@ -4,8 +4,7 @@ import { Link } from 'react-router-dom';
 import { projects as allProjects } from '../data/projects';
 
 /* ─── DATA ─────────────────────────────────────────────────────────────────── */
-const featuredIds = ['1', '2', '3', '4', '5', '13'];
-const projects = allProjects.filter(p => featuredIds.includes(p.id));
+const projects = allProjects;
 
 
 // ... (stats update in the JSX below)
