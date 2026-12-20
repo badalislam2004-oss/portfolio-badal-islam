@@ -1,7 +1,7 @@
 /* Badal Islam - Hero (all rules scoped under .bi-hero so they will not touch the rest of your site) */
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap");
-.bi-hero{--bg:#050a05;--ink:#f3fbe9;--mut:#a3b595;--acc:#9cf06a;--ab:#9cf06a;--ai:#06130a;--card:#0a120a;--line:#1d2b1a;--wire:#9cf06a;--dot:#c5f7a3;--node:#9cf06a;--sat:#7fb35a;--panel:#9cf06a;--glow:rgba(156,240,106,.14);color-scheme:dark;position:relative;isolation:isolate}
-.bi-hero[data-theme="light"]{--bg:#effce0;--ink:#1c0b2f;--mut:#4d6340;--acc:#3f9a0c;--ab:#1c0b2f;--ai:#effce0;--card:#fbfff5;--line:#c9e0b4;--wire:#7dbb4d;--dot:#4d7a2a;--node:#6cbb3c;--sat:#4a5d34;--panel:#6bb83a;--glow:rgba(108,187,60,.22);color-scheme:light}
+.bi-hero{--bg:#050a05;--ink:#f3fbe9;--mut:#a3b595;--acc:#8cff2d;--ab:#8cff2d;--ai:#06130a;--card:#0a120a;--line:#1d2b1a;--wire:#9cf06a;--dot:#c5f7a3;--node:#9cf06a;--sat:#7fb35a;--panel:#9cf06a;--glow:rgba(156,240,106,.14);color-scheme:dark;position:relative;isolation:isolate}
+.bi-hero[data-theme="light"]{--bg:#effce0;--ink:#1c0b2f;--mut:#4d6340;--acc:#61c51d;--ab:#1c0b2f;--ai:#effce0;--card:#fbfff5;--line:#c9e0b4;--wire:#7dbb4d;--dot:#4d7a2a;--node:#6cbb3c;--sat:#4a5d34;--panel:#6bb83a;--glow:rgba(108,187,60,.22);color-scheme:light}
 .bi-hero[data-nav="off"] nav{display:none}
 .bi-hero *{box-sizing:border-box;margin:0;padding:0}
 .bi-hero{background:var(--bg);color:var(--ink);font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;transition:background .4s}
