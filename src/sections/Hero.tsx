@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import HeroMotionDashboard from '../components/HeroMotionDashboard';
+import HeroHoloScene from '../components/HeroHoloScene';
 import { smoothScrollTo } from '../utils/lenis';
 
 interface HeroProps {
@@ -265,7 +265,7 @@ const Hero: React.FC<HeroProps> = () => {
                 </div>
 
                 {/* Right Column: Motion-Graphics Laptop & Decision Dashboard */}
-                <HeroMotionDashboard />
+                <HeroHoloScene />
             </div>
 
             {/* Bottom Full-Width Marquee Strip */}
