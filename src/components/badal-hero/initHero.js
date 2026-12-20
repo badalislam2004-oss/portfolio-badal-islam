@@ -33,8 +33,8 @@ function loop(ms){if(dead)return;T=ms/1000;draw(T);raf=requestAnimationFrame(loo
 col();rs();on('resize',rs);
 if(!RM){on('pointermove',e=>{mx=e.clientX/innerWidth-.5});raf=requestAnimationFrame(loop)}
 $('tg').onclick=()=>opts.toggle&&opts.toggle();
-const ws=["performance ads.","google ads.","meta ads.","tiktok ads.","ga4 tracking."],we=$('w');let wi=0;
-if(!RM)iv(()=>{wi=(wi+1)%ws.length;we.style.animation='none';we.offsetWidth;we.style.animation='';we.textContent=ws[wi]},2800);
+const ws=["performance ads.","google ads.","meta ads.","tiktok ads.","ga4 tracking."],ts=["google ads roas...","meta & tiktok ads...","ga4 & server-side...","conversion tracking...","performance ads..."],we=$('w'),te=$('ty');let wi=0;
+if(!RM)iv(()=>{wi=(wi+1)%ws.length;if(we){we.style.animation='none';we.offsetWidth;we.style.animation='';we.textContent=ws[wi];}if(te){te.style.animation='none';te.offsetWidth;te.style.animation='';te.textContent=ts[wi];}},2800);
 
 root.querySelectorAll('.dn').forEach(e=>{let o=0,h='';e.dataset.s.split(';').forEach(s=>{const[l,c]=s.split(',');h+=`<circle r="40" cx="50" cy="50" pathLength="100" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${l-3} 100" stroke-dashoffset="${-o-1.5}" transform="rotate(-90 50 50)"/>`;o+=+l});e.innerHTML=`<svg viewBox="0 0 100 100"><circle r="40" cx="50" cy="50" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="11"/>${h}<text x="50" y="57" text-anchor="middle" font-size="21" font-weight="300" fill="currentColor">${e.dataset.t}</text></svg>`});
 root.querySelectorAll('.bars').forEach(e=>{let h='';for(let i=0;i<+e.dataset.n;i++)h+=`<span style="--h:${25+Math.round(Math.abs(Math.sin(i*1.7)*55+i*1.6))%70};--i:${i}"></span>`;e.innerHTML=h});
