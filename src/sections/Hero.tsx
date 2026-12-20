@@ -271,7 +271,8 @@ const Hero: React.FC<HeroProps> = () => {
                     zIndex: 4,
                     width: '100%',
                     borderTop: '1px solid var(--border-color)',
-                    backgroundColor: 'rgba(8, 10, 7, 0.78)',
+                    backgroundColor: 'color-mix(in srgb, var(--bg-color) 70%, transparent)',
+                    backdropFilter: 'blur(6px)',
                     overflow: 'hidden',
                     padding: 'clamp(10px, 1.6vw, 16px) 0',
                 }}

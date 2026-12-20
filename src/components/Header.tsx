@@ -39,9 +39,8 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
 
     const shouldShow = !isInverted;
     const showStickyBackdrop = !isOpen && isScrolled;
-    const isOverDarkHero = isHome && !isScrolled && !isOpen;
-    const headerTextColor = isOverDarkHero ? '#f2fde8' : 'var(--text-color)';
-    const headerAccentColor = isOverDarkHero ? '#abee77' : 'var(--accent-color)';
+    const headerTextColor = 'var(--text-color)';
+    const headerAccentColor = 'var(--accent-color)';
     const headerBg = isOpen
         ? 'transparent'
         : showStickyBackdrop
