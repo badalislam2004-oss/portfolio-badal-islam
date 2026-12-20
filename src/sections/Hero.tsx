@@ -120,7 +120,7 @@ const Hero: React.FC<HeroProps> = () => {
                                 fontWeight: 700,
                                 letterSpacing: '0.22em',
                                 textTransform: 'uppercase',
-                                color: 'rgba(242, 253, 232, 0.75)',
+                                color: 'rgba(var(--text-color-rgb), 0.75)',
                             }}
                         >
                             AVAILABLE FOR GLOBAL MISSIONS
@@ -139,7 +139,7 @@ const Hero: React.FC<HeroProps> = () => {
                             letterSpacing: '-0.03em',
                             textTransform: 'uppercase',
                             margin: '0 0 clamp(1rem, 2.2vw, 1.5rem)',
-                            color: '#f2fde8',
+                            color: 'var(--text-color)',
                         }}
                     >
                         SCALE REVENUE
@@ -158,12 +158,12 @@ const Hero: React.FC<HeroProps> = () => {
                             fontSize: 'clamp(0.92rem, 1.15vw, 1.02rem)',
                             lineHeight: 1.65,
                             fontWeight: 300,
-                            color: 'rgba(242, 253, 232, 0.78)',
+                            color: 'rgba(var(--text-color-rgb), 0.78)',
                             maxWidth: '520px',
                             margin: '0 0 clamp(1.5rem, 2.8vw, 2rem)',
                         }}
                     >
-                        I am <strong style={{ color: '#f2fde8', fontWeight: 600 }}>Md Badal Islam</strong>, a Performance Marketing &amp; Analytics Specialist based in Dhaka, Bangladesh, helping global brands make smarter growth decisions with Meta Ads, Google Ads, GA4, Server-Side Tracking, and TikTok Marketing.
+                        I am <strong style={{ color: 'var(--text-color)', fontWeight: 600 }}>Md Badal Islam</strong>, a Performance Marketing &amp; Analytics Specialist based in Dhaka, Bangladesh, helping global brands make smarter growth decisions with Meta Ads, Google Ads, GA4, Server-Side Tracking, and TikTok Marketing.
                     </motion.p>
 
                     {/* Dual CTA Pill Buttons */}
@@ -198,7 +198,7 @@ const Hero: React.FC<HeroProps> = () => {
                                 transition: 'transform 0.25s ease, background-color 0.25s ease',
                             }}
                             onMouseEnter={(e) => {
-                                e.currentTarget.style.backgroundColor = '#f2fde8';
+                                e.currentTarget.style.backgroundColor = 'var(--text-color)';
                                 e.currentTarget.style.transform = 'translateY(-2px)';
                             }}
                             onMouseLeave={(e) => {
@@ -218,8 +218,8 @@ const Hero: React.FC<HeroProps> = () => {
                                 padding: '14px 30px',
                                 borderRadius: '999px',
                                 backgroundColor: 'rgba(8, 10, 7, 0.55)',
-                                color: '#f2fde8',
-                                border: '1px solid rgba(242, 253, 232, 0.28)',
+                                color: 'var(--text-color)',
+                                border: '1px solid var(--border-color)',
                                 fontSize: '11px',
                                 fontWeight: 700,
                                 letterSpacing: '0.16em',
@@ -233,8 +233,8 @@ const Hero: React.FC<HeroProps> = () => {
                                 e.currentTarget.style.transform = 'translateY(-2px)';
                             }}
                             onMouseLeave={(e) => {
-                                e.currentTarget.style.borderColor = 'rgba(242, 253, 232, 0.28)';
-                                e.currentTarget.style.color = '#f2fde8';
+                                e.currentTarget.style.borderColor = 'var(--border-color)';
+                                e.currentTarget.style.color = 'var(--text-color)';
                                 e.currentTarget.style.transform = 'translateY(0)';
                             }}
                         >
@@ -253,7 +253,7 @@ const Hero: React.FC<HeroProps> = () => {
                             fontWeight: 600,
                             letterSpacing: '0.14em',
                             textTransform: 'uppercase',
-                            color: 'rgba(242, 253, 232, 0.5)',
+                            color: 'rgba(var(--text-color-rgb), 0.65)',
                         }}
                     >
                         3+ Years Experience &bull; 4.8x Avg ROAS &bull; Server-Side Tracking
@@ -270,7 +270,7 @@ const Hero: React.FC<HeroProps> = () => {
                     position: 'relative',
                     zIndex: 4,
                     width: '100%',
-                    borderTop: '1px solid rgba(242, 253, 232, 0.14)',
+                    borderTop: '1px solid var(--border-color)',
                     backgroundColor: 'rgba(8, 10, 7, 0.78)',
                     overflow: 'hidden',
                     padding: 'clamp(10px, 1.6vw, 16px) 0',
@@ -296,7 +296,7 @@ const Hero: React.FC<HeroProps> = () => {
                                 fontWeight: 500,
                                 letterSpacing: '-0.02em',
                                 lineHeight: 1,
-                                color: '#f2fde8',
+                                color: 'var(--text-color)',
                             }}
                         >
                             <span>{item}</span>
