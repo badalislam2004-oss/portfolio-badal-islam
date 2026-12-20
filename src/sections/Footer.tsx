@@ -85,12 +85,13 @@ const Footer: React.FC<FooterProps> = () => {
                 viewport={{ once: false, amount: 0.2 }}
                 style={{
                     position: 'absolute',
-                    top: '50%',
+                    top: '60%',
                     left: '50%',
                     transform: 'translate(-50%, -50%)',
                     bottom: 'auto',
                     width: '100%',
                     textAlign: 'center',
+                    fontSize: 'clamp(5rem, 14vw, 14rem)',
                     fontWeight: 900,
                     color: 'var(--text-color)',
                     lineHeight: 0.85,
