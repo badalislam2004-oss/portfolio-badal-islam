@@ -27,9 +27,9 @@
 .bi-hero .sub{color:var(--mut);font-size:clamp(15px,1.3vw,18px);line-height:1.7;max-width:540px;font-weight:400}
 .bi-hero .sub b{color:var(--ink);font-weight:600}
 .bi-hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 22px}
-.bi-hero .btn{padding:16px 30px;border-radius:99px;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);color:var(--ink);transition:.25s}
-.bi-hero .btn.p{background:var(--ab);color:var(--ai);border-color:var(--ab)}
-.bi-hero .btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px var(--glow)}
+.bi-hero .btn{padding:16px 30px;border-radius:99px;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--acc);color:var(--ink);transition:all .25s ease}
+.bi-hero .btn.p{background:var(--acc);color:#050a05;border-color:var(--acc)}
+.bi-hero .btn:hover{transform:translateY(-3px) scale(1.03);background:var(--acc);color:#050a05;box-shadow:0 12px 30px var(--glow);filter:brightness(1.06)}
 .bi-hero .st{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .bi-hero .dw{position:relative;max-width:560px;width:100%;margin:auto;perspective:1200px}
 .bi-hero .dash{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 40px 90px rgba(0,0,0,.35);transform:rotateY(-8deg) rotateX(3deg);animation:bi-fl 6s ease-in-out infinite}
