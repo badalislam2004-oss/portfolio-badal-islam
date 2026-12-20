@@ -58,6 +58,12 @@ export const skillGroups: SkillGroup[] = [
                 level: 94,
                 description: 'Data-backed ad account audits, tracking diagnostics, checkout friction removal, and executive Looker Studio reporting to maximize ROAS.',
                 subSkills: ['Account Audits', 'Tracking Diagnostics', 'Looker Studio', 'ROAS Scaling']
+            },
+            {
+                name: 'CRO & Growth Audits',
+                level: 92,
+                description: 'Data-backed landing page optimization, Microsoft Clarity heatmaps, and checkout friction removal to maximize traffic ROI.',
+                subSkills: ['Microsoft Clarity', 'Landing Page CRO', 'A/B Testing', 'Funnel Audits']
             }
         ]
     }
