@@ -29,6 +29,12 @@ export const skillGroups: SkillGroup[] = [
                 level: 95,
                 description: 'High-velocity TikTok Ads and viral UGC funnel architecture. Capturing attention in the first 2 seconds and scaling winning creatives fast.',
                 subSkills: ['TikTok Ads Manager', 'Spark Ads', 'UGC Hooks', 'TikTok Shop']
+            },
+            {
+                name: 'YouTube & Display Ads',
+                level: 93,
+                description: 'Full-funnel YouTube video campaigns, Demand Gen, and Google Display remarketing to build brand awareness and lower acquisition costs.',
+                subSkills: ['YouTube Ads', 'Demand Gen', 'Display Remarketing', 'Video Hooks']
             }
         ]
     },
@@ -64,6 +70,12 @@ export const skillGroups: SkillGroup[] = [
                 level: 92,
                 description: 'Data-backed landing page optimization, Microsoft Clarity heatmaps, and checkout friction removal to maximize traffic ROI.',
                 subSkills: ['Microsoft Clarity', 'Landing Page CRO', 'A/B Testing', 'Funnel Audits']
+            },
+            {
+                name: 'Looker Studio & Attribution',
+                level: 94,
+                description: 'Automated executive dashboards unifying Google Ads, Meta Ads, TikTok, and GA4 for clear multi-touch attribution and MER tracking.',
+                subSkills: ['Looker Studio', 'Multi-Touch Attribution', 'MER Tracking', 'Custom Dashboards']
             }
         ]
     }
