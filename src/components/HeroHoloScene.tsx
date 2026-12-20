@@ -394,6 +394,12 @@ const HeroHoloScene: React.FC = () => {
                 .holo-adt svg { width: 58%; }
                 .holo-adt b { font: 800 1.05em Outfit, sans-serif; }
                 .holo-ok { position: absolute; padding: 0.6em 1.2em; border-radius: 99px; background: #ff7a1a; color: #fff; font: 800 0.85em ui-monospace, monospace; letter-spacing: 0.1em; transform: translateZ(var(--z)); box-shadow: 0 1em 2em rgba(255, 122, 26, 0.4); animation: holo-fl 4.5s ease-in-out infinite; }
+                .holo-paper { position: absolute; background: #f3f6fb; border-radius: 0.5em; padding: 0.7em; display: flex; gap: 0.8em; align-items: center; transform: translateZ(-70px) rotateX(58deg) rotateZ(var(--rz)); transform-origin: top center; box-shadow: 0 1em 2em rgba(0, 0, 0, 0.35); }
+                .holo-pie { width: 4.2em; aspect-ratio: 1; flex: none; border-radius: 50%; background: conic-gradient(#f28c28 0 36%, #2f80ed 36% 68%, #fbbf24 68% 100%); animation: holo-sp 20s linear infinite; }
+                @keyframes holo-sp { to { rotate: 360deg; } }
+                .holo-ln { flex: 1; }
+                .holo-ln i { display: block; height: 0.5em; margin: 0.5em 0; border-radius: 9px; background: linear-gradient(90deg, #2f80ed var(--w), #cfd8e6 0); }
+                .holo-ln i:nth-child(2) { background: linear-gradient(90deg, #f28c28 var(--w), #cfd8e6 0); }
             `}</style>
 
             <canvas ref={canvasRef} className="holo-canvas" aria-hidden="true" />
@@ -624,6 +630,24 @@ const HeroHoloScene: React.FC = () => {
                         <circle cx="14" cy="46" r="8.5" fill="#34a853" />
                     </svg>
                     <b>Google Ads</b>
+                </div>
+
+                {/* Tilted Paper Reports */}
+                <div className="holo-paper" style={{ left: '2%', top: '90%', width: '36%', height: '14%', '--rz': '-6deg' } as React.CSSProperties}>
+                    <div className="holo-pie" />
+                    <div className="holo-ln">
+                        <i style={{ '--w': '80%' } as React.CSSProperties} />
+                        <i style={{ '--w': '55%' } as React.CSSProperties} />
+                        <i style={{ '--w': '70%' } as React.CSSProperties} />
+                    </div>
+                </div>
+                <div className="holo-paper" style={{ left: '50%', top: '95%', width: '38%', height: '13%', '--rz': '5deg' } as React.CSSProperties}>
+                    <div className="holo-ln">
+                        <i style={{ '--w': '60%' } as React.CSSProperties} />
+                        <i style={{ '--w': '85%' } as React.CSSProperties} />
+                        <i style={{ '--w': '40%' } as React.CSSProperties} />
+                    </div>
+                    <div className="holo-pie" style={{ animationDirection: 'reverse' }} />
                 </div>
 
                 <div className="holo-ok" style={{ left: '60%', top: '69.5%', '--z': '90px' } as React.CSSProperties}>
