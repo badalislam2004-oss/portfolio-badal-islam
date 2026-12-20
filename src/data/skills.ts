@@ -52,6 +52,12 @@ export const skillGroups: SkillGroup[] = [
                 level: 97,
                 description: 'End-to-end GA4 property architecture, custom eCommerce event funnels, multi-touch attribution, and executive Looker Studio reporting.',
                 subSkills: ['GA4 Funnels', 'Looker Studio', 'Attribution', 'Cohort Analysis']
+            },
+            {
+                name: 'Audit & Reporting',
+                level: 94,
+                description: 'Data-backed ad account audits, tracking diagnostics, checkout friction removal, and executive Looker Studio reporting to maximize ROAS.',
+                subSkills: ['Account Audits', 'Tracking Diagnostics', 'Looker Studio', 'ROAS Scaling']
             }
         ]
     }
