@@ -10,7 +10,7 @@ const experience = [
         location: 'Dhaka 1205, Bangladesh · On-site',
         description:
             'Plan and execute digital marketing campaigns to promote company products and services, driving measurable growth across B2C and B2B channels.',
-        tags: ['Google Ads', 'Meta Ads', 'TikTok Ads', 'Lead Generation', 'E-Commerce', 'Strategy Developments', 'Brand Awareness', 'Local Services'],
+        tags: ['Google Ads', 'Meta Ads', 'TikTok Ads', 'Lead Generation', 'E-Commerce', 'Strategy Development', 'Brand Awareness', 'Local Services'],
         current: true,
     },
     {
@@ -20,7 +20,7 @@ const experience = [
         location: 'Dhaka, Bangladesh · On-site',
         description:
             'Led client project analysis, audience & creative testing, and full-funnel marketing strategy execution for international B2C and B2B clients.',
-        tags: ['Google Ads', 'Meta Ads', 'TikTok Ads', 'Lead Generation', 'E-Commerce', 'Strategy Developments', 'Brand Awareness', 'Local Services'],
+        tags: ['Google Ads', 'Meta Ads', 'TikTok Ads', 'Lead Generation', 'E-Commerce', 'Strategy Development', 'Brand Awareness', 'Local Services'],
         current: false,
     },
     {
@@ -40,7 +40,7 @@ const experience = [
         location: 'Dhaka, Bangladesh · Remote',
         description:
             'Executed B2C and B2B digital marketing campaigns, audience research, and performance tracking across paid and organic channels.',
-        tags: ['Google Ads', 'TikTok Ads', 'Lead Generation', 'Strategy Developments', 'Brand Awareness', 'Local Services'],
+        tags: ['Google Ads', 'TikTok Ads', 'Lead Generation', 'Strategy Development', 'Brand Awareness', 'Local Services'],
         current: false,
     },
 ];
@@ -73,7 +73,7 @@ const education = [
         location: 'Credential ID: 4310105-4113603-132672',
         description:
             'Comprehensive digital marketing certification covering Google PPC, Enhanced Conversion Tracking via GTM & GA4, and multi-channel paid media.',
-        tags: ['Google PPC', 'GTM & GA4', 'Digital Marketing', 'Google Ads', 'TikTok Ads', 'Lead Generation', 'E-Commerce', 'Strategy Developments', 'Brand Awareness', 'Local Services'],
+        tags: ['Google PPC', 'GTM & GA4', 'Digital Marketing', 'Google Ads', 'TikTok Ads', 'Lead Generation', 'E-Commerce', 'Strategy Development', 'Brand Awareness', 'Local Services'],
         current: false,
     },
     {
