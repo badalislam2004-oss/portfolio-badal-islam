@@ -170,11 +170,11 @@ const Footer: React.FC<FooterProps> = () => {
                                 <a
                                     href="mailto:info.badalislam@gmail.com"
                                     style={{
-                                        fontSize: 'clamp(1.1rem, 3vw, 2.2rem)',
+                                        fontSize: 'clamp(1.1rem, 2.4vw, 1.75rem)',
                                         color: 'var(--text-color)',
                                         textDecoration: 'none',
-                                        fontWeight: 300,
-                                        borderBottom: '1px solid var(--border-color)',
+                                        fontWeight: 600,
+                                        borderBottom: '2px solid var(--accent-color)',
                                         paddingBottom: '0.4rem',
                                         display: 'inline-block',
                                         transition: 'color 0.3s ease'
@@ -196,16 +196,18 @@ const Footer: React.FC<FooterProps> = () => {
                                 marginBottom: '0'
                             }}
                         >
-                            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '14px', fontWeight: 900, fontSize: 'clamp(1.6rem, 3.2vw, 2.5rem)', letterSpacing: '-0.04em', textTransform: 'uppercase' }}>
-                                <svg width="42" height="42" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                                    <rect width="32" height="32" rx="7" fill="var(--sulu-900, #2b5017)" />
-                                    <path d="M9 22L15 16L19 19L24 10" stroke="var(--sulu-300, #abee77)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-                                    <path d="M20 10H24V14" stroke="var(--sulu-300, #abee77)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontWeight: 800, fontSize: '0.85rem', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+                                <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                    <rect width="32" height="32" rx="6" fill="var(--accent-color)" />
+                                    <path d="M9 22L15 16L19 19L24 10" stroke="#070a06" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                                    <path d="M20 10H24V14" stroke="#070a06" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                                 </svg>
-                                <span>Badal Islam<span style={{ color: 'var(--accent-color)' }}>.</span></span>
+                                <span style={{ width: '1px', height: '14px', backgroundColor: 'var(--border-color)' }} />
+                                <span>BADAL ISLAM</span>
                             </div>
                         </motion.div>
                     </div>
+                    <div style={{ width: '100%', height: '1px', backgroundColor: 'var(--border-color)', marginTop: '2.5rem' }} />
                 </motion.div>
 
                 {/* Middle Section - Secondary Navigation / Socials */}
