@@ -7,7 +7,8 @@ import { initHero } from "./initHero";
 function readSiteTheme(fallback) {
   const el = document.documentElement;
   const t = el.getAttribute("data-theme");
-  if (t === "light" || t === "dark") return t;
+  if (t === "dark") return "light";
+  if (t === "light") return "dark";
   if (el.classList.contains("light")) return "light";
   if (el.classList.contains("dark")) return "dark";
   return fallback;
