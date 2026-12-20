@@ -90,8 +90,9 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                         { label: 'Home', path: '/', number: '01' },
                                         { label: 'My Works', path: '/works', number: '02' },
                                         { label: 'About', path: '/about', number: '03' },
-                                        { label: 'Skills', path: '/skills', number: '04' },
-                                        { label: 'Contact', path: '/contact', number: '05' }
+                                        { label: 'Services', path: '/services', number: '04' },
+                                        { label: 'Skills', path: '/skills', number: '05' },
+                                        { label: 'Contact', path: '/contact', number: '06' }
                                     ].map((item, index) => (
                                         <motion.li
                                             key={item.path}

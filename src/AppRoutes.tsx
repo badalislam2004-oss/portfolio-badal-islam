@@ -9,6 +9,8 @@ const Works = lazy(() => import('./pages/Works'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const Skills = lazy(() => import('./pages/Skills'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
 
 const SectionFallback = () => (
     <div style={{ minHeight: '100vh', width: '100%', backgroundColor: 'var(--bg-color)' }} aria-hidden="true" />
@@ -35,6 +37,8 @@ const AppRoutes: React.FC<{ isLoading: boolean, theme: 'light' | 'dark' }> = ({ 
                     <Route path="/works" element={<Works theme={theme} />} />
                     <Route path="/contact" element={<ContactPage theme={theme} />} />
                     <Route path="/about" element={<AboutPage theme={theme} />} />
+                    <Route path="/services" element={<ServicesPage theme={theme} />} />
+                    <Route path="/services/:slug" element={<ServiceDetailPage theme={theme} />} />
                     <Route path="/skills" element={<Skills theme={theme} />} />
                 </Routes>
             </Suspense>
