@@ -34,8 +34,8 @@ const Footer: React.FC<FooterProps> = () => {
     };
 
     const gridTitleStyle: React.CSSProperties = {
-        fontSize: '12px',
-        fontWeight: 800,
+        fontSize: '15px',
+        fontWeight: 900,
         color: 'var(--accent-color)',
         opacity: 1,
         marginBottom: '1.5rem',
@@ -196,8 +196,8 @@ const Footer: React.FC<FooterProps> = () => {
                                 marginBottom: '0'
                             }}
                         >
-                            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontWeight: 800, fontSize: '0.85rem', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
-                                <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontWeight: 900, fontSize: '1.15rem', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+                                <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                                     <rect width="32" height="32" rx="6" fill="var(--accent-color)" />
                                     <path d="M9 22L15 16L19 19L24 10" stroke="#070a06" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                                     <path d="M20 10H24V14" stroke="#070a06" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
