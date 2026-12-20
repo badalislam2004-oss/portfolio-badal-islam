@@ -300,14 +300,14 @@ const HeroHoloScene: React.FC = () => {
                     position: absolute;
                     border-radius: 1.4em;
                     overflow: hidden;
-                    background: rgba(10, 18, 10, 0.72);
+                    background: color-mix(in srgb, var(--card-bg) 82%, transparent);
                     backdrop-filter: blur(12px);
                     -webkit-backdrop-filter: blur(12px);
-                    border: 1px solid rgba(242, 253, 232, 0.16);
-                    box-shadow: 0 2.5em 4em rgba(0, 0, 0, 0.35);
+                    border: 1px solid var(--border-color);
+                    box-shadow: 0 2.5em 4em rgba(0, 0, 0, 0.14);
                     transform: translateZ(var(--z, 0px));
                     animation: holo-fl var(--d, 6s) ease-in-out infinite;
-                    color: #f3fbe9;
+                    color: var(--text-color);
                     display: flex;
                     flex-direction: column;
                 }
@@ -341,16 +341,16 @@ const HeroHoloScene: React.FC = () => {
                 .holo-lvd { margin-left: auto; color: #22a85a; font: 800 0.65em ui-monospace, monospace; }
                 .holo-db { flex: 1; display: grid; grid-template-rows: auto 1fr 1fr; gap: 0.45em; padding: 0.6em; min-height: 0; }
                 .holo-kp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35em; }
-                .holo-k { background: rgba(242, 253, 232, 0.08); border-radius: 0.55em; padding: 0.4em 0.45em; font-size: 0.62em; color: #a3b595; display: grid; }
+                .holo-k { background: rgba(var(--text-color-rgb), 0.06); border-radius: 0.55em; padding: 0.4em 0.45em; font-size: 0.62em; color: var(--text-color); display: grid; }
                 .holo-k strong { font: 700 2em/1.15 Outfit, sans-serif; color: #3b8cf5; }
                 .holo-k svg { width: 100%; height: 1.2em; }
                 .holo-k em { font-style: normal; font-size: 0.9em; }
                 .holo-k .u { color: #9cf06a; }
                 .holo-k .d { color: #ef6b5b; }
                 .holo-r2 { display: grid; grid-template-columns: 1.2fr 1fr 0.85fr; gap: 0.35em; min-height: 0; }
-                .holo-cl { background: rgba(242, 253, 232, 0.06); border-radius: 0.55em; padding: 0.4em 0.5em; display: flex; flex-direction: column; min-height: 0; font-size: 0.64em; color: #a3b595; }
+                .holo-cl { background: rgba(var(--text-color-rgb), 0.05); border-radius: 0.55em; padding: 0.4em 0.5em; display: flex; flex-direction: column; min-height: 0; font-size: 0.64em; color: var(--text-color); }
                 .holo-cl b { font-weight: 600; margin-bottom: 0.3em; }
-                .holo-cl u { text-decoration: none; float: right; color: #f3fbe9; }
+                .holo-cl u { text-decoration: none; float: right; color: var(--text-color); }
                 .holo-cl > svg { flex: 1; min-height: 0; width: 100%; }
                 .holo-dv { flex: 1; display: flex; gap: 0.3em; align-items: flex-end; min-height: 0; }
                 .holo-dv svg { flex: 1; height: 70%; }
@@ -385,7 +385,7 @@ const HeroHoloScene: React.FC = () => {
                 .holo-bg.x { background: #6b7280; }
                 @keyframes holo-pu2 { 50% { scale: 1.2; } }
                 .holo-chips { display: flex; gap: 0.4em; font: 700 0.68em ui-monospace, Menlo, monospace; flex: none; }
-                .holo-chips span { padding: 0.25em 0.55em; border-radius: 0.4em; background: rgba(242, 253, 232, 0.09); }
+                .holo-chips span { padding: 0.25em 0.55em; border-radius: 0.4em; background: rgba(var(--text-color-rgb), 0.08); }
                 .holo-chips b { color: #f28c28; margin-right: 0.35em; }
                 .holo-cal { width: 4.2em; flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.18em; padding: 0.5em; background: #eef1fc; border-radius: 0.6em; border-top: 0.55em solid #5b8cff; }
                 .holo-cal i { aspect-ratio: 1; background: #aebcf0; border-radius: 2px; }
