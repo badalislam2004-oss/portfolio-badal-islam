@@ -8,7 +8,7 @@ const markup = `
   <div class="eb"><b></b>Available for global missions</div>
   <h1>Scale revenue<br><span class="a">with data-driven</span><br><span class="w" data-bi="w">performance ads.</span></h1>
   <p class="sub">I am <b>Md Badal Islam</b>, a Performance Marketing &amp; Analytics Specialist helping global brands make smarter growth decisions with Meta Ads, Google Ads, GA4, Server-Side Tracking and TikTok Marketing.</p>
-  <div class="cta"><a class="btn p" href="#contact">Get growth audit</a><a class="btn" href="#works">Explore_works</a></div>
+  <div class="cta"><a class="btn p" href="/contact">Get growth audit</a><a class="btn" href="/works">Explore_works</a></div>
   <div class="st">3+ years experience &bull; 5x avg ROAS &bull; Website Conversion Tracking</div>
  </div>
  <div class="holo"><div class="scene">
