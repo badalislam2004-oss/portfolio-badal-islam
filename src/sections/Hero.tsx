@@ -50,6 +50,22 @@ const Hero: React.FC<HeroProps> = () => {
                 userSelect: 'none',
             } as React.CSSProperties}
         >
+            {/* Atmospheric Analytics Workspace Background Photo */}
+            <div
+                aria-hidden="true"
+                style={{
+                    position: 'absolute',
+                    inset: 0,
+                    backgroundImage: 'url(/hero-analytics-bg.jpg)',
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center right',
+                    opacity: 0.22,
+                    filter: 'saturate(0.7) contrast(1.08)',
+                    pointerEvents: 'none',
+                    zIndex: 0,
+                }}
+            />
+
             {/* Atmospheric Cosmic Background Lighting & Subtle Scanline Texture */}
             <div
                 aria-hidden="true"
