@@ -11,4 +11,14 @@ export interface Project {
     video?: string;
 }
 
-export const projects: Project[] = [];
+export const projects: Project[] = [
+    {
+        id: 'every-lead-counted-case-study',
+        title: 'Every Lead Counted (Custom Form)',
+        category: 'Google Tracking',
+        description: 'Custom JavaScript + MutationObserver GTM setup capturing slide-to-send form leads, hashing email & phone for Enhanced Conversions, and firing GA4 lead events.',
+        image: '/case-studies/every-lead-counted-thumb.jpg',
+        tags: ['GTM', 'GA4', 'Custom JavaScript', 'Enhanced Conversions'],
+        link: '/case-studies/every-lead-counted-case-study.html'
+    },
+];
