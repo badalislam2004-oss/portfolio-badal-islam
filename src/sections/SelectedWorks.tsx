@@ -8,7 +8,7 @@ const projects = allProjects;
 
 
 // ... (stats update in the JSX below)
-const worksStats = [['47', 'Projects'], ['03+', 'Years'], ['12+', 'Clients']];
+const worksStats = [['360+', 'Projects'], ['03+', 'Years'], ['120+', 'Clients']];
 
 import ProjectCard from '../components/ProjectCard';
 
