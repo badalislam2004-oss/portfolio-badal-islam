@@ -83,6 +83,8 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ theme }) => {
                 <style>{`
                     .services-filter-btn:hover {
                         transform: translateY(-2px);
+                        background-color: var(--accent-color) !important;
+                        color: var(--accent-contrast) !important;
                         border-color: var(--accent-color) !important;
                         box-shadow: 0 6px 18px rgba(171, 238, 119, 0.28);
                     }
