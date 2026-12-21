@@ -62,6 +62,14 @@ const Works: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                         margin-bottom: 4rem;
                     }
 
+                    .filter-container button, .filter-container a {
+                        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease !important;
+                    }
+                    .filter-container button:hover, .filter-container a:hover {
+                        transform: translateY(-2px);
+                        border-color: var(--accent-color) !important;
+                        box-shadow: 0 6px 18px rgba(171, 238, 119, 0.28);
+                    }
                     @media (max-width: 1024px) {
                         .projects-grid {
                             grid-template-columns: repeat(2, 1fr);
