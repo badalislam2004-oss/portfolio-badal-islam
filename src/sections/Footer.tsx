@@ -242,10 +242,17 @@ const Footer: React.FC<FooterProps> = () => {
                                         fontWeight: 400,
                                         textDecoration: 'none',
                                         color: 'inherit',
-                                        transition: 'opacity 0.2s ease, color 0.2s ease',
+                                        display: 'inline-block',
+                                        transition: 'transform 0.2s ease, color 0.2s ease',
                                     }}
-                                    onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--accent-color)'; }}
-                                    onMouseLeave={(e) => { e.currentTarget.style.color = 'inherit'; }}
+                                    onMouseEnter={(e) => {
+                                        e.currentTarget.style.color = 'var(--accent-color)';
+                                        e.currentTarget.style.transform = 'translateX(4px)';
+                                    }}
+                                    onMouseLeave={(e) => {
+                                        e.currentTarget.style.color = 'inherit';
+                                        e.currentTarget.style.transform = 'translateX(0)';
+                                    }}
                                 >
                                     {s.label}
                                 </Link>
