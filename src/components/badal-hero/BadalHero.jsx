@@ -23,7 +23,7 @@ function readSiteTheme(fallback) {
 export default function BadalHero({ showNav = true, syncSite = true, defaultTheme = "dark" }) {
   const ref = useRef(null);
   const api = useRef(null);
-  const [theme, setTheme] = useState(defaultTheme);
+  const [theme, setTheme] = useState(() => (syncSite ? readSiteTheme(defaultTheme) : defaultTheme));
   const themeRef = useRef(theme);
   themeRef.current = theme;
 
