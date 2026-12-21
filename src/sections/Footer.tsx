@@ -85,7 +85,7 @@ const Footer: React.FC<FooterProps> = () => {
                 viewport={{ once: false, amount: 0.2 }}
                 style={{
                     position: 'absolute',
-                    top: '60%',
+                    top: '72%',
                     left: '50%',
                     transform: 'translate(-50%, -50%)',
                     bottom: 'auto',
