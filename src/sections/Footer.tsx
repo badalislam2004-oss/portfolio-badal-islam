@@ -389,7 +389,7 @@ const Footer: React.FC<FooterProps> = () => {
                         }}>
 
                             <div style={{ opacity: 0.4, fontSize: '10px', letterSpacing: '0.05em' }}>
-                                @2026 Badal UX. ALL RIGHTS RESERVED.
+                                @2026 Badal Islam. ALL RIGHTS RESERVED.
                             </div>
                         </div>
 
