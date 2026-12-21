@@ -337,8 +337,7 @@ const Footer: React.FC<FooterProps> = () => {
                         <h4 className="footer-grid-title" style={gridTitleStyle}>OFFICE</h4>
                         <p style={{ fontSize: '14px', opacity: 0.9, lineHeight: 1.6 }}>
                             Dhaka, Bangladesh<br />
-                            Remote Globally<br />
-                            GMT+6
+                            Remote Globally
                         </p>
                     </motion.div>
                 </motion.div>
