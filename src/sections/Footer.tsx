@@ -225,7 +225,7 @@ const Footer: React.FC<FooterProps> = () => {
                     <motion.div className="footer-grid-item" variants={itemVariants}>
                         <h4 className="footer-grid-title" style={gridTitleStyle}>SERVICES</h4>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', opacity: 0.9, alignItems: 'inherit' }}>
-                            {['Meta Ads', 'Google Ads', 'Google Analytics', 'Google Tracking', 'TikTok Marketing'].map((s) => (
+                            {['Google Ads', 'Meta Ads', 'TikTok Ads', 'Conversion Tracking', 'Server-Side Tracking', 'Google Tag Manager', 'Google Analytics'].map((s) => (
                                 <span key={s} style={{ fontSize: '14px', fontWeight: 400 }}>{s}</span>
                             ))}
                         </div>
