@@ -308,7 +308,7 @@ const AnimatedHeading = ({ text }: { text: string }) => {
         >
             {words.map((word, index) => {
                 const lowerWord = word.toLowerCase();
-                const isHighlighted = lowerWord.includes("vibe") || lowerWord.includes("rigor") || lowerWord.includes("code") || lowerWord.includes("algorithmic");
+                const isHighlighted = lowerWord.includes("data-driven") || lowerWord.includes("ads") || lowerWord.includes("precision") || lowerWord.includes("tracking");
                 return (
                     <span key={index} style={{ overflow: 'hidden', display: 'inline-block', maxWidth: '100%', wordBreak: 'break-word' }}>
                         <motion.span
