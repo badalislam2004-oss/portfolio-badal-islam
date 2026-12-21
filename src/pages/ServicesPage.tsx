@@ -80,6 +80,13 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ theme }) => {
                 </div>
 
                 {/* Category Filter */}
+                <style>{`
+                    .services-filter-btn:hover {
+                        transform: translateY(-2px);
+                        border-color: var(--accent-color) !important;
+                        box-shadow: 0 6px 18px rgba(171, 238, 119, 0.28);
+                    }
+                `}</style>
                 <div style={{
                     display: 'flex',
                     flexWrap: 'wrap',
@@ -91,6 +98,7 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ theme }) => {
                         return (
                             <button
                                 key={cat}
+                                className="services-filter-btn"
                                 onClick={() => setActiveCategory(cat)}
                                 style={{
                                     padding: '10px 20px',
