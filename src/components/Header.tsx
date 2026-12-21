@@ -136,14 +136,16 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                         <motion.div
                             className="header-menu-button"
                             onClick={onOpenMenu}
-                            whileHover={{ opacity: 0.7 }}
+                            whileHover={{ scale: 1.03 }}
                             style={{
                                 display: 'flex',
                                 alignItems: 'center',
-                                gap: '12px',
+                                gap: '10px',
                                 cursor: 'pointer',
-                                padding: '8px 0',
-                                backgroundColor: 'transparent',
+                                padding: '8px 16px',
+                                borderRadius: '999px',
+                                backgroundColor: 'rgba(171, 238, 119, 0.22)',
+                                border: '1.5px solid rgba(43, 80, 23, 0.32)',
                                 color: headerTextColor,
                             }}
                         >
@@ -151,7 +153,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                                 <span
                                     style={{
                                         fontSize: '16px',
-                                        fontWeight: 500,
+                                        fontWeight: 800,
                                         letterSpacing: '-0.01em',
                                         fontFamily: 'var(--font-primary)',
                                         display: 'block',
@@ -165,7 +167,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                                 transition={{ duration: 0.6, ease: HEADER_EASE }}
                                 style={{
                                     display: 'grid',
-                                    gridTemplateColumns: 'repeat(2, 4px)',
+                                    gridTemplateColumns: 'repeat(2, 5px)',
                                     gap: '5px',
                                     marginTop: '1px',
                                 }}
@@ -174,8 +176,8 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                                     <div
                                         key={i}
                                         style={{
-                                            width: '4px',
-                                            height: '4px',
+                                            width: '5px',
+                                            height: '5px',
                                             borderRadius: '50%',
                                             backgroundColor: 'currentColor',
                                         }}
