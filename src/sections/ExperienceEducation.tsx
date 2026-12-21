@@ -327,7 +327,7 @@ const ExperienceEducation: React.FC = () => {
                             margin: 0,
                         }}
                     >
-                        Four years of professional experience across startups, agencies, and global products.
+                        3+ years of scaling brands with data-driven Meta, Google & TikTok Ads, GA4, and Server-Side Conversion Tracking.
                     </motion.p>
                 </div>
 
