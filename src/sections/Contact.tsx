@@ -252,8 +252,8 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                             variants={itemVariants}
                             style={{ fontSize: 'clamp(1rem, 1.2vw, 1.1rem)', fontWeight: 300, lineHeight: 1.6, marginTop: '2.5rem', opacity: 0.6, maxWidth: '400px' }}
                         >
-                            Whether it's a new <span style={{ color: 'var(--accent-color)' }}>system architecture</span>, a complex <span style={{ color: 'var(--accent-color)' }}>web engine</span>, or a <span style={{ color: 'var(--accent-color)' }}>creative design discovery</span>,
-                            I'm ready to collaborate. Let's build something that <span style={{ color: 'var(--accent-color)' }}>scales</span>.
+                            Whether you're scaling <span style={{ color: 'var(--accent-color)' }}>Meta, Google & TikTok Ads</span>, fixing <span style={{ color: 'var(--accent-color)' }}>GA4 & Server-Side Tracking</span>, or auditing <span style={{ color: 'var(--accent-color)' }}>conversion funnels</span>,
+                            I'm ready to help you <span style={{ color: 'var(--accent-color)' }}>scale profitably</span>.
                         </motion.p>
 
 
