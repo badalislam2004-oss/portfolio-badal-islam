@@ -83,7 +83,6 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ theme }) => {
                 {/* Category Filter */}
                 <style>{`
                     .services-filter-container button:hover, .services-filter-container a:hover {
-                        transform: translateY(-2px);
                         border-color: var(--accent-color) !important;
                         box-shadow: 0 6px 18px rgba(171, 238, 119, 0.28);
                     }
