@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { servicesData } from '../data/services';
+import HoverButton from '../components/HoverButton';
 
 interface ServicesPageProps {
     theme: 'light' | 'dark';
@@ -81,44 +82,36 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ theme }) => {
 
                 {/* Category Filter */}
                 <style>{`
-                    .services-filter-btn:hover {
+                    .services-filter-container button:hover, .services-filter-container a:hover {
                         transform: translateY(-2px);
-                        background-color: var(--accent-color) !important;
-                        color: var(--accent-contrast) !important;
                         border-color: var(--accent-color) !important;
                         box-shadow: 0 6px 18px rgba(171, 238, 119, 0.28);
                     }
                 `}</style>
-                <div style={{
+                <div className="services-filter-container" style={{
                     display: 'flex',
                     flexWrap: 'wrap',
-                    gap: '10px',
+                    gap: '12px',
                     marginBottom: '48px'
                 }}>
                     {(['All', 'Paid Acquisition', 'Analytics & Tracking'] as const).map((cat) => {
                         const isActive = activeCategory === cat;
                         return (
-                            <button
+                            <HoverButton
                                 key={cat}
-                                className="services-filter-btn"
                                 onClick={() => setActiveCategory(cat)}
                                 style={{
-                                    padding: '10px 20px',
-                                    borderRadius: '999px',
-                                    border: `1px solid ${isActive ? 'var(--accent-color)' : 'var(--border-color)'}`,
                                     backgroundColor: isActive ? 'var(--accent-color)' : 'transparent',
-                                    color: isActive ? (theme === 'dark' ? '#050806' : '#ffffff') : 'var(--text-color)',
-                                    fontFamily: 'var(--font-mono)',
-                                    fontSize: '12px',
-                                    letterSpacing: '0.08em',
+                                    color: isActive ? 'var(--accent-contrast)' : 'var(--text-color)',
+                                    borderColor: isActive ? 'var(--accent-color)' : 'var(--border-color)',
+                                    fontSize: 'clamp(9px, 1.5vw, 10px)',
+                                    padding: 'clamp(6px, 1vw, 8px) clamp(16px, 2vw, 24px)',
                                     textTransform: 'uppercase',
-                                    fontWeight: 600,
-                                    cursor: 'pointer',
-                                    transition: 'all 0.25s ease'
+                                    letterSpacing: '0.1em'
                                 }}
                             >
                                 {cat}
-                            </button>
+                            </HoverButton>
                         );
                     })}
                 </div>
