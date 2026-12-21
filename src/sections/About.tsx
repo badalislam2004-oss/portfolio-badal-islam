@@ -403,7 +403,7 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                             01 / THE ARCHITECT
                         </motion.span>
 
-                        <AnimatedHeading text="Merging Algorithmic Rigor with Vibe Code." />
+                        <AnimatedHeading text="Scaling Brands With Data-Driven Ads & Precision Tracking." />
                     </motion.div>
 
                     <motion.div
