@@ -225,8 +225,30 @@ const Footer: React.FC<FooterProps> = () => {
                     <motion.div className="footer-grid-item" variants={itemVariants}>
                         <h4 className="footer-grid-title" style={gridTitleStyle}>SERVICES</h4>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', opacity: 0.9, alignItems: 'inherit' }}>
-                            {['Google Ads', 'Meta Ads', 'TikTok Ads', 'Conversion Tracking', 'Server-Side Tracking', 'Google Tag Manager', 'Google Analytics'].map((s) => (
-                                <span key={s} style={{ fontSize: '14px', fontWeight: 400 }}>{s}</span>
+                            {[
+                                { label: 'Google Ads', path: '/services/google-ads-management' },
+                                { label: 'Meta Ads', path: '/services/meta-ads-management' },
+                                { label: 'TikTok Ads', path: '/services/tiktok-ads-marketing' },
+                                { label: 'Conversion Tracking', path: '/services/website-conversion-tracking' },
+                                { label: 'Server-Side Tracking', path: '/services/website-conversion-tracking' },
+                                { label: 'Google Tag Manager', path: '/services/google-tag-manager-setup' },
+                                { label: 'Google Analytics', path: '/services/google-analytics-ga4' },
+                            ].map((s) => (
+                                <Link
+                                    key={s.label}
+                                    to={s.path}
+                                    style={{
+                                        fontSize: '14px',
+                                        fontWeight: 400,
+                                        textDecoration: 'none',
+                                        color: 'inherit',
+                                        transition: 'opacity 0.2s ease, color 0.2s ease',
+                                    }}
+                                    onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--accent-color)'; }}
+                                    onMouseLeave={(e) => { e.currentTarget.style.color = 'inherit'; }}
+                                >
+                                    {s.label}
+                                </Link>
                             ))}
                         </div>
                     </motion.div>
