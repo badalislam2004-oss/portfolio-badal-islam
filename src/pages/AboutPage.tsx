@@ -23,13 +23,13 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
         >
             <Helmet>
                 <title>About | Md Badal Islam — Performance Marketing & Analytics Specialist</title>
-                <meta name="description" content="Learn about Md Badal Islam — a BSc CSE graduate from Daffodil International University, WordPress plugin engineer, Android developer, and full-stack architect." />
-                <link rel="canonical" href="https://badalislam.com/about" />
+                <meta name="description" content="Learn about Md Badal Islam — a Digital Marketing Expert specializing in Google Ads, Meta Ads, TikTok Ads, Conversion Tracking, Server-Side Tracking, GTM, and GA4." />
+                <link rel="canonical" href="https://portfolio-badal-islam.vercel.app/about" />
                 <meta property="og:title" content="About Md Badal Islam" />
-                <meta property="og:description" content="BSc CSE graduate — Performance Marketer, Android developer, and full-stack engineer building high-performance digital ecosystems." />
-                <meta property="og:url" content="https://badalislam.com/about" />
+                <meta property="og:description" content="Digital Marketing Expert specializing in Google Ads, Meta Ads, TikTok Ads, Conversion Tracking, Server-Side Tracking, GTM, and GA4." />
+                <meta property="og:url" content="https://portfolio-badal-islam.vercel.app/about" />
                 <meta name="twitter:title" content="About Md Badal Islam" />
-                <meta name="twitter:description" content="BSc CSE graduate — Performance Marketer, Android developer, and full-stack engineer building high-performance digital ecosystems." />
+                <meta name="twitter:description" content="Digital Marketing Expert specializing in Google Ads, Meta Ads, TikTok Ads, Conversion Tracking, Server-Side Tracking, GTM, and GA4." />
             </Helmet>
             <main style={{ paddingTop: 'var(--header-height)', width: '100%' }}>
                 {/* ── HERO PROTOCOL ─────────────────────────────────────── */}
@@ -193,10 +193,10 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                     <h3 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>Systems Logic</h3>
                                     <p style={{ opacity: 0.5, lineHeight: 1.7, marginBottom: '2rem', fontWeight: 300 }}>
                                         Rigorous background in <strong>C/C++ and Java</strong> from <strong>BSc in CSE</strong>.
-                                        Specializing in low-level memory architecture, multithreaded systems, and native <strong>Android Development</strong>.
+                                        Specializing in high-ROAS <strong>Google Ads, Meta Ads & TikTok Ads</strong> campaigns.
                                     </p>
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                                        {['C/C++', 'Java', 'Android SDK', 'BSc CSE'].map(t => (
+                                        {['Google Ads', 'Meta Ads', 'TikTok Ads', 'ROAS Scaling'].map(t => (
                                             <span key={t} style={{ fontSize: '8px', fontWeight: 800, padding: '4px 8px', backgroundColor: 'rgba(var(--text-color-rgb), 0.05)', borderRadius: '0', opacity: 0.4 }}>{t}</span>
                                         ))}
                                     </div>
@@ -209,11 +209,11 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                     <span style={{ fontSize: '9px', fontWeight: 900, color: 'var(--accent-color)', letterSpacing: '0.2em', display: 'block', marginBottom: '1.2rem' }}>02_WP_ARCHITECTURE</span>
                                     <h3 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>Plugin Mastery</h3>
                                     <p style={{ opacity: 0.5, lineHeight: 1.7, marginBottom: '2rem', fontWeight: 300 }}>
-                                        Expert-level <strong>WordPress Plugin Engineering</strong>.
-                                        Crafting custom logic engines, API integrations, and scalable PHP architectures that power high-traffic ecosystems.
+                                        Expert-level <strong>Conversion & Server-Side Tracking</strong>.
+                                        Building reliable GTM dataLayers, Meta CAPI, Enhanced Conversions, and GA4 attribution setups.
                                     </p>
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                                        {['WP Plugins', 'PHP 8.x', 'Custom Hooks', 'WooCommerce'].map(t => (
+                                        {['GTM', 'GA4', 'Server-Side', 'Meta CAPI'].map(t => (
                                             <span key={t} style={{ fontSize: '8px', fontWeight: 800, padding: '4px 8px', backgroundColor: 'rgba(var(--text-color-rgb), 0.05)', borderRadius: '0', opacity: 0.4 }}>{t}</span>
                                         ))}
                                     </div>

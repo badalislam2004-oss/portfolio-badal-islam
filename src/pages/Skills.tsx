@@ -21,13 +21,13 @@ const Skills: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
             <main style={{ padding: 'var(--header-height) 0 0' }}>
                 <Helmet>
                     <title>Skills | Md Badal Islam — Technical Capabilities</title>
-                    <meta name="description" content="A comprehensive breakdown of Md Badal Islam's technical skills including WordPress, PHP, React, Next.js, Flutter, Android, and more." />
-                    <link rel="canonical" href="https://badalislam.com/skills" />
-                    <meta property="og:title" content="Skills & Technical Capabilities | Md Badal Islam" />
-                    <meta property="og:description" content="Expert-level skills in WordPress, PHP, React, Next.js, Flutter, Android, and full-stack development." />
-                    <meta property="og:url" content="https://badalislam.com/skills" />
+                    <meta name="description" content="A comprehensive breakdown of Md Badal Islam's digital marketing skills including Google Ads, Meta Ads, TikTok Ads, Conversion Tracking, Server-Side Tracking, GTM, and GA4." />
+                    <link rel="canonical" href="https://portfolio-badal-islam.vercel.app/skills" />
+                    <meta property="og:title" content="Skills & Capabilities | Md Badal Islam" />
+                    <meta property="og:description" content="Expert-level skills in Google Ads, Meta Ads, TikTok Ads, Conversion Tracking, Server-Side Tracking, GTM, and GA4." />
+                    <meta property="og:url" content="https://portfolio-badal-islam.vercel.app/skills" />
                     <meta name="twitter:title" content="Skills | Md Badal Islam" />
-                    <meta name="twitter:description" content="Expert-level skills in WordPress, PHP, React, Next.js, Flutter, Android, and full-stack development." />
+                    <meta name="twitter:description" content="Expert-level skills in Google Ads, Meta Ads, TikTok Ads, Conversion Tracking, Server-Side Tracking, GTM, and GA4." />
                 </Helmet>
                 <section style={{ padding: 'var(--section-py) 0 0' }}>
                     <div className="container">

@@ -25,7 +25,7 @@ const Home: React.FC<HomeProps> = ({ theme, isLoading }) => {
         <div style={{ width: '100%', backgroundColor: 'var(--bg-color)' }}>
             <Helmet>
                 <title>Md Badal Islam | Performance Marketing & Analytics Specialist</title>
-                <meta name="description" content="Md Badal Islam is a top-tier Performance Marketer, full-stack developer, and Android app specialist. Expert in Next.js, Flutter, and complex PHP architectures." />
+                <meta name="description" content="Md Badal Islam is a Digital Marketing Expert specializing in Google Ads, Meta Ads, TikTok Ads, Conversion Tracking, Server-Side Tracking, Google Tag Manager (GTM), and Google Analytics (GA4)." />
                 <link rel="canonical" href="https://badalislam.com/" />
                 <meta property="og:url" content="https://badalislam.com/" />
                 <meta name="twitter:card" content="summary_large_image" />

@@ -25,13 +25,13 @@ const ContactPage: React.FC<PageProps> = ({ theme }) => {
             <main style={{ padding: 'var(--header-height) 0 0', backgroundColor: 'var(--bg-color)' }}>
                 <Helmet>
                     <title>Contact | Md Badal Islam — Get In Touch</title>
-                    <meta name="description" content="Reach out to Md Badal Islam for WordPress development, full-stack engineering, Android apps, or any project collaboration. Let's build something great." />
-                    <link rel="canonical" href="https://badalislam.com/contact" />
+                    <meta name="description" content="Reach out to Md Badal Islam for Google Ads, Meta Ads, TikTok Ads, Conversion Tracking, Server-Side Tracking, GTM, or GA4 analytics audits." />
+                    <link rel="canonical" href="https://portfolio-badal-islam.vercel.app/contact" />
                     <meta property="og:title" content="Contact Md Badal Islam" />
-                    <meta property="og:description" content="Reach out for WordPress development, full-stack engineering, Android apps, or any project collaboration." />
-                    <meta property="og:url" content="https://badalislam.com/contact" />
+                    <meta property="og:description" content="Reach out for Google Ads, Meta Ads, TikTok Ads, Conversion Tracking, Server-Side Tracking, GTM, or GA4 analytics." />
+                    <meta property="og:url" content="https://portfolio-badal-islam.vercel.app/contact" />
                     <meta name="twitter:title" content="Contact Md Badal Islam" />
-                    <meta name="twitter:description" content="Reach out for WordPress development, full-stack engineering, Android apps, or any project collaboration." />
+                    <meta name="twitter:description" content="Reach out for Google Ads, Meta Ads, TikTok Ads, Conversion Tracking, Server-Side Tracking, GTM, or GA4 analytics." />
                 </Helmet>
                 <Suspense fallback={<SectionFallback />}>
                     <ContactSection theme={theme} variant="classic" />

@@ -44,14 +44,14 @@ const Works: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
             paddingTop: 'calc(var(--header-height) + clamp(0px, 1vw, 16px))'
         }}>
             <Helmet>
-                <title>Project Archive | Md Badal Islam — 47 Projects</title>
-                <meta name="description" content="Explore 47 projects by Md Badal Islam including WordPress websites, Full Stack apps, Android applications, and custom WP plugins." />
-                <link rel="canonical" href="https://badalislam.com/works" />
+                <title>Project Archive | Md Badal Islam — Case Studies & Results</title>
+                <meta name="description" content="Explore conversion tracking, server-side GTM, GA4, and paid media case studies by Md Badal Islam." />
+                <link rel="canonical" href="https://portfolio-badal-islam.vercel.app/works" />
                 <meta property="og:title" content="Project Archive | Md Badal Islam" />
-                <meta property="og:description" content="Browse 47 projects spanning WordPress development, Full Stack engineering, Android apps, and custom WP plugins." />
-                <meta property="og:url" content="https://badalislam.com/works" />
+                <meta property="og:description" content="Explore conversion tracking, server-side GTM, GA4, and paid media case studies by Md Badal Islam." />
+                <meta property="og:url" content="https://portfolio-badal-islam.vercel.app/works" />
                 <meta name="twitter:title" content="Project Archive | Md Badal Islam" />
-                <meta name="twitter:description" content="Browse 47 projects spanning WordPress development, Full Stack engineering, Android apps, and custom WP plugins." />
+                <meta name="twitter:description" content="Explore conversion tracking, server-side GTM, GA4, and paid media case studies by Md Badal Islam." />
             </Helmet>
             <style>
                 {`
