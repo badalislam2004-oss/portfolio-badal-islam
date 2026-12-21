@@ -543,7 +543,7 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                         <div className="contact-links-row">
                             <motion.div whileHover={{ x: 5 }} transition={{ type: 'spring', stiffness: 400 }}>
                                 <span style={{ fontSize: '12px', fontWeight: 900, color: 'var(--accent-color)', opacity: 1, letterSpacing: '0.2rem', display: 'block', marginBottom: '0.6rem' }}>PRIMARY_UPLINK</span>
-                                <a href="mailto:info.badalislam@gmail.com" style={{ fontSize: '14px', fontWeight: 700, color: 'var(--accent-color)', textDecoration: 'none', borderBottom: '1px solid currentColor', paddingBottom: '2px' }}>info.badalislam@gmail.com</a>
+                                <a href="mailto:info.badalislam@gmail.com" style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-color)', textDecoration: 'none', borderBottom: '1px solid currentColor', paddingBottom: '2px' }}>info.badalislam@gmail.com</a>
                             </motion.div>
                             <motion.div whileHover={{ x: 5 }} transition={{ type: 'spring', stiffness: 400 }}>
                                 <span style={{ fontSize: '12px', fontWeight: 900, color: 'var(--accent-color)', opacity: 1, letterSpacing: '0.2rem', display: 'block', marginBottom: '0.6rem' }}>LOCATION</span>
