@@ -328,7 +328,7 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                                     minHeight: '160px'
                                 }}>
                                     <iframe
-                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58356.12450868843!2d90.21985399999999!3d23.9158586!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755e905260f8981%3A0xe6792f3929424e75!2sSavar!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd"
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d233668.38703692693!2d90.27923991057244!3d23.780573258035957!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8b087026b81%3A0x8fa563bbdd5904c2!2sDhaka%2C%20Bangladesh!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd"
                                         width="100%"
                                         height="100%"
                                         style={{ border: 0, filter: 'grayscale(1) invert(0.9) contrast(1.2) opacity(0.6)' }}
@@ -347,7 +347,7 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                                         backgroundColor: 'var(--bg-color)',
                                         padding: '4px 8px'
                                     }}>
-                                        SAVAR_DHAKA
+                                        DHAKA, BANGLADESH
                                     </div>
                                 </div>
                             </motion.div>
