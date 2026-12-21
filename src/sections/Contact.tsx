@@ -282,16 +282,40 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                                     minHeight: '160px',
                                     boxSizing: 'border-box'
                                 }}>
-                                    <span style={{ fontSize: '9px', fontWeight: 800, opacity: 0.3, letterSpacing: '0.2rem', textTransform: 'uppercase' }}>VOICE_CHANNEL</span>
-                                    <a href="tel:+88001887695162" style={{
-                                        fontSize: 'clamp(1rem, 1.5vw, 1.2rem)',
-                                        fontWeight: 700,
-                                        color: 'var(--accent-color)',
-                                        textDecoration: 'none',
-                                        letterSpacing: '-0.02em',
-                                        marginTop: 'auto'
-                                    }}>
-                                        +880 01887695162
+                                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                                        <span style={{ fontSize: '10px', fontWeight: 900, color: 'var(--accent-color)', letterSpacing: '0.2rem', textTransform: 'uppercase' }}>WHATSAPP_DIRECT</span>
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                                        </svg>
+                                    </div>
+                                    <a
+                                        href="https://wa.me/8801518961086"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            gap: '6px',
+                                            textDecoration: 'none',
+                                            marginTop: 'auto',
+                                        }}
+                                    >
+                                        <span style={{
+                                            fontSize: 'clamp(1.05rem, 1.5vw, 1.25rem)',
+                                            fontWeight: 800,
+                                            color: 'var(--text-color)',
+                                            letterSpacing: '-0.02em',
+                                        }}>
+                                            +880 01518961086
+                                        </span>
+                                        <span style={{
+                                            fontSize: '11px',
+                                            fontWeight: 700,
+                                            color: 'var(--accent-color)',
+                                            letterSpacing: '0.05em',
+                                        }}>
+                                            Chat on WhatsApp →
+                                        </span>
                                     </a>
                                 </div>
 
