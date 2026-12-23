@@ -155,13 +155,3 @@
 .bi-hero .adt{aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:.2em;border-radius:2em!important}
 .bi-hero .adt svg{width:58%}
 .bi-hero .adt b{font:800 1.05em Outfit,sans-serif}
-
-@media(min-width:901px){
-  .bi-hero .eb{font-size:10px}
-  .bi-hero h1{font-size:clamp(36px,3.8vw,64px);margin:14px 0}
-  .bi-hero .sub{font-size:clamp(14px,1vw,16px);line-height:1.6;max-width:480px}
-  .bi-hero .cta{gap:10px;margin:20px 0 16px}
-  .bi-hero .btn{padding:12px 24px;font-size:10px;letter-spacing:.16em}
-  .bi-hero .st{padding:7px 14px;font-size:10px;letter-spacing:.12em}
-  .bi-hero .mq div{font-size:clamp(28px,3.6vw,54px)}
-}
